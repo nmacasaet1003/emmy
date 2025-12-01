@@ -1,0 +1,1263 @@
+Kani Rust Verifier 0.66.0 (cargo plugin)
+warning: Found the following unsupported constructs:
+             - caller_location (1)
+             - foreign function (1)
+         
+         Verification will fail if one or more of these constructs is reachable.
+         See https://model-checking.github.io/kani/rust-feature-support.html for more details.
+
+Checking harness idempotence_test...
+CBMC 6.8.0 (cbmc-6.8.0)
+CBMC version 6.8.0 (cbmc-6.8.0) 64-bit x86_64 linux
+Reading GOTO program from file /mnt/c/Users/nessi/Downloads/migrate-bolero/target/kani/x86_64-unknown-linux-gnu/debug/deps/idempotence_test-89379d34c2520132__RNvCs13e9SvMLCBW_16idempotence_test16idempotence_test.out
+Generating GOTO Program
+Adding CPROVER library (x86_64)
+Removal of function pointers and virtual functions
+Generic Property Instrumentation
+Running with 16 object bits, 48 offset bits (user-specified)
+Starting Bounded Model Checking
+Runtime Symex: 0.0667271s
+size of program expression: 2873 steps
+slicing removed 2086 assignments
+Generated 119 VCC(s), 10 remaining after simplification
+Runtime Postprocess Equation: 0.000757004s
+Passing problem to propositional reduction
+converting SSA
+Runtime Convert SSA: 0.00667234s
+Running propositional reduction
+Post-processing
+Runtime Post-process: 5.197e-06s
+Solving with CaDiCaL 2.0.0
+10966 variables, 17573 clauses
+SAT checker: instance is SATISFIABLE
+Runtime Solver: 0.000639467s
+Runtime decision procedure: 0.00753826s
+Running propositional reduction
+Solving with CaDiCaL 2.0.0
+10967 variables, 17574 clauses
+SAT checker: instance is SATISFIABLE
+Runtime Solver: 0.000616488s
+Runtime decision procedure: 0.00074236s
+Running propositional reduction
+Solving with CaDiCaL 2.0.0
+10968 variables, 17575 clauses
+SAT checker: instance is SATISFIABLE
+Runtime Solver: 0.000678005s
+Runtime decision procedure: 0.000766103s
+Running propositional reduction
+Solving with CaDiCaL 2.0.0
+10969 variables, 17576 clauses
+SAT checker: instance is SATISFIABLE
+Runtime Solver: 0.000475772s
+Runtime decision procedure: 0.000564554s
+
+RESULTS:
+Check 1: std::option::Option::<i32>::unwrap.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:1013:15 in function std::option::Option::<i32>::unwrap
+
+Check 2: std::option::Option::<i32>::as_ref.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:744:15 in function std::option::Option::<i32>::as_ref
+
+Check 3: core::num::<impl i32>::abs.assertion.1
+	 - Status: FAILURE
+	 - Description: "attempt to negate with overflow"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/num/int_macros.rs:3547:17 in function core::num::<impl i32>::abs
+
+Check 4: std::ptr::drop_in_place::<std::vec::Vec<u8>>.safety_check.1
+	 - Status: SUCCESS
+	 - Description: "misaligned pointer to reference cast: address must be a multiple of its type's alignment"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mod.rs:805:1 in function std::ptr::drop_in_place::<std::vec::Vec<u8>>
+
+Check 5: std::ptr::drop_in_place::<std::vec::Vec<u8>>.safety_check.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mod.rs:805:1 in function std::ptr::drop_in_place::<std::vec::Vec<u8>>
+
+Check 6: __rust_dealloc.assertion.1
+	 - Status: SUCCESS
+	 - Description: "Alignment is power of two"
+	 - Location: ../../../../../../home/nathanielmacasaet/.kani/kani-0.66.0/library/kani/kani_lib.c:83 in function __rust_dealloc
+
+Check 7: __rust_dealloc.assertion.2
+	 - Status: SUCCESS
+	 - Description: "rust_dealloc must be called on an object whose allocated size matches its layout"
+	 - Location: ../../../../../../home/nathanielmacasaet/.kani/kani-0.66.0/library/kani/kani_lib.c:85 in function __rust_dealloc
+
+Check 8: core::panicking::panic_nounwind_fmt::runtime.unsupported_construct.1
+	 - Status: SUCCESS
+	 - Description: "call to foreign "Rust" function `_RNvCsfNd5Qxpi3D5_7___rustc17rust_begin_unwind` is not currently supported by Kani. Please post your example at https://github.com/model-checking/kani/issues/new/choose"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs:110:17 in function core::panicking::panic_nounwind_fmt::runtime
+
+Check 9: std::option::Option::<usize>::unwrap_or.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:1041:15 in function std::option::Option::<usize>::unwrap_or
+
+Check 10: <bolero::DefaultEngine as bolero::Engine<bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, i32>>>::run.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: ../../../../../../home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-kani-0.13.0/src/lib.rs:32:19 in function <bolero::DefaultEngine as bolero::Engine<bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, i32>>>::run
+
+Check 11: <bolero::DefaultEngine as bolero::Engine<bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, i32>>>::run.assertion.1
+	 - Status: SUCCESS
+	 - Description: "test failed"
+	 - Location: ../../../../../../home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-kani-0.13.0/src/lib.rs:44:21 in function <bolero::DefaultEngine as bolero::Engine<bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, i32>>>::run
+
+Check 12: <bolero::DefaultEngine as bolero::Engine<bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, i32>>>::run.cover.1
+	 - Status: SATISFIED
+	 - Description: "the generator should produce at least one valid value"
+	 - Location: ../../../../../../home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-kani-0.13.0/src/lib.rs:37:21 in function <bolero::DefaultEngine as bolero::Engine<bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, i32>>>::run
+
+Check 13: std::option::Option::<&i32>::unwrap.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:1013:15 in function std::option::Option::<&i32>::unwrap
+
+Check 14: <bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, <bolero::generator::bolero_generator::TypeValueGenerator<i32> as bolero::ValueGenerator>::Output> as bolero::Test>::test::<bolero_kani::lib::KaniInput>::{closure#0}::{closure#0}.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: ../../../../../../home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-engine-0.13.4/src/test.rs:276:23 in function <bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, <bolero::generator::bolero_generator::TypeValueGenerator<i32> as bolero::ValueGenerator>::Output> as bolero::Test>::test::<bolero_kani::lib::KaniInput>::{closure#0}::{closure#0}
+
+Check 15: <(std::collections::Bound<&i32>, std::collections::Bound<&i32>) as std::ops::RangeBounds<i32>>::contains::<i32>.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: tests/idempotence_test.rs:0:0 in function <(std::collections::Bound<&i32>, std::collections::Bound<&i32>) as std::ops::RangeBounds<i32>>::contains::<i32>
+
+Check 16: alloc::raw_vec::RawVecInner::deallocate.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/raw_vec/mod.rs:830:5 in function alloc::raw_vec::RawVecInner::deallocate
+
+Check 17: std::alloc::Layout::max_size_for_align.assertion.1
+	 - Status: UNREACHABLE
+	 - Description: "attempt to add with overflow"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/alloc/layout.rs:105:32 in function std::alloc::Layout::max_size_for_align
+
+Check 18: std::alloc::Layout::max_size_for_align.arithmetic_overflow.1
+	 - Status: SUCCESS
+	 - Description: "attempt to compute `unchecked_sub` which would overflow"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/alloc/layout.rs:105:18 in function std::alloc::Layout::max_size_for_align
+
+Check 19: std::option::unwrap_failed.assertion.1
+	 - Status: SUCCESS
+	 - Description: "called `Option::unwrap()` on a `None` value"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2174:5 in function std::option::unwrap_failed
+
+Check 20: std::alloc::Layout::is_size_align_valid.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/alloc/layout.rs:78:5 in function std::alloc::Layout::is_size_align_valid
+
+Check 21: idempotence_test::{closure#0}.assertion.1
+	 - Status: FAILURE
+	 - Description: "assertion failed: weird_addition(weird_addition(a, a), a) == weird_addition(a, a)"
+	 - Location: tests/idempotence_test.rs:13:13 in function idempotence_test::{closure#0}
+
+Check 22: core::num::<impl usize>::unchecked_mul.arithmetic_overflow.1
+	 - Status: SUCCESS
+	 - Description: "attempt to compute `unchecked_mul` which would overflow"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/num/uint_macros.rs:1105:17 in function core::num::<impl usize>::unchecked_mul
+
+Check 23: std::panic::Location::<'_>::caller.unsupported_construct.1
+	 - Status: SUCCESS
+	 - Description: "caller_location is not currently supported by Kani. Please post your example at https://github.com/model-checking/kani/issues/374"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panic/location.rs:147:9 in function std::panic::Location::<'_>::caller
+
+Check 24: std::ptr::drop_in_place::<alloc::raw_vec::RawVec<u8>>.safety_check.1
+	 - Status: SUCCESS
+	 - Description: "misaligned pointer to reference cast: address must be a multiple of its type's alignment"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mod.rs:805:1 in function std::ptr::drop_in_place::<alloc::raw_vec::RawVec<u8>>
+
+Check 25: std::ptr::drop_in_place::<alloc::raw_vec::RawVec<u8>>.safety_check.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mod.rs:805:1 in function std::ptr::drop_in_place::<alloc::raw_vec::RawVec<u8>>
+
+Check 26: std::alloc::Layout::align.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/alloc/layout.rs:162:9 in function std::alloc::Layout::align
+
+Check 27: std::alloc::Layout::align.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/alloc/layout.rs:162:9 in function std::alloc::Layout::align
+
+Check 28: std::alloc::Layout::align.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/alloc/layout.rs:162:9 in function std::alloc::Layout::align
+
+Check 29: std::alloc::Layout::align.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/alloc/layout.rs:162:9 in function std::alloc::Layout::align
+
+Check 30: std::alloc::Layout::align.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/alloc/layout.rs:162:9 in function std::alloc::Layout::align
+
+Check 31: std::alloc::Layout::align.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/alloc/layout.rs:162:9 in function std::alloc::Layout::align
+
+Check 32: <(std::collections::Bound<&i32>, std::collections::Bound<&i32>) as std::ops::RangeBounds<i32>>::end_bound.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/range.rs:1213:9 in function <(std::collections::Bound<&i32>, std::collections::Bound<&i32>) as std::ops::RangeBounds<i32>>::end_bound
+
+Check 33: <(std::collections::Bound<&i32>, std::collections::Bound<&i32>) as std::ops::RangeBounds<i32>>::end_bound.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/range.rs:1213:9 in function <(std::collections::Bound<&i32>, std::collections::Bound<&i32>) as std::ops::RangeBounds<i32>>::end_bound
+
+Check 34: <(std::collections::Bound<&i32>, std::collections::Bound<&i32>) as std::ops::RangeBounds<i32>>::end_bound.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/range.rs:1213:9 in function <(std::collections::Bound<&i32>, std::collections::Bound<&i32>) as std::ops::RangeBounds<i32>>::end_bound
+
+Check 35: <(std::collections::Bound<&i32>, std::collections::Bound<&i32>) as std::ops::RangeBounds<i32>>::end_bound.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/range.rs:1213:9 in function <(std::collections::Bound<&i32>, std::collections::Bound<&i32>) as std::ops::RangeBounds<i32>>::end_bound
+
+Check 36: <(std::collections::Bound<&i32>, std::collections::Bound<&i32>) as std::ops::RangeBounds<i32>>::end_bound.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/range.rs:1213:9 in function <(std::collections::Bound<&i32>, std::collections::Bound<&i32>) as std::ops::RangeBounds<i32>>::end_bound
+
+Check 37: <(std::collections::Bound<&i32>, std::collections::Bound<&i32>) as std::ops::RangeBounds<i32>>::end_bound.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/range.rs:1213:9 in function <(std::collections::Bound<&i32>, std::collections::Bound<&i32>) as std::ops::RangeBounds<i32>>::end_bound
+
+Check 38: std::mem::replace::<std::option::Option<i32>>.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/mem/mod.rs:891:22 in function std::mem::replace::<std::option::Option<i32>>
+
+Check 39: std::mem::replace::<std::option::Option<i32>>.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/mem/mod.rs:891:22 in function std::mem::replace::<std::option::Option<i32>>
+
+Check 40: std::mem::replace::<std::option::Option<i32>>.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/mem/mod.rs:891:22 in function std::mem::replace::<std::option::Option<i32>>
+
+Check 41: std::mem::replace::<std::option::Option<i32>>.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/mem/mod.rs:891:22 in function std::mem::replace::<std::option::Option<i32>>
+
+Check 42: std::mem::replace::<std::option::Option<i32>>.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/mem/mod.rs:891:22 in function std::mem::replace::<std::option::Option<i32>>
+
+Check 43: std::mem::replace::<std::option::Option<i32>>.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/mem/mod.rs:891:22 in function std::mem::replace::<std::option::Option<i32>>
+
+Check 44: std::mem::replace::<std::option::Option<i32>>.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/mem/mod.rs:892:9 in function std::mem::replace::<std::option::Option<i32>>
+
+Check 45: std::mem::replace::<std::option::Option<i32>>.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/mem/mod.rs:892:9 in function std::mem::replace::<std::option::Option<i32>>
+
+Check 46: std::mem::replace::<std::option::Option<i32>>.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/mem/mod.rs:892:9 in function std::mem::replace::<std::option::Option<i32>>
+
+Check 47: std::mem::replace::<std::option::Option<i32>>.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/mem/mod.rs:892:9 in function std::mem::replace::<std::option::Option<i32>>
+
+Check 48: std::mem::replace::<std::option::Option<i32>>.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/mem/mod.rs:892:9 in function std::mem::replace::<std::option::Option<i32>>
+
+Check 49: std::mem::replace::<std::option::Option<i32>>.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/mem/mod.rs:892:9 in function std::mem::replace::<std::option::Option<i32>>
+
+Check 50: <bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, <bolero::generator::bolero_generator::TypeValueGenerator<i32> as bolero::ValueGenerator>::Output> as bolero::Test>::test::<bolero_kani::lib::KaniInput>::{closure#0}.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../../../../home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-engine-0.13.4/src/test.rs:257:23 in function <bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, <bolero::generator::bolero_generator::TypeValueGenerator<i32> as bolero::ValueGenerator>::Output> as bolero::Test>::test::<bolero_kani::lib::KaniInput>::{closure#0}
+
+Check 51: <bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, <bolero::generator::bolero_generator::TypeValueGenerator<i32> as bolero::ValueGenerator>::Output> as bolero::Test>::test::<bolero_kani::lib::KaniInput>::{closure#0}.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../../../../home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-engine-0.13.4/src/test.rs:257:23 in function <bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, <bolero::generator::bolero_generator::TypeValueGenerator<i32> as bolero::ValueGenerator>::Output> as bolero::Test>::test::<bolero_kani::lib::KaniInput>::{closure#0}
+
+Check 52: <bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, <bolero::generator::bolero_generator::TypeValueGenerator<i32> as bolero::ValueGenerator>::Output> as bolero::Test>::test::<bolero_kani::lib::KaniInput>::{closure#0}.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../../../../home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-engine-0.13.4/src/test.rs:257:23 in function <bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, <bolero::generator::bolero_generator::TypeValueGenerator<i32> as bolero::ValueGenerator>::Output> as bolero::Test>::test::<bolero_kani::lib::KaniInput>::{closure#0}
+
+Check 53: <bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, <bolero::generator::bolero_generator::TypeValueGenerator<i32> as bolero::ValueGenerator>::Output> as bolero::Test>::test::<bolero_kani::lib::KaniInput>::{closure#0}.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../../../../home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-engine-0.13.4/src/test.rs:257:23 in function <bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, <bolero::generator::bolero_generator::TypeValueGenerator<i32> as bolero::ValueGenerator>::Output> as bolero::Test>::test::<bolero_kani::lib::KaniInput>::{closure#0}
+
+Check 54: <bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, <bolero::generator::bolero_generator::TypeValueGenerator<i32> as bolero::ValueGenerator>::Output> as bolero::Test>::test::<bolero_kani::lib::KaniInput>::{closure#0}.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../../../../home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-engine-0.13.4/src/test.rs:257:23 in function <bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, <bolero::generator::bolero_generator::TypeValueGenerator<i32> as bolero::ValueGenerator>::Output> as bolero::Test>::test::<bolero_kani::lib::KaniInput>::{closure#0}
+
+Check 55: <bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, <bolero::generator::bolero_generator::TypeValueGenerator<i32> as bolero::ValueGenerator>::Output> as bolero::Test>::test::<bolero_kani::lib::KaniInput>::{closure#0}.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../../../../home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-engine-0.13.4/src/test.rs:257:23 in function <bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, <bolero::generator::bolero_generator::TypeValueGenerator<i32> as bolero::ValueGenerator>::Output> as bolero::Test>::test::<bolero_kani::lib::KaniInput>::{closure#0}
+
+Check 56: <bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, <bolero::generator::bolero_generator::TypeValueGenerator<i32> as bolero::ValueGenerator>::Output> as bolero::Test>::test::<bolero_kani::lib::KaniInput>::{closure#0}.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../../../../home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-engine-0.13.4/src/test.rs:165:23 in function <bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, <bolero::generator::bolero_generator::TypeValueGenerator<i32> as bolero::ValueGenerator>::Output> as bolero::Test>::test::<bolero_kani::lib::KaniInput>::{closure#0}
+
+Check 57: <bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, <bolero::generator::bolero_generator::TypeValueGenerator<i32> as bolero::ValueGenerator>::Output> as bolero::Test>::test::<bolero_kani::lib::KaniInput>::{closure#0}.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../../../../home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-engine-0.13.4/src/test.rs:165:23 in function <bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, <bolero::generator::bolero_generator::TypeValueGenerator<i32> as bolero::ValueGenerator>::Output> as bolero::Test>::test::<bolero_kani::lib::KaniInput>::{closure#0}
+
+Check 58: <bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, <bolero::generator::bolero_generator::TypeValueGenerator<i32> as bolero::ValueGenerator>::Output> as bolero::Test>::test::<bolero_kani::lib::KaniInput>::{closure#0}.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../../../../home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-engine-0.13.4/src/test.rs:165:23 in function <bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, <bolero::generator::bolero_generator::TypeValueGenerator<i32> as bolero::ValueGenerator>::Output> as bolero::Test>::test::<bolero_kani::lib::KaniInput>::{closure#0}
+
+Check 59: <bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, <bolero::generator::bolero_generator::TypeValueGenerator<i32> as bolero::ValueGenerator>::Output> as bolero::Test>::test::<bolero_kani::lib::KaniInput>::{closure#0}.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../../../../home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-engine-0.13.4/src/test.rs:165:23 in function <bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, <bolero::generator::bolero_generator::TypeValueGenerator<i32> as bolero::ValueGenerator>::Output> as bolero::Test>::test::<bolero_kani::lib::KaniInput>::{closure#0}
+
+Check 60: <bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, <bolero::generator::bolero_generator::TypeValueGenerator<i32> as bolero::ValueGenerator>::Output> as bolero::Test>::test::<bolero_kani::lib::KaniInput>::{closure#0}.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../../../../home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-engine-0.13.4/src/test.rs:165:23 in function <bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, <bolero::generator::bolero_generator::TypeValueGenerator<i32> as bolero::ValueGenerator>::Output> as bolero::Test>::test::<bolero_kani::lib::KaniInput>::{closure#0}
+
+Check 61: <bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, <bolero::generator::bolero_generator::TypeValueGenerator<i32> as bolero::ValueGenerator>::Output> as bolero::Test>::test::<bolero_kani::lib::KaniInput>::{closure#0}.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../../../../home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-engine-0.13.4/src/test.rs:165:23 in function <bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, <bolero::generator::bolero_generator::TypeValueGenerator<i32> as bolero::ValueGenerator>::Output> as bolero::Test>::test::<bolero_kani::lib::KaniInput>::{closure#0}
+
+Check 62: <bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, <bolero::generator::bolero_generator::TypeValueGenerator<i32> as bolero::ValueGenerator>::Output> as bolero::Test>::test::<bolero_kani::lib::KaniInput>::{closure#0}.pointer_dereference.13
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../../../../home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-engine-0.13.4/src/test.rs:165:9 in function <bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, <bolero::generator::bolero_generator::TypeValueGenerator<i32> as bolero::ValueGenerator>::Output> as bolero::Test>::test::<bolero_kani::lib::KaniInput>::{closure#0}
+
+Check 63: <bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, <bolero::generator::bolero_generator::TypeValueGenerator<i32> as bolero::ValueGenerator>::Output> as bolero::Test>::test::<bolero_kani::lib::KaniInput>::{closure#0}.pointer_dereference.14
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../../../../home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-engine-0.13.4/src/test.rs:165:9 in function <bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, <bolero::generator::bolero_generator::TypeValueGenerator<i32> as bolero::ValueGenerator>::Output> as bolero::Test>::test::<bolero_kani::lib::KaniInput>::{closure#0}
+
+Check 64: <bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, <bolero::generator::bolero_generator::TypeValueGenerator<i32> as bolero::ValueGenerator>::Output> as bolero::Test>::test::<bolero_kani::lib::KaniInput>::{closure#0}.pointer_dereference.15
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../../../../home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-engine-0.13.4/src/test.rs:165:9 in function <bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, <bolero::generator::bolero_generator::TypeValueGenerator<i32> as bolero::ValueGenerator>::Output> as bolero::Test>::test::<bolero_kani::lib::KaniInput>::{closure#0}
+
+Check 65: <bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, <bolero::generator::bolero_generator::TypeValueGenerator<i32> as bolero::ValueGenerator>::Output> as bolero::Test>::test::<bolero_kani::lib::KaniInput>::{closure#0}.pointer_dereference.16
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../../../../home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-engine-0.13.4/src/test.rs:165:9 in function <bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, <bolero::generator::bolero_generator::TypeValueGenerator<i32> as bolero::ValueGenerator>::Output> as bolero::Test>::test::<bolero_kani::lib::KaniInput>::{closure#0}
+
+Check 66: <bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, <bolero::generator::bolero_generator::TypeValueGenerator<i32> as bolero::ValueGenerator>::Output> as bolero::Test>::test::<bolero_kani::lib::KaniInput>::{closure#0}.pointer_dereference.17
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../../../../home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-engine-0.13.4/src/test.rs:165:9 in function <bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, <bolero::generator::bolero_generator::TypeValueGenerator<i32> as bolero::ValueGenerator>::Output> as bolero::Test>::test::<bolero_kani::lib::KaniInput>::{closure#0}
+
+Check 67: <bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, <bolero::generator::bolero_generator::TypeValueGenerator<i32> as bolero::ValueGenerator>::Output> as bolero::Test>::test::<bolero_kani::lib::KaniInput>::{closure#0}.pointer_dereference.18
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../../../../home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-engine-0.13.4/src/test.rs:165:9 in function <bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, <bolero::generator::bolero_generator::TypeValueGenerator<i32> as bolero::ValueGenerator>::Output> as bolero::Test>::test::<bolero_kani::lib::KaniInput>::{closure#0}
+
+Check 68: <bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, <bolero::generator::bolero_generator::TypeValueGenerator<i32> as bolero::ValueGenerator>::Output> as bolero::Test>::test::<bolero_kani::lib::KaniInput>::{closure#0}.pointer_dereference.19
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../../../../home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-engine-0.13.4/src/test.rs:165:9 in function <bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, <bolero::generator::bolero_generator::TypeValueGenerator<i32> as bolero::ValueGenerator>::Output> as bolero::Test>::test::<bolero_kani::lib::KaniInput>::{closure#0}
+
+Check 69: <bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, <bolero::generator::bolero_generator::TypeValueGenerator<i32> as bolero::ValueGenerator>::Output> as bolero::Test>::test::<bolero_kani::lib::KaniInput>::{closure#0}.pointer_dereference.20
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../../../../home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-engine-0.13.4/src/test.rs:165:9 in function <bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, <bolero::generator::bolero_generator::TypeValueGenerator<i32> as bolero::ValueGenerator>::Output> as bolero::Test>::test::<bolero_kani::lib::KaniInput>::{closure#0}
+
+Check 70: <bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, <bolero::generator::bolero_generator::TypeValueGenerator<i32> as bolero::ValueGenerator>::Output> as bolero::Test>::test::<bolero_kani::lib::KaniInput>::{closure#0}.pointer_dereference.21
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../../../../home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-engine-0.13.4/src/test.rs:165:9 in function <bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, <bolero::generator::bolero_generator::TypeValueGenerator<i32> as bolero::ValueGenerator>::Output> as bolero::Test>::test::<bolero_kani::lib::KaniInput>::{closure#0}
+
+Check 71: <bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, <bolero::generator::bolero_generator::TypeValueGenerator<i32> as bolero::ValueGenerator>::Output> as bolero::Test>::test::<bolero_kani::lib::KaniInput>::{closure#0}.pointer_dereference.22
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../../../../home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-engine-0.13.4/src/test.rs:165:9 in function <bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, <bolero::generator::bolero_generator::TypeValueGenerator<i32> as bolero::ValueGenerator>::Output> as bolero::Test>::test::<bolero_kani::lib::KaniInput>::{closure#0}
+
+Check 72: <bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, <bolero::generator::bolero_generator::TypeValueGenerator<i32> as bolero::ValueGenerator>::Output> as bolero::Test>::test::<bolero_kani::lib::KaniInput>::{closure#0}.pointer_dereference.23
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../../../../home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-engine-0.13.4/src/test.rs:165:9 in function <bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, <bolero::generator::bolero_generator::TypeValueGenerator<i32> as bolero::ValueGenerator>::Output> as bolero::Test>::test::<bolero_kani::lib::KaniInput>::{closure#0}
+
+Check 73: <bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, <bolero::generator::bolero_generator::TypeValueGenerator<i32> as bolero::ValueGenerator>::Output> as bolero::Test>::test::<bolero_kani::lib::KaniInput>::{closure#0}.pointer_dereference.24
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../../../../home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-engine-0.13.4/src/test.rs:165:9 in function <bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, <bolero::generator::bolero_generator::TypeValueGenerator<i32> as bolero::ValueGenerator>::Output> as bolero::Test>::test::<bolero_kani::lib::KaniInput>::{closure#0}
+
+Check 74: <bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, <bolero::generator::bolero_generator::TypeValueGenerator<i32> as bolero::ValueGenerator>::Output> as bolero::Test>::test::<bolero_kani::lib::KaniInput>::{closure#0}.pointer_dereference.25
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../../../../home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-engine-0.13.4/src/test.rs:165:9 in function <bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, <bolero::generator::bolero_generator::TypeValueGenerator<i32> as bolero::ValueGenerator>::Output> as bolero::Test>::test::<bolero_kani::lib::KaniInput>::{closure#0}
+
+Check 75: <bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, <bolero::generator::bolero_generator::TypeValueGenerator<i32> as bolero::ValueGenerator>::Output> as bolero::Test>::test::<bolero_kani::lib::KaniInput>::{closure#0}.pointer_dereference.26
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../../../../home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-engine-0.13.4/src/test.rs:165:9 in function <bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, <bolero::generator::bolero_generator::TypeValueGenerator<i32> as bolero::ValueGenerator>::Output> as bolero::Test>::test::<bolero_kani::lib::KaniInput>::{closure#0}
+
+Check 76: <bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, <bolero::generator::bolero_generator::TypeValueGenerator<i32> as bolero::ValueGenerator>::Output> as bolero::Test>::test::<bolero_kani::lib::KaniInput>::{closure#0}.pointer_dereference.27
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../../../../home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-engine-0.13.4/src/test.rs:165:9 in function <bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, <bolero::generator::bolero_generator::TypeValueGenerator<i32> as bolero::ValueGenerator>::Output> as bolero::Test>::test::<bolero_kani::lib::KaniInput>::{closure#0}
+
+Check 77: <bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, <bolero::generator::bolero_generator::TypeValueGenerator<i32> as bolero::ValueGenerator>::Output> as bolero::Test>::test::<bolero_kani::lib::KaniInput>::{closure#0}.pointer_dereference.28
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../../../../home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-engine-0.13.4/src/test.rs:165:9 in function <bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, <bolero::generator::bolero_generator::TypeValueGenerator<i32> as bolero::ValueGenerator>::Output> as bolero::Test>::test::<bolero_kani::lib::KaniInput>::{closure#0}
+
+Check 78: <bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, <bolero::generator::bolero_generator::TypeValueGenerator<i32> as bolero::ValueGenerator>::Output> as bolero::Test>::test::<bolero_kani::lib::KaniInput>::{closure#0}.pointer_dereference.29
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../../../../home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-engine-0.13.4/src/test.rs:165:9 in function <bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, <bolero::generator::bolero_generator::TypeValueGenerator<i32> as bolero::ValueGenerator>::Output> as bolero::Test>::test::<bolero_kani::lib::KaniInput>::{closure#0}
+
+Check 79: <bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, <bolero::generator::bolero_generator::TypeValueGenerator<i32> as bolero::ValueGenerator>::Output> as bolero::Test>::test::<bolero_kani::lib::KaniInput>::{closure#0}.pointer_dereference.30
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../../../../home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-engine-0.13.4/src/test.rs:165:9 in function <bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, <bolero::generator::bolero_generator::TypeValueGenerator<i32> as bolero::ValueGenerator>::Output> as bolero::Test>::test::<bolero_kani::lib::KaniInput>::{closure#0}
+
+Check 80: <bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, <bolero::generator::bolero_generator::TypeValueGenerator<i32> as bolero::ValueGenerator>::Output> as bolero::Test>::test::<bolero_kani::lib::KaniInput>::{closure#0}.pointer_dereference.31
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../../../../home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-engine-0.13.4/src/test.rs:166:22 in function <bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, <bolero::generator::bolero_generator::TypeValueGenerator<i32> as bolero::ValueGenerator>::Output> as bolero::Test>::test::<bolero_kani::lib::KaniInput>::{closure#0}
+
+Check 81: <bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, <bolero::generator::bolero_generator::TypeValueGenerator<i32> as bolero::ValueGenerator>::Output> as bolero::Test>::test::<bolero_kani::lib::KaniInput>::{closure#0}.pointer_dereference.32
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../../../../home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-engine-0.13.4/src/test.rs:166:22 in function <bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, <bolero::generator::bolero_generator::TypeValueGenerator<i32> as bolero::ValueGenerator>::Output> as bolero::Test>::test::<bolero_kani::lib::KaniInput>::{closure#0}
+
+Check 82: <bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, <bolero::generator::bolero_generator::TypeValueGenerator<i32> as bolero::ValueGenerator>::Output> as bolero::Test>::test::<bolero_kani::lib::KaniInput>::{closure#0}.pointer_dereference.33
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../../../../home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-engine-0.13.4/src/test.rs:166:22 in function <bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, <bolero::generator::bolero_generator::TypeValueGenerator<i32> as bolero::ValueGenerator>::Output> as bolero::Test>::test::<bolero_kani::lib::KaniInput>::{closure#0}
+
+Check 83: <bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, <bolero::generator::bolero_generator::TypeValueGenerator<i32> as bolero::ValueGenerator>::Output> as bolero::Test>::test::<bolero_kani::lib::KaniInput>::{closure#0}.pointer_dereference.34
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../../../../home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-engine-0.13.4/src/test.rs:166:22 in function <bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, <bolero::generator::bolero_generator::TypeValueGenerator<i32> as bolero::ValueGenerator>::Output> as bolero::Test>::test::<bolero_kani::lib::KaniInput>::{closure#0}
+
+Check 84: <bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, <bolero::generator::bolero_generator::TypeValueGenerator<i32> as bolero::ValueGenerator>::Output> as bolero::Test>::test::<bolero_kani::lib::KaniInput>::{closure#0}.pointer_dereference.35
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../../../../home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-engine-0.13.4/src/test.rs:166:22 in function <bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, <bolero::generator::bolero_generator::TypeValueGenerator<i32> as bolero::ValueGenerator>::Output> as bolero::Test>::test::<bolero_kani::lib::KaniInput>::{closure#0}
+
+Check 85: <bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, <bolero::generator::bolero_generator::TypeValueGenerator<i32> as bolero::ValueGenerator>::Output> as bolero::Test>::test::<bolero_kani::lib::KaniInput>::{closure#0}.pointer_dereference.36
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../../../../home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-engine-0.13.4/src/test.rs:166:22 in function <bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, <bolero::generator::bolero_generator::TypeValueGenerator<i32> as bolero::ValueGenerator>::Output> as bolero::Test>::test::<bolero_kani::lib::KaniInput>::{closure#0}
+
+Check 86: <bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, <bolero::generator::bolero_generator::TypeValueGenerator<i32> as bolero::ValueGenerator>::Output> as bolero::Test>::test::<bolero_kani::lib::KaniInput>::{closure#0}.pointer_dereference.37
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../../../../home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-engine-0.13.4/src/test.rs:167:9 in function <bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, <bolero::generator::bolero_generator::TypeValueGenerator<i32> as bolero::ValueGenerator>::Output> as bolero::Test>::test::<bolero_kani::lib::KaniInput>::{closure#0}
+
+Check 87: <bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, <bolero::generator::bolero_generator::TypeValueGenerator<i32> as bolero::ValueGenerator>::Output> as bolero::Test>::test::<bolero_kani::lib::KaniInput>::{closure#0}.pointer_dereference.38
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../../../../home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-engine-0.13.4/src/test.rs:167:9 in function <bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, <bolero::generator::bolero_generator::TypeValueGenerator<i32> as bolero::ValueGenerator>::Output> as bolero::Test>::test::<bolero_kani::lib::KaniInput>::{closure#0}
+
+Check 88: <bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, <bolero::generator::bolero_generator::TypeValueGenerator<i32> as bolero::ValueGenerator>::Output> as bolero::Test>::test::<bolero_kani::lib::KaniInput>::{closure#0}.pointer_dereference.39
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../../../../home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-engine-0.13.4/src/test.rs:167:9 in function <bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, <bolero::generator::bolero_generator::TypeValueGenerator<i32> as bolero::ValueGenerator>::Output> as bolero::Test>::test::<bolero_kani::lib::KaniInput>::{closure#0}
+
+Check 89: <bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, <bolero::generator::bolero_generator::TypeValueGenerator<i32> as bolero::ValueGenerator>::Output> as bolero::Test>::test::<bolero_kani::lib::KaniInput>::{closure#0}.pointer_dereference.40
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../../../../home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-engine-0.13.4/src/test.rs:167:9 in function <bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, <bolero::generator::bolero_generator::TypeValueGenerator<i32> as bolero::ValueGenerator>::Output> as bolero::Test>::test::<bolero_kani::lib::KaniInput>::{closure#0}
+
+Check 90: <bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, <bolero::generator::bolero_generator::TypeValueGenerator<i32> as bolero::ValueGenerator>::Output> as bolero::Test>::test::<bolero_kani::lib::KaniInput>::{closure#0}.pointer_dereference.41
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../../../../home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-engine-0.13.4/src/test.rs:167:9 in function <bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, <bolero::generator::bolero_generator::TypeValueGenerator<i32> as bolero::ValueGenerator>::Output> as bolero::Test>::test::<bolero_kani::lib::KaniInput>::{closure#0}
+
+Check 91: <bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, <bolero::generator::bolero_generator::TypeValueGenerator<i32> as bolero::ValueGenerator>::Output> as bolero::Test>::test::<bolero_kani::lib::KaniInput>::{closure#0}.pointer_dereference.42
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../../../../home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-engine-0.13.4/src/test.rs:167:9 in function <bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, <bolero::generator::bolero_generator::TypeValueGenerator<i32> as bolero::ValueGenerator>::Output> as bolero::Test>::test::<bolero_kani::lib::KaniInput>::{closure#0}
+
+Check 92: <bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, <bolero::generator::bolero_generator::TypeValueGenerator<i32> as bolero::ValueGenerator>::Output> as bolero::Test>::test::<bolero_kani::lib::KaniInput>::{closure#0}.pointer_dereference.43
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../../../../home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-engine-0.13.4/src/test.rs:264:17 in function <bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, <bolero::generator::bolero_generator::TypeValueGenerator<i32> as bolero::ValueGenerator>::Output> as bolero::Test>::test::<bolero_kani::lib::KaniInput>::{closure#0}
+
+Check 93: <bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, <bolero::generator::bolero_generator::TypeValueGenerator<i32> as bolero::ValueGenerator>::Output> as bolero::Test>::test::<bolero_kani::lib::KaniInput>::{closure#0}.pointer_dereference.44
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../../../../home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-engine-0.13.4/src/test.rs:264:17 in function <bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, <bolero::generator::bolero_generator::TypeValueGenerator<i32> as bolero::ValueGenerator>::Output> as bolero::Test>::test::<bolero_kani::lib::KaniInput>::{closure#0}
+
+Check 94: <bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, <bolero::generator::bolero_generator::TypeValueGenerator<i32> as bolero::ValueGenerator>::Output> as bolero::Test>::test::<bolero_kani::lib::KaniInput>::{closure#0}.pointer_dereference.45
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../../../../home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-engine-0.13.4/src/test.rs:264:17 in function <bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, <bolero::generator::bolero_generator::TypeValueGenerator<i32> as bolero::ValueGenerator>::Output> as bolero::Test>::test::<bolero_kani::lib::KaniInput>::{closure#0}
+
+Check 95: <bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, <bolero::generator::bolero_generator::TypeValueGenerator<i32> as bolero::ValueGenerator>::Output> as bolero::Test>::test::<bolero_kani::lib::KaniInput>::{closure#0}.pointer_dereference.46
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../../../../home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-engine-0.13.4/src/test.rs:264:17 in function <bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, <bolero::generator::bolero_generator::TypeValueGenerator<i32> as bolero::ValueGenerator>::Output> as bolero::Test>::test::<bolero_kani::lib::KaniInput>::{closure#0}
+
+Check 96: <bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, <bolero::generator::bolero_generator::TypeValueGenerator<i32> as bolero::ValueGenerator>::Output> as bolero::Test>::test::<bolero_kani::lib::KaniInput>::{closure#0}.pointer_dereference.47
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../../../../home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-engine-0.13.4/src/test.rs:264:17 in function <bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, <bolero::generator::bolero_generator::TypeValueGenerator<i32> as bolero::ValueGenerator>::Output> as bolero::Test>::test::<bolero_kani::lib::KaniInput>::{closure#0}
+
+Check 97: <bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, <bolero::generator::bolero_generator::TypeValueGenerator<i32> as bolero::ValueGenerator>::Output> as bolero::Test>::test::<bolero_kani::lib::KaniInput>::{closure#0}.pointer_dereference.48
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../../../../home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-engine-0.13.4/src/test.rs:264:17 in function <bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, <bolero::generator::bolero_generator::TypeValueGenerator<i32> as bolero::ValueGenerator>::Output> as bolero::Test>::test::<bolero_kani::lib::KaniInput>::{closure#0}
+
+Check 98: <bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, <bolero::generator::bolero_generator::TypeValueGenerator<i32> as bolero::ValueGenerator>::Output> as bolero::Test>::test::<bolero_kani::lib::KaniInput>::{closure#0}::{closure#0}.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../../../../home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-engine-0.13.4/src/test.rs:276:23 in function <bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, <bolero::generator::bolero_generator::TypeValueGenerator<i32> as bolero::ValueGenerator>::Output> as bolero::Test>::test::<bolero_kani::lib::KaniInput>::{closure#0}::{closure#0}
+
+Check 99: <bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, <bolero::generator::bolero_generator::TypeValueGenerator<i32> as bolero::ValueGenerator>::Output> as bolero::Test>::test::<bolero_kani::lib::KaniInput>::{closure#0}::{closure#0}.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../../../../home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-engine-0.13.4/src/test.rs:277:31 in function <bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, <bolero::generator::bolero_generator::TypeValueGenerator<i32> as bolero::ValueGenerator>::Output> as bolero::Test>::test::<bolero_kani::lib::KaniInput>::{closure#0}::{closure#0}
+
+Check 100: idempotence_test.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../../../../home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-0.13.4/src/lib.rs:124:24 in function idempotence_test
+
+Check 101: __rust_dealloc.precondition_instance.1
+	 - Status: SUCCESS
+	 - Description: "free argument must be NULL or valid pointer"
+	 - Location: ../../../../../../home/nathanielmacasaet/.kani/kani-0.66.0/library/kani/kani_lib.c:87 in function __rust_dealloc
+
+Check 102: __rust_dealloc.precondition_instance.2
+	 - Status: SUCCESS
+	 - Description: "free argument must be dynamic object"
+	 - Location: ../../../../../../home/nathanielmacasaet/.kani/kani-0.66.0/library/kani/kani_lib.c:87 in function __rust_dealloc
+
+Check 103: __rust_dealloc.precondition_instance.3
+	 - Status: SUCCESS
+	 - Description: "free argument has offset zero"
+	 - Location: ../../../../../../home/nathanielmacasaet/.kani/kani-0.66.0/library/kani/kani_lib.c:87 in function __rust_dealloc
+
+Check 104: __rust_dealloc.precondition_instance.4
+	 - Status: SUCCESS
+	 - Description: "double free"
+	 - Location: ../../../../../../home/nathanielmacasaet/.kani/kani-0.66.0/library/kani/kani_lib.c:87 in function __rust_dealloc
+
+Check 105: __rust_dealloc.precondition_instance.5
+	 - Status: SUCCESS
+	 - Description: "free called for new[] object"
+	 - Location: ../../../../../../home/nathanielmacasaet/.kani/kani-0.66.0/library/kani/kani_lib.c:87 in function __rust_dealloc
+
+Check 106: __rust_dealloc.precondition_instance.6
+	 - Status: SUCCESS
+	 - Description: "free called for stack-allocated object"
+	 - Location: ../../../../../../home/nathanielmacasaet/.kani/kani-0.66.0/library/kani/kani_lib.c:87 in function __rust_dealloc
+
+Check 107: std::cmp::impls::<impl std::cmp::PartialOrd for i32>::le.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:1905:50 in function std::cmp::impls::<impl std::cmp::PartialOrd for i32>::le
+
+Check 108: std::cmp::impls::<impl std::cmp::PartialOrd for i32>::le.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:1905:50 in function std::cmp::impls::<impl std::cmp::PartialOrd for i32>::le
+
+Check 109: std::cmp::impls::<impl std::cmp::PartialOrd for i32>::le.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:1905:50 in function std::cmp::impls::<impl std::cmp::PartialOrd for i32>::le
+
+Check 110: std::cmp::impls::<impl std::cmp::PartialOrd for i32>::le.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:1905:50 in function std::cmp::impls::<impl std::cmp::PartialOrd for i32>::le
+
+Check 111: std::cmp::impls::<impl std::cmp::PartialOrd for i32>::le.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:1905:50 in function std::cmp::impls::<impl std::cmp::PartialOrd for i32>::le
+
+Check 112: std::cmp::impls::<impl std::cmp::PartialOrd for i32>::le.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:1905:50 in function std::cmp::impls::<impl std::cmp::PartialOrd for i32>::le
+
+Check 113: std::cmp::impls::<impl std::cmp::PartialOrd for i32>::le.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:1905:59 in function std::cmp::impls::<impl std::cmp::PartialOrd for i32>::le
+
+Check 114: std::cmp::impls::<impl std::cmp::PartialOrd for i32>::le.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:1905:59 in function std::cmp::impls::<impl std::cmp::PartialOrd for i32>::le
+
+Check 115: std::cmp::impls::<impl std::cmp::PartialOrd for i32>::le.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:1905:59 in function std::cmp::impls::<impl std::cmp::PartialOrd for i32>::le
+
+Check 116: std::cmp::impls::<impl std::cmp::PartialOrd for i32>::le.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:1905:59 in function std::cmp::impls::<impl std::cmp::PartialOrd for i32>::le
+
+Check 117: std::cmp::impls::<impl std::cmp::PartialOrd for i32>::le.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:1905:59 in function std::cmp::impls::<impl std::cmp::PartialOrd for i32>::le
+
+Check 118: std::cmp::impls::<impl std::cmp::PartialOrd for i32>::le.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:1905:59 in function std::cmp::impls::<impl std::cmp::PartialOrd for i32>::le
+
+Check 119: std::cmp::impls::<impl std::cmp::PartialOrd for &i32>::lt.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2109:28 in function std::cmp::impls::<impl std::cmp::PartialOrd for &i32>::lt
+
+Check 120: std::cmp::impls::<impl std::cmp::PartialOrd for &i32>::lt.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2109:28 in function std::cmp::impls::<impl std::cmp::PartialOrd for &i32>::lt
+
+Check 121: std::cmp::impls::<impl std::cmp::PartialOrd for &i32>::lt.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2109:28 in function std::cmp::impls::<impl std::cmp::PartialOrd for &i32>::lt
+
+Check 122: std::cmp::impls::<impl std::cmp::PartialOrd for &i32>::lt.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2109:28 in function std::cmp::impls::<impl std::cmp::PartialOrd for &i32>::lt
+
+Check 123: std::cmp::impls::<impl std::cmp::PartialOrd for &i32>::lt.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2109:28 in function std::cmp::impls::<impl std::cmp::PartialOrd for &i32>::lt
+
+Check 124: std::cmp::impls::<impl std::cmp::PartialOrd for &i32>::lt.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2109:28 in function std::cmp::impls::<impl std::cmp::PartialOrd for &i32>::lt
+
+Check 125: std::cmp::impls::<impl std::cmp::PartialOrd for &i32>::lt.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2109:35 in function std::cmp::impls::<impl std::cmp::PartialOrd for &i32>::lt
+
+Check 126: std::cmp::impls::<impl std::cmp::PartialOrd for &i32>::lt.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2109:35 in function std::cmp::impls::<impl std::cmp::PartialOrd for &i32>::lt
+
+Check 127: std::cmp::impls::<impl std::cmp::PartialOrd for &i32>::lt.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2109:35 in function std::cmp::impls::<impl std::cmp::PartialOrd for &i32>::lt
+
+Check 128: std::cmp::impls::<impl std::cmp::PartialOrd for &i32>::lt.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2109:35 in function std::cmp::impls::<impl std::cmp::PartialOrd for &i32>::lt
+
+Check 129: std::cmp::impls::<impl std::cmp::PartialOrd for &i32>::lt.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2109:35 in function std::cmp::impls::<impl std::cmp::PartialOrd for &i32>::lt
+
+Check 130: std::cmp::impls::<impl std::cmp::PartialOrd for &i32>::lt.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2109:35 in function std::cmp::impls::<impl std::cmp::PartialOrd for &i32>::lt
+
+Check 131: core::fmt::rt::<impl std::fmt::Arguments<'_>>::new_const::<1>.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/fmt/rt.rs:196:34 in function core::fmt::rt::<impl std::fmt::Arguments<'_>>::new_const::<1>
+
+Check 132: std::alloc::Layout::size.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/alloc/layout.rs:150:9 in function std::alloc::Layout::size
+
+Check 133: std::alloc::Layout::size.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/alloc/layout.rs:150:9 in function std::alloc::Layout::size
+
+Check 134: std::alloc::Layout::size.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/alloc/layout.rs:150:9 in function std::alloc::Layout::size
+
+Check 135: std::alloc::Layout::size.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/alloc/layout.rs:150:9 in function std::alloc::Layout::size
+
+Check 136: std::alloc::Layout::size.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/alloc/layout.rs:150:9 in function std::alloc::Layout::size
+
+Check 137: std::alloc::Layout::size.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/alloc/layout.rs:150:9 in function std::alloc::Layout::size
+
+Check 138: alloc::raw_vec::RawVecInner::current_memory.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/raw_vec/mod.rs:523:39 in function alloc::raw_vec::RawVecInner::current_memory
+
+Check 139: alloc::raw_vec::RawVecInner::current_memory.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/raw_vec/mod.rs:523:39 in function alloc::raw_vec::RawVecInner::current_memory
+
+Check 140: alloc::raw_vec::RawVecInner::current_memory.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/raw_vec/mod.rs:523:39 in function alloc::raw_vec::RawVecInner::current_memory
+
+Check 141: alloc::raw_vec::RawVecInner::current_memory.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/raw_vec/mod.rs:523:39 in function alloc::raw_vec::RawVecInner::current_memory
+
+Check 142: alloc::raw_vec::RawVecInner::current_memory.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/raw_vec/mod.rs:523:39 in function alloc::raw_vec::RawVecInner::current_memory
+
+Check 143: alloc::raw_vec::RawVecInner::current_memory.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/raw_vec/mod.rs:523:39 in function alloc::raw_vec::RawVecInner::current_memory
+
+Check 144: alloc::raw_vec::RawVecInner::current_memory.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/raw_vec/mod.rs:531:67 in function alloc::raw_vec::RawVecInner::current_memory
+
+Check 145: alloc::raw_vec::RawVecInner::current_memory.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/raw_vec/mod.rs:531:67 in function alloc::raw_vec::RawVecInner::current_memory
+
+Check 146: alloc::raw_vec::RawVecInner::current_memory.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/raw_vec/mod.rs:531:67 in function alloc::raw_vec::RawVecInner::current_memory
+
+Check 147: alloc::raw_vec::RawVecInner::current_memory.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/raw_vec/mod.rs:531:67 in function alloc::raw_vec::RawVecInner::current_memory
+
+Check 148: alloc::raw_vec::RawVecInner::current_memory.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/raw_vec/mod.rs:531:67 in function alloc::raw_vec::RawVecInner::current_memory
+
+Check 149: alloc::raw_vec::RawVecInner::current_memory.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/raw_vec/mod.rs:531:67 in function alloc::raw_vec::RawVecInner::current_memory
+
+Check 150: alloc::raw_vec::RawVecInner::current_memory.pointer_dereference.13
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/raw_vec/mod.rs:533:23 in function alloc::raw_vec::RawVecInner::current_memory
+
+Check 151: alloc::raw_vec::RawVecInner::current_memory.pointer_dereference.14
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/raw_vec/mod.rs:533:23 in function alloc::raw_vec::RawVecInner::current_memory
+
+Check 152: alloc::raw_vec::RawVecInner::current_memory.pointer_dereference.15
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/raw_vec/mod.rs:533:23 in function alloc::raw_vec::RawVecInner::current_memory
+
+Check 153: alloc::raw_vec::RawVecInner::current_memory.pointer_dereference.16
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/raw_vec/mod.rs:533:23 in function alloc::raw_vec::RawVecInner::current_memory
+
+Check 154: alloc::raw_vec::RawVecInner::current_memory.pointer_dereference.17
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/raw_vec/mod.rs:533:23 in function alloc::raw_vec::RawVecInner::current_memory
+
+Check 155: alloc::raw_vec::RawVecInner::current_memory.pointer_dereference.18
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/raw_vec/mod.rs:533:23 in function alloc::raw_vec::RawVecInner::current_memory
+
+Check 156: alloc::raw_vec::RawVecInner::current_memory.pointer_dereference.19
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/raw_vec/mod.rs:524:13 in function alloc::raw_vec::RawVecInner::current_memory
+
+Check 157: <(std::collections::Bound<&i32>, std::collections::Bound<&i32>) as std::ops::RangeBounds<i32>>::start_bound.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/range.rs:1209:9 in function <(std::collections::Bound<&i32>, std::collections::Bound<&i32>) as std::ops::RangeBounds<i32>>::start_bound
+
+Check 158: <(std::collections::Bound<&i32>, std::collections::Bound<&i32>) as std::ops::RangeBounds<i32>>::start_bound.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/range.rs:1209:9 in function <(std::collections::Bound<&i32>, std::collections::Bound<&i32>) as std::ops::RangeBounds<i32>>::start_bound
+
+Check 159: <(std::collections::Bound<&i32>, std::collections::Bound<&i32>) as std::ops::RangeBounds<i32>>::start_bound.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/range.rs:1209:9 in function <(std::collections::Bound<&i32>, std::collections::Bound<&i32>) as std::ops::RangeBounds<i32>>::start_bound
+
+Check 160: <(std::collections::Bound<&i32>, std::collections::Bound<&i32>) as std::ops::RangeBounds<i32>>::start_bound.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/range.rs:1209:9 in function <(std::collections::Bound<&i32>, std::collections::Bound<&i32>) as std::ops::RangeBounds<i32>>::start_bound
+
+Check 161: <(std::collections::Bound<&i32>, std::collections::Bound<&i32>) as std::ops::RangeBounds<i32>>::start_bound.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/range.rs:1209:9 in function <(std::collections::Bound<&i32>, std::collections::Bound<&i32>) as std::ops::RangeBounds<i32>>::start_bound
+
+Check 162: <(std::collections::Bound<&i32>, std::collections::Bound<&i32>) as std::ops::RangeBounds<i32>>::start_bound.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/range.rs:1209:9 in function <(std::collections::Bound<&i32>, std::collections::Bound<&i32>) as std::ops::RangeBounds<i32>>::start_bound
+
+Check 163: std::option::Option::<&i32>::unwrap.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:1013:15 in function std::option::Option::<&i32>::unwrap
+
+Check 164: <bolero::DefaultEngine as bolero::Engine<bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, i32>>>::run.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../../../../home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-kani-0.13.0/src/lib.rs:32:19 in function <bolero::DefaultEngine as bolero::Engine<bolero::bolero_engine::ClonedGeneratorTest<{closure@tests/idempotence_test.rs:12:19: 12:22}, bolero::generator::bolero_generator::TypeValueGenerator<i32>, i32>>>::run
+
+Check 165: bolero::bolero_engine::driver::Options::max_depth_or_default.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../../../../home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-generator-0.13.5/src/driver/options.rs:78:9 in function bolero::bolero_engine::driver::Options::max_depth_or_default
+
+Check 166: bolero::bolero_engine::driver::Options::max_depth_or_default.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../../../../home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-generator-0.13.5/src/driver/options.rs:78:9 in function bolero::bolero_engine::driver::Options::max_depth_or_default
+
+Check 167: bolero::bolero_engine::driver::Options::max_depth_or_default.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../../../../home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-generator-0.13.5/src/driver/options.rs:78:9 in function bolero::bolero_engine::driver::Options::max_depth_or_default
+
+Check 168: bolero::bolero_engine::driver::Options::max_depth_or_default.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../../../../home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-generator-0.13.5/src/driver/options.rs:78:9 in function bolero::bolero_engine::driver::Options::max_depth_or_default
+
+Check 169: bolero::bolero_engine::driver::Options::max_depth_or_default.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../../../../home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-generator-0.13.5/src/driver/options.rs:78:9 in function bolero::bolero_engine::driver::Options::max_depth_or_default
+
+Check 170: bolero::bolero_engine::driver::Options::max_depth_or_default.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../../../../home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-generator-0.13.5/src/driver/options.rs:78:9 in function bolero::bolero_engine::driver::Options::max_depth_or_default
+
+Check 171: alloc::raw_vec::RawVecInner::non_null::<u8>.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/raw_vec/mod.rs:504:9 in function alloc::raw_vec::RawVecInner::non_null::<u8>
+
+Check 172: alloc::raw_vec::RawVecInner::non_null::<u8>.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/raw_vec/mod.rs:504:9 in function alloc::raw_vec::RawVecInner::non_null::<u8>
+
+Check 173: alloc::raw_vec::RawVecInner::non_null::<u8>.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/raw_vec/mod.rs:504:9 in function alloc::raw_vec::RawVecInner::non_null::<u8>
+
+Check 174: alloc::raw_vec::RawVecInner::non_null::<u8>.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/raw_vec/mod.rs:504:9 in function alloc::raw_vec::RawVecInner::non_null::<u8>
+
+Check 175: alloc::raw_vec::RawVecInner::non_null::<u8>.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/raw_vec/mod.rs:504:9 in function alloc::raw_vec::RawVecInner::non_null::<u8>
+
+Check 176: alloc::raw_vec::RawVecInner::non_null::<u8>.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/raw_vec/mod.rs:504:9 in function alloc::raw_vec::RawVecInner::non_null::<u8>
+
+Check 177: alloc::raw_vec::RawVecInner::deallocate.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/raw_vec/mod.rs:832:38 in function alloc::raw_vec::RawVecInner::deallocate
+
+Check 178: <std::option::Option<std::time::Duration> as std::default::Default>::default.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2231:9 in function <std::option::Option<std::time::Duration> as std::default::Default>::default
+
+Check 179: std::cmp::impls::<impl std::cmp::PartialOrd for &i32>::le.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2113:28 in function std::cmp::impls::<impl std::cmp::PartialOrd for &i32>::le
+
+Check 180: std::cmp::impls::<impl std::cmp::PartialOrd for &i32>::le.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2113:28 in function std::cmp::impls::<impl std::cmp::PartialOrd for &i32>::le
+
+Check 181: std::cmp::impls::<impl std::cmp::PartialOrd for &i32>::le.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2113:28 in function std::cmp::impls::<impl std::cmp::PartialOrd for &i32>::le
+
+Check 182: std::cmp::impls::<impl std::cmp::PartialOrd for &i32>::le.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2113:28 in function std::cmp::impls::<impl std::cmp::PartialOrd for &i32>::le
+
+Check 183: std::cmp::impls::<impl std::cmp::PartialOrd for &i32>::le.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2113:28 in function std::cmp::impls::<impl std::cmp::PartialOrd for &i32>::le
+
+Check 184: std::cmp::impls::<impl std::cmp::PartialOrd for &i32>::le.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2113:28 in function std::cmp::impls::<impl std::cmp::PartialOrd for &i32>::le
+
+Check 185: std::cmp::impls::<impl std::cmp::PartialOrd for &i32>::le.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2113:35 in function std::cmp::impls::<impl std::cmp::PartialOrd for &i32>::le
+
+Check 186: std::cmp::impls::<impl std::cmp::PartialOrd for &i32>::le.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2113:35 in function std::cmp::impls::<impl std::cmp::PartialOrd for &i32>::le
+
+Check 187: std::cmp::impls::<impl std::cmp::PartialOrd for &i32>::le.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2113:35 in function std::cmp::impls::<impl std::cmp::PartialOrd for &i32>::le
+
+Check 188: std::cmp::impls::<impl std::cmp::PartialOrd for &i32>::le.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2113:35 in function std::cmp::impls::<impl std::cmp::PartialOrd for &i32>::le
+
+Check 189: std::cmp::impls::<impl std::cmp::PartialOrd for &i32>::le.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2113:35 in function std::cmp::impls::<impl std::cmp::PartialOrd for &i32>::le
+
+Check 190: std::cmp::impls::<impl std::cmp::PartialOrd for &i32>::le.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2113:35 in function std::cmp::impls::<impl std::cmp::PartialOrd for &i32>::le
+
+Check 191: <() as bolero::bolero_engine::IntoResult>::into_result.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../../../../home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-engine-0.13.4/src/result.rs:11:9 in function <() as bolero::bolero_engine::IntoResult>::into_result
+
+Check 192: std::option::Option::<i32>::as_ref.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:744:15 in function std::option::Option::<i32>::as_ref
+
+Check 193: std::option::Option::<i32>::as_ref.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:744:15 in function std::option::Option::<i32>::as_ref
+
+Check 194: std::option::Option::<i32>::as_ref.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:744:15 in function std::option::Option::<i32>::as_ref
+
+Check 195: std::option::Option::<i32>::as_ref.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:744:15 in function std::option::Option::<i32>::as_ref
+
+Check 196: std::option::Option::<i32>::as_ref.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:744:15 in function std::option::Option::<i32>::as_ref
+
+Check 197: std::option::Option::<i32>::as_ref.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:744:15 in function std::option::Option::<i32>::as_ref
+
+Check 198: std::option::Option::<i32>::as_ref.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:746:21 in function std::option::Option::<i32>::as_ref
+
+Check 199: std::option::Option::<i32>::is_some.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:635:18 in function std::option::Option::<i32>::is_some
+
+Check 200: std::option::Option::<i32>::is_some.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:635:18 in function std::option::Option::<i32>::is_some
+
+Check 201: std::option::Option::<i32>::is_some.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:635:18 in function std::option::Option::<i32>::is_some
+
+Check 202: std::option::Option::<i32>::is_some.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:635:18 in function std::option::Option::<i32>::is_some
+
+Check 203: std::option::Option::<i32>::is_some.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:635:18 in function std::option::Option::<i32>::is_some
+
+Check 204: std::option::Option::<i32>::is_some.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:635:18 in function std::option::Option::<i32>::is_some
+
+Check 205: std::cmp::impls::<impl std::cmp::PartialOrd for i32>::lt.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:1903:50 in function std::cmp::impls::<impl std::cmp::PartialOrd for i32>::lt
+
+Check 206: std::cmp::impls::<impl std::cmp::PartialOrd for i32>::lt.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:1903:50 in function std::cmp::impls::<impl std::cmp::PartialOrd for i32>::lt
+
+Check 207: std::cmp::impls::<impl std::cmp::PartialOrd for i32>::lt.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:1903:50 in function std::cmp::impls::<impl std::cmp::PartialOrd for i32>::lt
+
+Check 208: std::cmp::impls::<impl std::cmp::PartialOrd for i32>::lt.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:1903:50 in function std::cmp::impls::<impl std::cmp::PartialOrd for i32>::lt
+
+Check 209: std::cmp::impls::<impl std::cmp::PartialOrd for i32>::lt.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:1903:50 in function std::cmp::impls::<impl std::cmp::PartialOrd for i32>::lt
+
+Check 210: std::cmp::impls::<impl std::cmp::PartialOrd for i32>::lt.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:1903:50 in function std::cmp::impls::<impl std::cmp::PartialOrd for i32>::lt
+
+Check 211: std::cmp::impls::<impl std::cmp::PartialOrd for i32>::lt.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:1903:59 in function std::cmp::impls::<impl std::cmp::PartialOrd for i32>::lt
+
+Check 212: std::cmp::impls::<impl std::cmp::PartialOrd for i32>::lt.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:1903:59 in function std::cmp::impls::<impl std::cmp::PartialOrd for i32>::lt
+
+Check 213: std::cmp::impls::<impl std::cmp::PartialOrd for i32>::lt.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:1903:59 in function std::cmp::impls::<impl std::cmp::PartialOrd for i32>::lt
+
+Check 214: std::cmp::impls::<impl std::cmp::PartialOrd for i32>::lt.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:1903:59 in function std::cmp::impls::<impl std::cmp::PartialOrd for i32>::lt
+
+Check 215: std::cmp::impls::<impl std::cmp::PartialOrd for i32>::lt.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:1903:59 in function std::cmp::impls::<impl std::cmp::PartialOrd for i32>::lt
+
+Check 216: std::cmp::impls::<impl std::cmp::PartialOrd for i32>::lt.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:1903:59 in function std::cmp::impls::<impl std::cmp::PartialOrd for i32>::lt
+
+Check 217: std::ptr::drop_in_place::<std::result::Result<bool, bolero::bolero_engine::panic::PanicError>>.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mod.rs:805:1 in function std::ptr::drop_in_place::<std::result::Result<bool, bolero::bolero_engine::panic::PanicError>>
+
+Check 218: std::ptr::drop_in_place::<std::result::Result<bool, bolero::bolero_engine::panic::PanicError>>.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mod.rs:805:1 in function std::ptr::drop_in_place::<std::result::Result<bool, bolero::bolero_engine::panic::PanicError>>
+
+Check 219: std::ptr::drop_in_place::<std::result::Result<bool, bolero::bolero_engine::panic::PanicError>>.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mod.rs:805:1 in function std::ptr::drop_in_place::<std::result::Result<bool, bolero::bolero_engine::panic::PanicError>>
+
+Check 220: std::ptr::drop_in_place::<std::result::Result<bool, bolero::bolero_engine::panic::PanicError>>.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mod.rs:805:1 in function std::ptr::drop_in_place::<std::result::Result<bool, bolero::bolero_engine::panic::PanicError>>
+
+Check 221: std::ptr::drop_in_place::<std::result::Result<bool, bolero::bolero_engine::panic::PanicError>>.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mod.rs:805:1 in function std::ptr::drop_in_place::<std::result::Result<bool, bolero::bolero_engine::panic::PanicError>>
+
+Check 222: std::ptr::drop_in_place::<std::result::Result<bool, bolero::bolero_engine::panic::PanicError>>.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mod.rs:805:1 in function std::ptr::drop_in_place::<std::result::Result<bool, bolero::bolero_engine::panic::PanicError>>
+
+Check 223: <std::vec::Vec<u8> as std::ops::Drop>::drop.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:4047:81 in function <std::vec::Vec<u8> as std::ops::Drop>::drop
+
+Check 224: <std::vec::Vec<u8> as std::ops::Drop>::drop.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:4047:81 in function <std::vec::Vec<u8> as std::ops::Drop>::drop
+
+Check 225: <std::vec::Vec<u8> as std::ops::Drop>::drop.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:4047:81 in function <std::vec::Vec<u8> as std::ops::Drop>::drop
+
+Check 226: <std::vec::Vec<u8> as std::ops::Drop>::drop.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:4047:81 in function <std::vec::Vec<u8> as std::ops::Drop>::drop
+
+Check 227: <std::vec::Vec<u8> as std::ops::Drop>::drop.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:4047:81 in function <std::vec::Vec<u8> as std::ops::Drop>::drop
+
+Check 228: <std::vec::Vec<u8> as std::ops::Drop>::drop.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:4047:81 in function <std::vec::Vec<u8> as std::ops::Drop>::drop
+
+Check 229: std::ptr::drop_in_place::<std::option::Option<std::string::String>>.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mod.rs:805:1 in function std::ptr::drop_in_place::<std::option::Option<std::string::String>>
+
+Check 230: std::ptr::drop_in_place::<std::option::Option<std::string::String>>.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mod.rs:805:1 in function std::ptr::drop_in_place::<std::option::Option<std::string::String>>
+
+Check 231: std::ptr::drop_in_place::<std::option::Option<std::string::String>>.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mod.rs:805:1 in function std::ptr::drop_in_place::<std::option::Option<std::string::String>>
+
+Check 232: std::ptr::drop_in_place::<std::option::Option<std::string::String>>.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mod.rs:805:1 in function std::ptr::drop_in_place::<std::option::Option<std::string::String>>
+
+Check 233: std::ptr::drop_in_place::<std::option::Option<std::string::String>>.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mod.rs:805:1 in function std::ptr::drop_in_place::<std::option::Option<std::string::String>>
+
+Check 234: std::ptr::drop_in_place::<std::option::Option<std::string::String>>.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mod.rs:805:1 in function std::ptr::drop_in_place::<std::option::Option<std::string::String>>
+
+Check 235: std::ptr::Alignment::new.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/alignment.rs:64:13 in function std::ptr::Alignment::new
+
+Check 236: std::alloc::Layout::is_size_align_valid.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../../../../home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/alloc/layout.rs:79:27 in function std::alloc::Layout::is_size_align_valid
+
+
+SUMMARY:
+ ** 2 of 235 failed (1 unreachable)
+
+ ** 1 of 1 cover properties satisfied
+
+Failed Checks: attempt to negate with overflow
+ File: "/home/runner/.rustup/toolchains/nightly-2025-11-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/num/int_macros.rs", line 3547, in core::num::<impl i32>::abs
+Failed Checks: assertion failed: weird_addition(weird_addition(a, a), a) == weird_addition(a, a)
+ File: "tests/idempotence_test.rs", line 13, in idempotence_test::{closure#0}
+
+VERIFICATION:- FAILED
+Verification Time: 0.24481927s
+
+Manual Harness Summary:
+Verification failed for - idempotence_test
+Complete - 0 successfully verified harnesses, 1 failures, 1 total.
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.85s
+   Compiling migrate-bolero v0.1.0 (/mnt/c/Users/nessi/Downloads/migrate-bolero)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.18s
+   Compiling migrate-bolero v0.1.0 (/mnt/c/Users/nessi/Downloads/migrate-bolero)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.50s
+   Compiling migrate-bolero v0.1.0 (/mnt/c/Users/nessi/Downloads/migrate-bolero)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.55s
+   Compiling migrate-bolero v0.1.0 (/mnt/c/Users/nessi/Downloads/migrate-bolero)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.58s
+   Compiling migrate-bolero v0.1.0 (/mnt/c/Users/nessi/Downloads/migrate-bolero)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.52s
+error: getting status result from command "cargo" "kani" "--tests" "--harness" "idempotence_test": process exited with status 1
