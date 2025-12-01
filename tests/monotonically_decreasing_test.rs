@@ -10,6 +10,6 @@ fn monotonically_decreasing_test() {
         .with_type::<(i32, i32)>()
         .cloned()
         .for_each(|(a, b)| {
-            assert!(max(a, b) <= a);
+            assert!(add(a, b) <= a);
         })
 }

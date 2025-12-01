@@ -10,6 +10,6 @@ fn commutativity_test() {
         .with_type::<(i32, i32)>()
         .cloned()
         .for_each(|(a, b)| {
-            assert_eq!(max(a, b), max(b, a));
+            assert_eq!(add(a, b), add(b, a));
         })
 }

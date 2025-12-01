@@ -10,6 +10,6 @@ fn associativity_test() {
         .with_type::<(i32, i32, i32)>()
         .cloned()
         .for_each(|(a, b, c)| {
-            assert_eq!(max(max(a, b), c), max(a, max(b, c)));
+            assert_eq!(add(add(a, b), c), add(a, add(b, c)));
         })
 }

@@ -10,6 +10,6 @@ fn idempotence_test() {
         .with_type::<i32>()
         .cloned()
         .for_each(|a| {
-            assert_eq!(max(max(a, a), a), max(a, a));
+            assert_eq!(add(add(a, a), a), add(a, a));
         })
 }
