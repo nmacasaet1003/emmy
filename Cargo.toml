@@ -29,5 +29,9 @@ name = "idempotence_test"
 harness = false
 
 [[test]]
-name = "monotonicity_test"
+name = "monotonically_increasing_test"
+harness = false
+
+[[test]]
+name = "monotonically_decreasing_test"
 harness = false

@@ -1,11 +1,11 @@
 use migrate_bolero::*;
 
 fn main() {
-    monotonicity_test();
+    monotonically_increasing_test();
 }
 
 #[cfg_attr(kani, kani::proof)]
-fn monotonicity_test() {
+fn monotonically_increasing_test() {
     bolero::check!()
         .with_type::<(i32, i32)>()
         .cloned()

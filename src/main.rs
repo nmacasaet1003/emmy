@@ -2,7 +2,7 @@ use std::process::Command;
 use std::fs;
 use std::io::Write;
 
-const ALGEBRAIC_PROPERTIES: [&'static str; 4] = ["associativity", "commutativity", "idempotence", "monotonicity"];
+const ALGEBRAIC_PROPERTIES: [&'static str; 5] = ["associativity", "commutativity", "idempotence", "monotonically_increasing", "monotonically_decreasing"];
 
 fn generate_test_harness(property: &str, function_name: &str) -> anyhow::Result<()> {
     
@@ -17,7 +17,8 @@ fn generate_test_harness(property: &str, function_name: &str) -> anyhow::Result<
             "commutativity" => function_name.to_string() + "(a, b), " + function_name + "(b, a)",
             "idempotence" => function_name.to_string() + "(" + function_name + "(a, a), a), " 
                 + function_name + "(a, a)",
-            "monotonicity" => function_name.to_string() + "(a, b) >= a",
+            "monotonically_increasing" => function_name.to_string() + "(a, b) >= a",
+            "monotonically_decreasing" => function_name.to_string() + "(a, b) <= a",
             _ => "Property not found.".to_string(),
         };
 
@@ -83,7 +84,7 @@ fn test_property(property: &str, function_name: &str) {
 
 fn main() {
 
-    let function_name = "weird_addition";
+    let function_name = "max";
     println!("Starting algebraic properties tests...");
     println!("Testing for function: {}", function_name);
     println!("----------------------------------------");
