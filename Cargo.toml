@@ -29,6 +29,10 @@ name = "idempotence_test"
 harness = false
 
 [[test]]
+name = "injectivity_test"
+harness = false
+
+[[test]]
 name = "monotonically_increasing_test"
 harness = false
 

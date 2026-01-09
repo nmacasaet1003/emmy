@@ -29,6 +29,8 @@ Programmer notes:
 - The UDF must be defined in lib.rs.
 - The program has some limitations/edge cases:
     - This program can only test one function at a time.
+    - This program can only handle binary functions.
+    - This program can only handle a fixed datatype.
     - The program does not compile if the test files contain a function that is no longer
     defined in lib.rs.
     - The user must specify in main.rs which function in lib.rs they would like to verify
@@ -60,6 +62,7 @@ fn generate_test_harness(property: &str, function_name: &str) -> anyhow::Result<
                 + function_name + "(a, a)",
             "monotonically_increasing" => function_name.to_string() + "(a, b) >= a",
             "monotonically_decreasing" => function_name.to_string() + "(a, b) <= a",
+            "injectivity" => function_name.to_string() + "(a), " + function_name + "(b)",
             _ => "Property not found.".to_string(),
         };
 
@@ -73,7 +76,7 @@ fn generate_test_harness(property: &str, function_name: &str) -> anyhow::Result<
 }
 
 /* Submits the needed commands to run the tests */
-fn test_property(property: &str, function_name: &str) {
+fn verify(property: &str, function_name: &str) {
 
     /* Generate the test harness files for each property */
     let _ = generate_test_harness(property, function_name);
@@ -135,7 +138,7 @@ fn test_property(property: &str, function_name: &str) {
 fn main() {
 
     /* USER: Write the name of the desired function here. It MUST be defined in lib.rs */
-    let function_name = "add";
+    let function_name = "max";
 
     /* Alert the user that we are starting! */
     println!("Starting algebraic properties tests...");
@@ -145,7 +148,7 @@ fn main() {
     /* Iterate through the five algebraic properties and test the function against each one */
     for property in ALGEBRAIC_PROPERTIES.iter() {
         println!("Testing property: {}", property);
-        test_property(property, function_name);
+        verify(property, function_name);
         println!("----------------------------------------");
     }
     

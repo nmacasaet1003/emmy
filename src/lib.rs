@@ -37,3 +37,7 @@ pub fn abs_diff(a: i32, b: i32) -> i32 {
 pub fn weird_addition(a: i32, b: i32) -> i32 {
     a.wrapping_add(b).wrapping_add(42)
 }
+
+pub fn f(x: i32) -> i32 {
+    x
+}
