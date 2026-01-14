@@ -1,6 +1,7 @@
 use std::process::Command;
 use std::fs;
 use std::io::Write;
+use tokio::spawn;
 
 const ALGEBRAIC_PROPERTIES: [&'static str; 5] = ["associativity", "commutativity", "idempotence", "monotonically_increasing", "monotonically_decreasing"];
 
@@ -29,7 +30,6 @@ Programmer notes:
 - The UDF must be defined in lib.rs.
 - The program has some limitations/edge cases:
     - This program can only test one function at a time.
-    - This program can only handle binary functions.
     - This program can only handle a fixed datatype.
     - The program does not compile if the test files contain a function that is no longer
     defined in lib.rs.
@@ -81,9 +81,16 @@ fn verify(property: &str, function_name: &str) {
     /* Generate the test harness files for each property */
     let _ = generate_test_harness(property, function_name);
 
+    /* Run each verifier against the property using the newly generated test harnesses */
+    libfuzzer_verify(property);
+    kani_verify(property);
+    
+}
+
+fn libfuzzer_verify(property: &str) {
+
     /* Create the test harness name that each engine will look for */
     let libfuzzer_harness = property.to_string() + "_test";
-    let kani_harness = property.to_string() + "_test";
 
     /* Run the Libfuzzer test using Bolero */
     let output_fuzz = Command::new("cargo")
@@ -109,6 +116,13 @@ fn verify(property: &str, function_name: &str) {
         println!("Fuzz target passed: {}", property);
     }
 
+}
+
+fn kani_verify(property: &str) {
+
+    /* Create the test harness name that each engine will look for */
+    let kani_harness = property.to_string() + "_test";
+
     /* Run the Kani test using Bolero */ 
     let output_kani = Command::new("cargo")
         .arg("bolero")
@@ -132,7 +146,7 @@ fn verify(property: &str, function_name: &str) {
     } else {
         println!("Kani target passed: {}", property);
     }
-    
+
 }
 
 fn main() {

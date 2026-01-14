@@ -1,0 +1,42 @@
+Kani Rust Verifier 0.66.0 (cargo plugin)
+error[E0061]: this function takes 1 argument but 2 arguments were supplied
+  --> src/main.rs:84:5
+   |
+84 |     libfuzzer_verify(property, function_name);
+   |     ^^^^^^^^^^^^^^^^           ------------- unexpected argument #2 of type `&str`
+   |
+note: function defined here
+  --> src/main.rs:89:4
+   |
+89 | fn libfuzzer_verify(property: &str) {
+   |    ^^^^^^^^^^^^^^^^
+help: remove the extra argument
+   |
+84 -     libfuzzer_verify(property, function_name);
+84 +     libfuzzer_verify(property);
+   |
+
+error[E0061]: this function takes 1 argument but 2 arguments were supplied
+   --> src/main.rs:85:5
+    |
+ 85 |     kani_verify(property, function_name);
+    |     ^^^^^^^^^^^           ------------- unexpected argument #2 of type `&str`
+    |
+note: function defined here
+   --> src/main.rs:120:4
+    |
+120 | fn kani_verify(property: &str) {
+    |    ^^^^^^^^^^^
+help: remove the extra argument
+    |
+ 85 -     kani_verify(property, function_name);
+ 85 +     kani_verify(property);
+    |
+
+For more information about this error, try `rustc --explain E0061`.
+error: Failed to execute cargo (exit status: 101). Found 2 compilation errors.
+   Compiling migrate-bolero v0.1.0 (/mnt/c/Users/nessi/Downloads/migrate-bolero)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.03s
+   Compiling migrate-bolero v0.1.0 (/mnt/c/Users/nessi/Downloads/migrate-bolero)
+error: could not compile `migrate-bolero` (bin "migrate-bolero" test) due to 2 previous errors
+error: getting status result from command "cargo" "kani" "--tests" "--harness" "commutativity_test": process exited with status 1
