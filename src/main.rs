@@ -1,7 +1,7 @@
 use std::process::Command;
 use std::fs;
 use std::io::Write;
-use tokio::spawn;
+use tokio::select;
 
 const ALGEBRAIC_PROPERTIES: [&'static str; 5] = ["associativity", "commutativity", "idempotence", "monotonically_increasing", "monotonically_decreasing"];
 
@@ -76,18 +76,26 @@ fn generate_test_harness(property: &str, function_name: &str) -> anyhow::Result<
 }
 
 /* Submits the needed commands to run the tests */
-fn verify(property: &str, function_name: &str) {
+async fn verify(property: &str, function_name: &str) {
 
     /* Generate the test harness files for each property */
     let _ = generate_test_harness(property, function_name);
 
-    /* Run each verifier against the property using the newly generated test harnesses */
-    libfuzzer_verify(property);
-    kani_verify(property);
+    let _ = select! {
+
+        _ = libfuzzer_verify(property) => {
+            
+        }
+
+        _ = kani_verify(property) => {
+            
+        }
+
+    };
     
 }
 
-fn libfuzzer_verify(property: &str) {
+async fn libfuzzer_verify(property: &str) {
 
     /* Create the test harness name that each engine will look for */
     let libfuzzer_harness = property.to_string() + "_test";
@@ -118,7 +126,7 @@ fn libfuzzer_verify(property: &str) {
 
 }
 
-fn kani_verify(property: &str) {
+async fn kani_verify(property: &str) {
 
     /* Create the test harness name that each engine will look for */
     let kani_harness = property.to_string() + "_test";
@@ -149,7 +157,8 @@ fn kani_verify(property: &str) {
 
 }
 
-fn main() {
+#[tokio::main]
+async fn main() {
 
     /* USER: Write the name of the desired function here. It MUST be defined in lib.rs */
     let function_name = "max";
@@ -162,7 +171,7 @@ fn main() {
     /* Iterate through the five algebraic properties and test the function against each one */
     for property in ALGEBRAIC_PROPERTIES.iter() {
         println!("Testing property: {}", property);
-        verify(property, function_name);
+        verify(property, function_name).await;
         println!("----------------------------------------");
     }
     

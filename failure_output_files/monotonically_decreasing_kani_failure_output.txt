@@ -1,66 +1,10 @@
 Kani Rust Verifier 0.66.0 (cargo plugin)
-warning: unused import: `tokio::spawn`
- --> src/main.rs:4:5
-  |
-4 | use tokio::spawn;
-  |     ^^^^^^^^^^^^
-  |
-  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
-
-warning: unused import: `tokio::spawn`
- --> src/main.rs:4:5
-  |
-4 | use tokio::spawn;
-  |     ^^^^^^^^^^^^
-  |
-  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
-
-warning: unused import: `tokio::spawn`
- --> src/main.rs:4:5
-  |
-4 | use tokio::spawn;
-  |     ^^^^^^^^^^^^
-  |
-  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
-
-warning: unused import: `tokio::spawn`
- --> src/main.rs:4:5
-  |
-4 | use tokio::spawn;
-  |     ^^^^^^^^^^^^
-  |
-  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
-
-warning: unused import: `tokio::spawn`
- --> src/main.rs:4:5
-  |
-4 | use tokio::spawn;
-  |     ^^^^^^^^^^^^
-  |
-  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
-
-warning: unused import: `tokio::spawn`
- --> src/main.rs:4:5
-  |
-4 | use tokio::spawn;
-  |     ^^^^^^^^^^^^
-  |
-  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
-
 warning: Found the following unsupported constructs:
              - caller_location (1)
              - foreign function (1)
          
          Verification will fail if one or more of these constructs is reachable.
          See https://model-checking.github.io/kani/rust-feature-support.html for more details.
-
-warning: unused import: `tokio::spawn`
- --> src/main.rs:4:5
-  |
-4 | use tokio::spawn;
-  |     ^^^^^^^^^^^^
-  |
-  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
 
 Checking harness monotonically_decreasing_test...
 CBMC 6.8.0 (cbmc-6.8.0)
@@ -72,28 +16,28 @@ Removal of function pointers and virtual functions
 Generic Property Instrumentation
 Running with 16 object bits, 48 offset bits (user-specified)
 Starting Bounded Model Checking
-Runtime Symex: 0.0658055s
+Runtime Symex: 0.0714728s
 size of program expression: 3263 steps
 slicing removed 2398 assignments
 Generated 125 VCC(s), 4 remaining after simplification
-Runtime Postprocess Equation: 0.000796895s
+Runtime Postprocess Equation: 0.000830457s
 Passing problem to propositional reduction
 converting SSA
-Runtime Convert SSA: 0.00511986s
+Runtime Convert SSA: 0.00618557s
 Running propositional reduction
 Post-processing
-Runtime Post-process: 8.037e-06s
+Runtime Post-process: 6.496e-06s
 Solving with CaDiCaL 2.0.0
 11775 variables, 16672 clauses
 SAT checker: instance is SATISFIABLE
-Runtime Solver: 0.000365607s
-Runtime decision procedure: 0.00573483s
+Runtime Solver: 0.000401196s
+Runtime decision procedure: 0.00685805s
 Running propositional reduction
 Solving with CaDiCaL 2.0.0
 11776 variables, 16673 clauses
 SAT checker: instance is SATISFIABLE
-Runtime Solver: 0.000400678s
-Runtime decision procedure: 0.000551423s
+Runtime Solver: 0.000983879s
+Runtime decision procedure: 0.0013888s
 
 RESULTS:
 Check 1: std::ptr::drop_in_place::<alloc::raw_vec::RawVec<u8>>.safety_check.1
@@ -1291,23 +1235,23 @@ Failed Checks: assertion failed: max(a, b) <= a
  File: "tests/monotonically_decreasing_test.rs", line 13, in monotonically_decreasing_test::{closure#0}
 
 VERIFICATION:- FAILED
-Verification Time: 0.2526296s
+Verification Time: 0.33353s
 
 Manual Harness Summary:
 Verification failed for - monotonically_decreasing_test
 Complete - 0 successfully verified harnesses, 1 failures, 1 total.
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.42s
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.20s
    Compiling migrate-bolero v0.1.0 (/mnt/c/Users/nessi/Downloads/migrate-bolero)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.78s
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.62s
    Compiling migrate-bolero v0.1.0 (/mnt/c/Users/nessi/Downloads/migrate-bolero)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.16s
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.08s
    Compiling migrate-bolero v0.1.0 (/mnt/c/Users/nessi/Downloads/migrate-bolero)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.70s
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.99s
    Compiling migrate-bolero v0.1.0 (/mnt/c/Users/nessi/Downloads/migrate-bolero)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.51s
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.48s
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.06s
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.16s
    Compiling migrate-bolero v0.1.0 (/mnt/c/Users/nessi/Downloads/migrate-bolero)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.97s
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.46s
    Compiling migrate-bolero v0.1.0 (/mnt/c/Users/nessi/Downloads/migrate-bolero)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.42s
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.77s
 error: getting status result from command "cargo" "kani" "--tests" "--harness" "monotonically_decreasing_test": process exited with status 1
