@@ -1,59 +1,6 @@
-warning: unexpected `cfg` condition name: `kani`
- --> tests/idempotence_test.rs:7:12
-  |
-7 | #[cfg_attr(kani, kani::proof)]
-  |            ^^^^
-  |
-  = help: expected names are: `docsrs`, `feature`, and `test` and 31 more
-  = help: consider using a Cargo feature instead
-  = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
-           [lints.rust]
-           unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
-  = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(kani)");` to the top of the `build.rs`
-  = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
-  = note: `#[warn(unexpected_cfgs)]` on by default
-
    Compiling migrate-bolero v0.1.0 (/mnt/c/Users/nessi/Downloads/migrate-bolero)
 warning: unexpected `cfg` condition name: `kani`
- --> tests/monotonically_increasing_test.rs:7:12
-  |
-7 | #[cfg_attr(kani, kani::proof)]
-  |            ^^^^
-  |
-  = help: expected names are: `docsrs`, `feature`, and `test` and 31 more
-  = help: consider using a Cargo feature instead
-  = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
-           [lints.rust]
-           unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
-  = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(kani)");` to the top of the `build.rs`
-  = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
-  = note: `#[warn(unexpected_cfgs)]` on by default
-
-warning: unexpected `cfg` condition name: `kani`
- --> tests/injectivity_test.rs:7:12
-  |
-7 | #[cfg_attr(kani, kani::proof)]
-  |            ^^^^
-  |
-  = help: expected names are: `docsrs`, `feature`, and `test` and 31 more
-  = help: consider using a Cargo feature instead
-  = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
-           [lints.rust]
-           unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
-  = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(kani)");` to the top of the `build.rs`
-  = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
-  = note: `#[warn(unexpected_cfgs)]` on by default
-
-warning: unused import: `tokio::spawn`
- --> src/main.rs:4:5
-  |
-4 | use tokio::spawn;
-  |     ^^^^^^^^^^^^
-  |
-  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
-
-warning: unexpected `cfg` condition name: `kani`
- --> tests/commutativity_test.rs:7:12
+ --> tests/idempotence_test.rs:7:12
   |
 7 | #[cfg_attr(kani, kani::proof)]
   |            ^^^^
@@ -82,13 +29,56 @@ warning: unexpected `cfg` condition name: `kani`
   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
   = note: `#[warn(unexpected_cfgs)]` on by default
 
+warning: unexpected `cfg` condition name: `kani`
+ --> tests/commutativity_test.rs:7:12
+  |
+7 | #[cfg_attr(kani, kani::proof)]
+  |            ^^^^
+  |
+  = help: expected names are: `docsrs`, `feature`, and `test` and 31 more
+  = help: consider using a Cargo feature instead
+  = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+           [lints.rust]
+           unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
+  = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(kani)");` to the top of the `build.rs`
+  = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+  = note: `#[warn(unexpected_cfgs)]` on by default
+
+warning: unexpected `cfg` condition name: `kani`
+ --> tests/injectivity_test.rs:7:12
+  |
+7 | #[cfg_attr(kani, kani::proof)]
+  |            ^^^^
+  |
+  = help: expected names are: `docsrs`, `feature`, and `test` and 31 more
+  = help: consider using a Cargo feature instead
+  = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+           [lints.rust]
+           unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
+  = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(kani)");` to the top of the `build.rs`
+  = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+  = note: `#[warn(unexpected_cfgs)]` on by default
+
+warning: unexpected `cfg` condition name: `kani`
+ --> tests/monotonically_increasing_test.rs:7:12
+  |
+7 | #[cfg_attr(kani, kani::proof)]
+  |            ^^^^
+  |
+  = help: expected names are: `docsrs`, `feature`, and `test` and 31 more
+  = help: consider using a Cargo feature instead
+  = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+           [lints.rust]
+           unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
+  = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(kani)");` to the top of the `build.rs`
+  = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+  = note: `#[warn(unexpected_cfgs)]` on by default
+
 warning: `migrate-bolero` (test "idempotence_test") generated 1 warning
-warning: `migrate-bolero` (test "monotonically_increasing_test") generated 1 warning
-warning: `migrate-bolero` (test "injectivity_test") generated 1 warning
-warning: `migrate-bolero` (bin "migrate-bolero" test) generated 1 warning (run `cargo fix --bin "migrate-bolero" -p migrate-bolero --tests` to apply 1 suggestion)
-warning: `migrate-bolero` (bin "migrate-bolero") generated 1 warning (1 duplicate)
-warning: `migrate-bolero` (test "commutativity_test") generated 1 warning
 warning: `migrate-bolero` (test "associativity_test") generated 1 warning
+warning: `migrate-bolero` (test "commutativity_test") generated 1 warning
+warning: `migrate-bolero` (test "injectivity_test") generated 1 warning
+warning: `migrate-bolero` (test "monotonically_increasing_test") generated 1 warning
 warning: unexpected `cfg` condition name: `kani`
  --> tests/monotonically_decreasing_test.rs:7:12
   |
@@ -105,7 +95,7 @@ warning: unexpected `cfg` condition name: `kani`
   = note: `#[warn(unexpected_cfgs)]` on by default
 
 warning: `migrate-bolero` (test "monotonically_decreasing_test") generated 1 warning
-    Finished `fuzz` profile [optimized + debuginfo] target(s) in 5.94s
+    Finished `fuzz` profile [optimized + debuginfo] target(s) in 9.51s
   Executable unittests src/lib.rs (target/fuzz/build_1bd7b7ad2d9f6c17/x86_64-unknown-linux-gnu/fuzz/deps/migrate_bolero-31b3968ab7a21835)
   Executable unittests src/main.rs (target/fuzz/build_1bd7b7ad2d9f6c17/x86_64-unknown-linux-gnu/fuzz/deps/migrate_bolero-8775905167d5fcfa)
   Executable tests/associativity_test.rs (target/fuzz/build_1bd7b7ad2d9f6c17/x86_64-unknown-linux-gnu/fuzz/deps/associativity_test-a8924706f35111b1)
@@ -115,13 +105,13 @@ warning: `migrate-bolero` (test "monotonically_decreasing_test") generated 1 war
   Executable tests/monotonically_decreasing_test.rs (target/fuzz/build_1bd7b7ad2d9f6c17/x86_64-unknown-linux-gnu/fuzz/deps/monotonically_decreasing_test-6b1350916be25b79)
   Executable tests/monotonically_increasing_test.rs (target/fuzz/build_1bd7b7ad2d9f6c17/x86_64-unknown-linux-gnu/fuzz/deps/monotonically_increasing_test-1afa98d9af3e313e)
 INFO: Running with entropic power schedule (0xFF, 100).
-INFO: Seed: 3996245512
-INFO: Loaded 1 modules   (3948 inline 8-bit counters): 3948 [0x55da5648e5b0, 0x55da5648f51c), 
-INFO: Loaded 1 PC tables (3948 PCs): 3948 [0x55da5648f520,0x55da5649ebe0), 
+INFO: Seed: 3533955661
+INFO: Loaded 1 modules   (3948 inline 8-bit counters): 3948 [0x55abc3ca75b0, 0x55abc3ca851c), 
+INFO: Loaded 1 PC tables (3948 PCs): 3948 [0x55abc3ca8520,0x55abc3cb7be0), 
 INFO:        4 files found in /mnt/c/Users/nessi/Downloads/migrate-bolero/tests/__fuzz__/monotonically_decreasing/corpus
 INFO:        2 files found in /mnt/c/Users/nessi/Downloads/migrate-bolero/tests/__fuzz__/monotonically_decreasing/crashes
 INFO: -max_len is not provided; libFuzzer will not generate inputs larger than 4096 bytes
-INFO: seed corpus: files: 6 min: 1b max: 172b total: 194b rss: 46Mb
+INFO: seed corpus: files: 6 min: 1b max: 172b total: 194b rss: 42Mb
 test failed; shrinking input...
 
 ======================== Test Failure ========================
@@ -139,47 +129,47 @@ note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace.
 
 ==============================================================
 
-==1711== ERROR: libFuzzer: deadly signal
-    #0 0x55da5637c0f1 in __sanitizer_print_stack_trace /rustc/llvm/src/llvm-project/compiler-rt/lib/asan/asan_stack.cpp:87:3
-    #1 0x55da563eb6ed in fuzzer::PrintStackTrace() /home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-libfuzzer-0.13.0/libfuzzer/FuzzerUtil.cpp:210:38
-    #2 0x55da563ddc89 in fuzzer::Fuzzer::CrashCallback() /home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-libfuzzer-0.13.0/libfuzzer/FuzzerLoop.cpp:233:18
-    #3 0x55da563ddc89 in fuzzer::Fuzzer::CrashCallback() /home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-libfuzzer-0.13.0/libfuzzer/FuzzerLoop.cpp:228:6
-    #4 0x7f44e031132f  (/lib/x86_64-linux-gnu/libc.so.6+0x4532f) (BuildId: 274eec488d230825a136fa9c4d85370fed7a0a5e)
-    #5 0x7f44e036ab2b in pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2b) (BuildId: 274eec488d230825a136fa9c4d85370fed7a0a5e)
-    #6 0x7f44e031127d in raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527d) (BuildId: 274eec488d230825a136fa9c4d85370fed7a0a5e)
-    #7 0x7f44e02f48fe in abort (/lib/x86_64-linux-gnu/libc.so.6+0x288fe) (BuildId: 274eec488d230825a136fa9c4d85370fed7a0a5e)
-    #8 0x55da5643dcd9 in std::sys::pal::unix::abort_internal::hcb1f6fb9a582c8b7 /rustc/20383c9f1d84eb9b9c6668a1668ef68a81eae274/library/std/src/sys/pal/unix/mod.rs:365:14
-    #9 0x55da56443758 in std::process::abort::h86c403aa2b7d9e1c /rustc/20383c9f1d84eb9b9c6668a1668ef68a81eae274/library/std/src/process.rs:2511:5
-    #10 0x55da563ba05e in _$LT$bolero_libfuzzer..fuzzer..LibFuzzerEngine$u20$as$u20$bolero_engine..Engine$LT$T$GT$$GT$::run::_$u7b$$u7b$closure$u7d$$u7d$::hbfc0dda160199902 /home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-libfuzzer-0.13.0/src/lib.rs:77:25
-    #11 0x55da563bb6ee in core::ops::function::impls::_$LT$impl$u20$core..ops..function..FnMut$LT$A$GT$$u20$for$u20$$RF$mut$u20$F$GT$::call_mut::h17e2fd83d214fdc4 /rustc/20383c9f1d84eb9b9c6668a1668ef68a81eae274/library/core/src/ops/function.rs:298:21
-    #12 0x55da563bb6ee in LLVMFuzzerTestOneInput /home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-libfuzzer-0.13.0/src/lib.rs:239:9
-    #13 0x55da563de1f0 in fuzzer::Fuzzer::ExecuteCallback(unsigned char const*, unsigned long) /home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-libfuzzer-0.13.0/libfuzzer/FuzzerLoop.cpp:611:17
-    #14 0x55da563e5629 in fuzzer::Fuzzer::RunOne(unsigned char const*, unsigned long, bool, fuzzer::InputInfo*, bool, bool*) /home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-libfuzzer-0.13.0/libfuzzer/FuzzerLoop.cpp:514:18
-    #15 0x55da563e6dc6 in fuzzer::Fuzzer::ReadAndExecuteSeedCorpora(std::vector<fuzzer::SizedFile, std::allocator<fuzzer::SizedFile>>&) /home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-libfuzzer-0.13.0/libfuzzer/FuzzerLoop.cpp:826:13
-    #16 0x55da563e7319 in fuzzer::Fuzzer::Loop(std::vector<fuzzer::SizedFile, std::allocator<fuzzer::SizedFile>>&) /home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-libfuzzer-0.13.0/libfuzzer/FuzzerLoop.cpp:857:28
-    #17 0x55da563d61ae in fuzzer::FuzzerDriver(int*, char***, int (*)(unsigned char const*, unsigned long)) /home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-libfuzzer-0.13.0/libfuzzer/FuzzerDriver.cpp:912:10
-    #18 0x55da563c3ad6 in LLVMFuzzerStartTest /home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-libfuzzer-0.13.0/src/FuzzerAPI.cpp:8:36
-    #19 0x55da563ab9b2 in bolero_libfuzzer::fuzzer::start::h4e7b89fc6a08decf /home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-libfuzzer-0.13.0/src/lib.rs:230:28
-    #20 0x55da563ab9b2 in _$LT$bolero_libfuzzer..fuzzer..LibFuzzerEngine$u20$as$u20$bolero_engine..Engine$LT$T$GT$$GT$::run::h1271908e85ce09e4 /home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-libfuzzer-0.13.0/src/lib.rs:51:13
-    #21 0x55da563ab9b2 in bolero::TestTarget$LT$G$C$E$C$bolero..ClonedInput$GT$::for_each::h215c3cccc8b89199 /home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-0.13.4/src/lib.rs:458:21
-    #22 0x55da563ab9b2 in monotonically_decreasing_test::monotonically_decreasing_test::he4e949d110f015b7 /mnt/c/Users/nessi/Downloads/migrate-bolero/tests/monotonically_decreasing_test.rs:12:10
-    #23 0x55da563ab9b2 in monotonically_decreasing_test::main::hb90aa7ddd8a9e148 /mnt/c/Users/nessi/Downloads/migrate-bolero/tests/monotonically_decreasing_test.rs:4:5
-    #24 0x55da563ad525 in core::ops::function::FnOnce::call_once::h46a647d87e3b9980 /rustc/20383c9f1d84eb9b9c6668a1668ef68a81eae274/library/core/src/ops/function.rs:250:5
-    #25 0x55da563ad525 in std::sys::backtrace::__rust_begin_short_backtrace::h218e5af7668ffb61 /rustc/20383c9f1d84eb9b9c6668a1668ef68a81eae274/library/std/src/sys/backtrace.rs:158:18
-    #26 0x55da563ad0b8 in std::rt::lang_start::_$u7b$$u7b$closure$u7d$$u7d$::h86c07564d96eda9e /rustc/20383c9f1d84eb9b9c6668a1668ef68a81eae274/library/std/src/rt.rs:206:18
-    #27 0x55da5643c12f in core::ops::function::impls::_$LT$impl$u20$core..ops..function..FnOnce$LT$A$GT$$u20$for$u20$$RF$F$GT$::call_once::h38a78ca6bd949a0d /rustc/20383c9f1d84eb9b9c6668a1668ef68a81eae274/library/core/src/ops/function.rs:287:21
-    #28 0x55da5643c12f in std::panicking::catch_unwind::do_call::h671367472a5f7adb /rustc/20383c9f1d84eb9b9c6668a1668ef68a81eae274/library/std/src/panicking.rs:590:40
-    #29 0x55da5643c12f in std::panicking::catch_unwind::ha8f93bc3cb6ce1fc /rustc/20383c9f1d84eb9b9c6668a1668ef68a81eae274/library/std/src/panicking.rs:553:19
-    #30 0x55da5643c12f in std::panic::catch_unwind::h5fbcb71c7868209f /rustc/20383c9f1d84eb9b9c6668a1668ef68a81eae274/library/std/src/panic.rs:359:14
-    #31 0x55da5643c12f in std::rt::lang_start_internal::_$u7b$$u7b$closure$u7d$$u7d$::h4372ee893e3045c6 /rustc/20383c9f1d84eb9b9c6668a1668ef68a81eae274/library/std/src/rt.rs:175:24
-    #32 0x55da5643c12f in std::panicking::catch_unwind::do_call::hd8cf86ef5e65e6ba /rustc/20383c9f1d84eb9b9c6668a1668ef68a81eae274/library/std/src/panicking.rs:590:40
-    #33 0x55da5643c12f in std::panicking::catch_unwind::h8ea1c877f5dd7b88 /rustc/20383c9f1d84eb9b9c6668a1668ef68a81eae274/library/std/src/panicking.rs:553:19
-    #34 0x55da5643c12f in std::panic::catch_unwind::hdf6f8f23cd2d3829 /rustc/20383c9f1d84eb9b9c6668a1668ef68a81eae274/library/std/src/panic.rs:359:14
-    #35 0x55da5643c12f in std::rt::lang_start_internal::ha4b995ebee07d2ed /rustc/20383c9f1d84eb9b9c6668a1668ef68a81eae274/library/std/src/rt.rs:171:5
-    #36 0x55da563bb26e in main (/mnt/c/Users/nessi/Downloads/migrate-bolero/target/fuzz/build_1bd7b7ad2d9f6c17/x86_64-unknown-linux-gnu/fuzz/deps/monotonically_decreasing_test-6b1350916be25b79+0x15e26e) (BuildId: f4a36ce40206a0084ac4ebd08fd27713a6b41d42)
-    #37 0x7f44e02f61c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 274eec488d230825a136fa9c4d85370fed7a0a5e)
-    #38 0x7f44e02f628a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 274eec488d230825a136fa9c4d85370fed7a0a5e)
-    #39 0x55da562e7314 in _start (/mnt/c/Users/nessi/Downloads/migrate-bolero/target/fuzz/build_1bd7b7ad2d9f6c17/x86_64-unknown-linux-gnu/fuzz/deps/monotonically_decreasing_test-6b1350916be25b79+0x8a314) (BuildId: f4a36ce40206a0084ac4ebd08fd27713a6b41d42)
+==6358== ERROR: libFuzzer: deadly signal
+    #0 0x55abc3b950f1 in __sanitizer_print_stack_trace /rustc/llvm/src/llvm-project/compiler-rt/lib/asan/asan_stack.cpp:87:3
+    #1 0x55abc3c046ed in fuzzer::PrintStackTrace() /home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-libfuzzer-0.13.0/libfuzzer/FuzzerUtil.cpp:210:38
+    #2 0x55abc3bf6c89 in fuzzer::Fuzzer::CrashCallback() /home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-libfuzzer-0.13.0/libfuzzer/FuzzerLoop.cpp:233:18
+    #3 0x55abc3bf6c89 in fuzzer::Fuzzer::CrashCallback() /home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-libfuzzer-0.13.0/libfuzzer/FuzzerLoop.cpp:228:6
+    #4 0x7f51d7a4632f  (/lib/x86_64-linux-gnu/libc.so.6+0x4532f) (BuildId: 274eec488d230825a136fa9c4d85370fed7a0a5e)
+    #5 0x7f51d7a9fb2b in pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2b) (BuildId: 274eec488d230825a136fa9c4d85370fed7a0a5e)
+    #6 0x7f51d7a4627d in raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527d) (BuildId: 274eec488d230825a136fa9c4d85370fed7a0a5e)
+    #7 0x7f51d7a298fe in abort (/lib/x86_64-linux-gnu/libc.so.6+0x288fe) (BuildId: 274eec488d230825a136fa9c4d85370fed7a0a5e)
+    #8 0x55abc3c56cd9 in std::sys::pal::unix::abort_internal::hcb1f6fb9a582c8b7 /rustc/20383c9f1d84eb9b9c6668a1668ef68a81eae274/library/std/src/sys/pal/unix/mod.rs:365:14
+    #9 0x55abc3c5c758 in std::process::abort::h86c403aa2b7d9e1c /rustc/20383c9f1d84eb9b9c6668a1668ef68a81eae274/library/std/src/process.rs:2511:5
+    #10 0x55abc3bd305e in _$LT$bolero_libfuzzer..fuzzer..LibFuzzerEngine$u20$as$u20$bolero_engine..Engine$LT$T$GT$$GT$::run::_$u7b$$u7b$closure$u7d$$u7d$::hbfc0dda160199902 /home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-libfuzzer-0.13.0/src/lib.rs:77:25
+    #11 0x55abc3bd46ee in core::ops::function::impls::_$LT$impl$u20$core..ops..function..FnMut$LT$A$GT$$u20$for$u20$$RF$mut$u20$F$GT$::call_mut::h17e2fd83d214fdc4 /rustc/20383c9f1d84eb9b9c6668a1668ef68a81eae274/library/core/src/ops/function.rs:298:21
+    #12 0x55abc3bd46ee in LLVMFuzzerTestOneInput /home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-libfuzzer-0.13.0/src/lib.rs:239:9
+    #13 0x55abc3bf71f0 in fuzzer::Fuzzer::ExecuteCallback(unsigned char const*, unsigned long) /home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-libfuzzer-0.13.0/libfuzzer/FuzzerLoop.cpp:611:17
+    #14 0x55abc3bfe629 in fuzzer::Fuzzer::RunOne(unsigned char const*, unsigned long, bool, fuzzer::InputInfo*, bool, bool*) /home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-libfuzzer-0.13.0/libfuzzer/FuzzerLoop.cpp:514:18
+    #15 0x55abc3bffdc6 in fuzzer::Fuzzer::ReadAndExecuteSeedCorpora(std::vector<fuzzer::SizedFile, std::allocator<fuzzer::SizedFile>>&) /home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-libfuzzer-0.13.0/libfuzzer/FuzzerLoop.cpp:826:13
+    #16 0x55abc3c00319 in fuzzer::Fuzzer::Loop(std::vector<fuzzer::SizedFile, std::allocator<fuzzer::SizedFile>>&) /home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-libfuzzer-0.13.0/libfuzzer/FuzzerLoop.cpp:857:28
+    #17 0x55abc3bef1ae in fuzzer::FuzzerDriver(int*, char***, int (*)(unsigned char const*, unsigned long)) /home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-libfuzzer-0.13.0/libfuzzer/FuzzerDriver.cpp:912:10
+    #18 0x55abc3bdcad6 in LLVMFuzzerStartTest /home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-libfuzzer-0.13.0/src/FuzzerAPI.cpp:8:36
+    #19 0x55abc3bc49b2 in bolero_libfuzzer::fuzzer::start::h4e7b89fc6a08decf /home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-libfuzzer-0.13.0/src/lib.rs:230:28
+    #20 0x55abc3bc49b2 in _$LT$bolero_libfuzzer..fuzzer..LibFuzzerEngine$u20$as$u20$bolero_engine..Engine$LT$T$GT$$GT$::run::h1271908e85ce09e4 /home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-libfuzzer-0.13.0/src/lib.rs:51:13
+    #21 0x55abc3bc49b2 in bolero::TestTarget$LT$G$C$E$C$bolero..ClonedInput$GT$::for_each::h215c3cccc8b89199 /home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-0.13.4/src/lib.rs:458:21
+    #22 0x55abc3bc49b2 in monotonically_decreasing_test::monotonically_decreasing_test::he4e949d110f015b7 /mnt/c/Users/nessi/Downloads/migrate-bolero/tests/monotonically_decreasing_test.rs:12:10
+    #23 0x55abc3bc49b2 in monotonically_decreasing_test::main::hb90aa7ddd8a9e148 /mnt/c/Users/nessi/Downloads/migrate-bolero/tests/monotonically_decreasing_test.rs:4:5
+    #24 0x55abc3bc6525 in core::ops::function::FnOnce::call_once::h46a647d87e3b9980 /rustc/20383c9f1d84eb9b9c6668a1668ef68a81eae274/library/core/src/ops/function.rs:250:5
+    #25 0x55abc3bc6525 in std::sys::backtrace::__rust_begin_short_backtrace::h218e5af7668ffb61 /rustc/20383c9f1d84eb9b9c6668a1668ef68a81eae274/library/std/src/sys/backtrace.rs:158:18
+    #26 0x55abc3bc60b8 in std::rt::lang_start::_$u7b$$u7b$closure$u7d$$u7d$::h86c07564d96eda9e /rustc/20383c9f1d84eb9b9c6668a1668ef68a81eae274/library/std/src/rt.rs:206:18
+    #27 0x55abc3c5512f in core::ops::function::impls::_$LT$impl$u20$core..ops..function..FnOnce$LT$A$GT$$u20$for$u20$$RF$F$GT$::call_once::h38a78ca6bd949a0d /rustc/20383c9f1d84eb9b9c6668a1668ef68a81eae274/library/core/src/ops/function.rs:287:21
+    #28 0x55abc3c5512f in std::panicking::catch_unwind::do_call::h671367472a5f7adb /rustc/20383c9f1d84eb9b9c6668a1668ef68a81eae274/library/std/src/panicking.rs:590:40
+    #29 0x55abc3c5512f in std::panicking::catch_unwind::ha8f93bc3cb6ce1fc /rustc/20383c9f1d84eb9b9c6668a1668ef68a81eae274/library/std/src/panicking.rs:553:19
+    #30 0x55abc3c5512f in std::panic::catch_unwind::h5fbcb71c7868209f /rustc/20383c9f1d84eb9b9c6668a1668ef68a81eae274/library/std/src/panic.rs:359:14
+    #31 0x55abc3c5512f in std::rt::lang_start_internal::_$u7b$$u7b$closure$u7d$$u7d$::h4372ee893e3045c6 /rustc/20383c9f1d84eb9b9c6668a1668ef68a81eae274/library/std/src/rt.rs:175:24
+    #32 0x55abc3c5512f in std::panicking::catch_unwind::do_call::hd8cf86ef5e65e6ba /rustc/20383c9f1d84eb9b9c6668a1668ef68a81eae274/library/std/src/panicking.rs:590:40
+    #33 0x55abc3c5512f in std::panicking::catch_unwind::h8ea1c877f5dd7b88 /rustc/20383c9f1d84eb9b9c6668a1668ef68a81eae274/library/std/src/panicking.rs:553:19
+    #34 0x55abc3c5512f in std::panic::catch_unwind::hdf6f8f23cd2d3829 /rustc/20383c9f1d84eb9b9c6668a1668ef68a81eae274/library/std/src/panic.rs:359:14
+    #35 0x55abc3c5512f in std::rt::lang_start_internal::ha4b995ebee07d2ed /rustc/20383c9f1d84eb9b9c6668a1668ef68a81eae274/library/std/src/rt.rs:171:5
+    #36 0x55abc3bd426e in main (/mnt/c/Users/nessi/Downloads/migrate-bolero/target/fuzz/build_1bd7b7ad2d9f6c17/x86_64-unknown-linux-gnu/fuzz/deps/monotonically_decreasing_test-6b1350916be25b79+0x15e26e) (BuildId: f4a36ce40206a0084ac4ebd08fd27713a6b41d42)
+    #37 0x7f51d7a2b1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 274eec488d230825a136fa9c4d85370fed7a0a5e)
+    #38 0x7f51d7a2b28a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 274eec488d230825a136fa9c4d85370fed7a0a5e)
+    #39 0x55abc3b00314 in _start (/mnt/c/Users/nessi/Downloads/migrate-bolero/target/fuzz/build_1bd7b7ad2d9f6c17/x86_64-unknown-linux-gnu/fuzz/deps/monotonically_decreasing_test-6b1350916be25b79+0x8a314) (BuildId: f4a36ce40206a0084ac4ebd08fd27713a6b41d42)
 
 NOTE: libFuzzer has rudimentary signal handlers.
       Combine libFuzzer with AddressSanitizer or similar for better crash reports.

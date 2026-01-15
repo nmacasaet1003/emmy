@@ -81,15 +81,11 @@ async fn verify(property: &str, function_name: &str) {
     /* Generate the test harness files for each property */
     let _ = generate_test_harness(property, function_name);
 
+    /* Run each test in parallel, aborting the other once one finishes */ 
     let _ = select! {
 
-        _ = libfuzzer_verify(property) => {
-            
-        }
-
-        _ = kani_verify(property) => {
-            
-        }
+        _ = libfuzzer_verify(property) => {}
+        _ = kani_verify(property) => {}
 
     };
     
