@@ -8,7 +8,7 @@ const ALGEBRAIC_PROPERTIES: [&'static str; 5] = ["associativity", "commutativity
 /**
 %%%%%%%%%%%%%%%%%%%%%%%%%%%% EMMY: ALGEBRAIC PROPERTY VERIFIER %%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-Conor Power, Nathaniel Macasaet, Chae Yeon Lee
+Conor Power, Shadaj Laddad, Nathaniel Macasaet, Chae Yeon Lee
 
 Welcome to Emmy! This verifier is able to test any user defined function (UDF) for the five
 main algebraic properties that we study:
@@ -24,21 +24,6 @@ outputs the results to the user, showing which properties were verified.
 
 The purpose of this program is to allow the user to verify which properties their UDF may
 have, allowing them to use their UDFs in optimization paradigms that may be non-obvious.
-
-Programmer notes:
-- The test harness generation, testing, and overall basic functionality does work.
-- The UDF must be defined in lib.rs.
-- The program has some limitations/edge cases:
-    - This program can only test one function at a time.
-    - This program can only handle a fixed datatype.
-    - The program does not compile if the test files contain a function that is no longer
-    defined in lib.rs.
-    - The user must specify in main.rs which function in lib.rs they would like to verify
-    - The output from the engines themselves (Libfuzzer/Kani) is not shown, just pass or
-    failure. Therefore, the user does not know whether a test failed due to some error with the
-    test files, overflow, or any other error out of the user's control. The output is shown
-    in output files, if a failure does occur.
-    - Error handling in file generation and whatnot is not really accounted for just yet.
 **/
 
 /* Generates the test harnesses used by Libfuzzer and Kani */ 
@@ -172,4 +157,6 @@ async fn main() {
     }
     
 }
+
+
 

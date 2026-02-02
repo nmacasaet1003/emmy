@@ -41,3 +41,11 @@ harness = false
 [[test]]
 name = "monotonically_decreasing_test"
 harness = false
+
+[[test]]
+name = "unary_commutativity_test"
+harness = false
+
+[[test]]
+name = "unary_idempotence_test"
+harness = false
