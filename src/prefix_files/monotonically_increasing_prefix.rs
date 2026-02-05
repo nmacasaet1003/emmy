@@ -1,4 +1,5 @@
 use migrate_bolero::*;
+use std::panic::{catch_unwind, AssertUnwindSafe};
 
 fn main() {
     monotonically_increasing_test();
@@ -10,4 +11,8 @@ fn monotonically_increasing_test() {
         .with_type::<(i32, i32)>()
         .cloned()
         .for_each(|(a, b)| {
-            assert!(
+
+            #[cfg(not(kani))]
+            {
+                let result = catch_unwind(AssertUnwindSafe(|| {
+                    assert!(

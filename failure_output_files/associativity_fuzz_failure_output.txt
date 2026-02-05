@@ -1,6 +1,26 @@
-   Compiling proc-macro2 v1.0.103
-   Compiling quote v1.0.42
-   Compiling syn v2.0.111
+warning: unexpected `cfg` condition name: `kani`
+ --> tests/unary_idempotence_test.rs:7:12
+  |
+7 | #[cfg_attr(kani, kani::proof)]
+  |            ^^^^
+  |
+  = help: expected names are: `docsrs`, `feature`, and `test` and 31 more
+  = help: consider using a Cargo feature instead
+  = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+           [lints.rust]
+           unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
+  = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(kani)");` to the top of the `build.rs`
+  = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+  = note: `#[warn(unexpected_cfgs)]` on by default
+
+warning: unused imports: `AssertUnwindSafe` and `catch_unwind`
+ --> tests/unary_idempotence_test.rs:1:18
+  |
+1 | use std::panic::{catch_unwind, AssertUnwindSafe};
+  |                  ^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
    Compiling migrate-bolero v0.1.0 (/mnt/c/Users/nessi/Downloads/migrate-bolero)
 warning: unexpected `cfg` condition name: `kani`
  --> tests/monotonically_increasing_test.rs:7:12
@@ -18,7 +38,63 @@ warning: unexpected `cfg` condition name: `kani`
   = note: `#[warn(unexpected_cfgs)]` on by default
 
 warning: unexpected `cfg` condition name: `kani`
- --> tests/idempotence_test.rs:7:12
+ --> tests/commutativity_test.rs:7:12
+  |
+7 | #[cfg_attr(kani, kani::proof)]
+  |            ^^^^
+  |
+  = help: expected names are: `docsrs`, `feature`, and `test` and 31 more
+  = help: consider using a Cargo feature instead
+  = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+           [lints.rust]
+           unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
+  = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(kani)");` to the top of the `build.rs`
+  = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+  = note: `#[warn(unexpected_cfgs)]` on by default
+
+warning: unexpected `cfg` condition name: `kani`
+ --> tests/unary_commutativity_test.rs:7:12
+  |
+7 | #[cfg_attr(kani, kani::proof, kani::should_panic)]
+  |            ^^^^
+  |
+  = help: expected names are: `docsrs`, `feature`, and `test` and 31 more
+  = help: consider using a Cargo feature instead
+  = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+           [lints.rust]
+           unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
+  = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(kani)");` to the top of the `build.rs`
+  = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+  = note: `#[warn(unexpected_cfgs)]` on by default
+
+warning: unexpected `cfg` condition name: `kani`
+  --> tests/unary_commutativity_test.rs:14:23
+   |
+14 |             #[cfg(not(kani))]
+   |                       ^^^^
+   |
+   = help: consider using a Cargo feature instead
+   = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+            [lints.rust]
+            unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
+   = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(kani)");` to the top of the `build.rs`
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `kani`
+  --> tests/unary_commutativity_test.rs:35:19
+   |
+35 |             #[cfg(kani)]
+   |                   ^^^^
+   |
+   = help: consider using a Cargo feature instead
+   = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+            [lints.rust]
+            unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
+   = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(kani)");` to the top of the `build.rs`
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `kani`
+ --> tests/monotonically_decreasing_test.rs:7:12
   |
 7 | #[cfg_attr(kani, kani::proof)]
   |            ^^^^
@@ -48,7 +124,7 @@ warning: unexpected `cfg` condition name: `kani`
   = note: `#[warn(unexpected_cfgs)]` on by default
 
 warning: unexpected `cfg` condition name: `kani`
- --> tests/monotonically_decreasing_test.rs:7:12
+ --> tests/idempotence_test.rs:7:12
   |
 7 | #[cfg_attr(kani, kani::proof)]
   |            ^^^^
@@ -62,47 +138,45 @@ warning: unexpected `cfg` condition name: `kani`
   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
   = note: `#[warn(unexpected_cfgs)]` on by default
 
-warning: unused imports: `Expr` and `Result`
- --> src/main.rs:5:11
-  |
-5 | use syn::{Expr, Result};
-  |           ^^^^  ^^^^^^
-  |
-  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+warning: `migrate-bolero` (test "unary_idempotence_test") generated 2 warnings (run `cargo fix --test "unary_idempotence_test" -p migrate-bolero` to apply 1 suggestion)
+warning: `migrate-bolero` (test "monotonically_increasing_test") generated 1 warning
+warning: `migrate-bolero` (test "commutativity_test") generated 1 warning
+warning: `migrate-bolero` (test "unary_commutativity_test") generated 3 warnings
+warning: `migrate-bolero` (test "monotonically_decreasing_test") generated 1 warning
+warning: `migrate-bolero` (test "injectivity_test") generated 1 warning
+warning: `migrate-bolero` (test "idempotence_test") generated 1 warning
+warning: unused variable: `function_name`
+  --> src/main.rs:64:33
+   |
+64 | async fn verify(property: &str, function_name: &str) {
+   |                                 ^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_function_name`
+   |
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
 
-warning: unused import: `syn::parse_str`
- --> src/main.rs:6:5
+warning: constant `ALGEBRAIC_PROPERTIES` is never used
+ --> src/main.rs:6:7
   |
-6 | use syn::parse_str;
-  |     ^^^^^^^^^^^^^^
+6 | const ALGEBRAIC_PROPERTIES: [&'static str; 5] = ["associativity", "commutativity", "idempotence", "monotonically_increasing", "monotonica...
+  |       ^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
 
-warning: unexpected `cfg` condition name: `kani`
- --> tests/commutativity_test.rs:7:12
-  |
-7 | #[cfg_attr(kani, kani::proof)]
-  |            ^^^^
-  |
-  = help: expected names are: `docsrs`, `feature`, and `test` and 31 more
-  = help: consider using a Cargo feature instead
-  = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
-           [lints.rust]
-           unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
-  = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(kani)");` to the top of the `build.rs`
-  = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
-  = note: `#[warn(unexpected_cfgs)]` on by default
+warning: function `generate_test_harness` is never used
+  --> src/main.rs:30:4
+   |
+30 | fn generate_test_harness(property: &str, function_name: &str) -> anyhow::Result<()> {
+   |    ^^^^^^^^^^^^^^^^^^^^^
 
-warning: unused import: `migrate_bolero::*`
- --> tests/commutativity_test.rs:1:5
-  |
-1 | use migrate_bolero::*;
-  |     ^^^^^^^^^^^^^^^^^
-  |
-  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+warning: function `kani_verify` is never used
+   --> src/main.rs:110:10
+    |
+110 | async fn kani_verify(property: &str) {
+    |          ^^^^^^^^^^^
 
 warning: unexpected `cfg` condition name: `kani`
- --> tests/associativity_test.rs:7:12
+ --> tests/associativity_test.rs:8:12
   |
-7 | #[cfg_attr(kani, kani::proof)]
+8 | #[cfg_attr(kani, kani::proof)]
   |            ^^^^
   |
   = help: expected names are: `docsrs`, `feature`, and `test` and 31 more
@@ -122,90 +196,78 @@ warning: unused import: `migrate_bolero::*`
   |
   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
 
-warning: unused variable: `add`
-   --> src/main.rs:162:9
-    |
-162 |     let add = |a: i32, b: i32| a + b;
-    |         ^^^ help: if this is intentional, prefix it with an underscore: `_add`
-    |
-    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+warning: unexpected `cfg` condition name: `kani`
+  --> tests/associativity_test.rs:15:23
+   |
+15 |             #[cfg(not(kani))]
+   |                       ^^^^
+   |
+   = help: consider using a Cargo feature instead
+   = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+            [lints.rust]
+            unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
+   = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(kani)");` to the top of the `build.rs`
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
 
-error[E0425]: cannot find function `add` in this scope
-  --> tests/commutativity_test.rs:13:24
+warning: unexpected `cfg` condition name: `kani`
+  --> tests/associativity_test.rs:27:19
    |
-13 |             assert_eq!(add(a, b), add(b, a));
-   |                        ^^^ not found in this scope
+27 |             #[cfg(kani)]
+   |                   ^^^^
    |
-help: use the `.` operator to call the method `Add::add` on `i32`
-   |
-13 -             assert_eq!(add(a, b), add(b, a));
-13 +             assert_eq!(a.add(b), add(b, a));
-   |
+   = help: consider using a Cargo feature instead
+   = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+            [lints.rust]
+            unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
+   = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(kani)");` to the top of the `build.rs`
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
 
-error[E0425]: cannot find function `add` in this scope
-  --> tests/commutativity_test.rs:13:35
+warning: `migrate-bolero` (bin "migrate-bolero" test) generated 4 warnings (4 duplicates)
+error[E0425]: cannot find function `mul` in this scope
+  --> tests/associativity_test.rs:18:36
    |
-13 |             assert_eq!(add(a, b), add(b, a));
-   |                                   ^^^ not found in this scope
+18 |                     assert_eq!(mul(mul(a, b), c), mul(a, mul(b, c)));
+   |                                    ^^^ not found in this scope
    |
-help: use the `.` operator to call the method `Add::add` on `i32`
+help: use the `.` operator to call the method `Mul::mul` on `i32`
    |
-13 -             assert_eq!(add(a, b), add(b, a));
-13 +             assert_eq!(add(a, b), b.add(a));
-   |
-
-error[E0425]: cannot find function `add` in this scope
-  --> tests/associativity_test.rs:13:28
-   |
-13 |             assert_eq!(add(add(a, b), c), add(a, add(b, c)));
-   |                            ^^^ not found in this scope
-   |
-help: use the `.` operator to call the method `Add::add` on `i32`
-   |
-13 -             assert_eq!(add(add(a, b), c), add(a, add(b, c)));
-13 +             assert_eq!(add(a.add(b), c), add(a, add(b, c)));
+18 -                     assert_eq!(mul(mul(a, b), c), mul(a, mul(b, c)));
+18 +                     assert_eq!(mul(a.mul(b), c), mul(a, mul(b, c)));
    |
 
-error[E0425]: cannot find function `add` in this scope
-  --> tests/associativity_test.rs:13:24
+error[E0425]: cannot find function `mul` in this scope
+  --> tests/associativity_test.rs:18:32
    |
-13 |             assert_eq!(add(add(a, b), c), add(a, add(b, c)));
-   |                        ^^^ not found in this scope
+18 |                     assert_eq!(mul(mul(a, b), c), mul(a, mul(b, c)));
+   |                                ^^^ not found in this scope
 
-error[E0425]: cannot find function `add` in this scope
-  --> tests/associativity_test.rs:13:50
+error[E0425]: cannot find function `mul` in this scope
+  --> tests/associativity_test.rs:18:58
    |
-13 |             assert_eq!(add(add(a, b), c), add(a, add(b, c)));
-   |                                                  ^^^ not found in this scope
+18 |                     assert_eq!(mul(mul(a, b), c), mul(a, mul(b, c)));
+   |                                                          ^^^ not found in this scope
    |
-help: use the `.` operator to call the method `Add::add` on `i32`
+help: use the `.` operator to call the method `Mul::mul` on `i32`
    |
-13 -             assert_eq!(add(add(a, b), c), add(a, add(b, c)));
-13 +             assert_eq!(add(add(a, b), c), add(a, b.add(c)));
+18 -                     assert_eq!(mul(mul(a, b), c), mul(a, mul(b, c)));
+18 +                     assert_eq!(mul(mul(a, b), c), mul(a, b.mul(c)));
    |
 
-error[E0425]: cannot find function `add` in this scope
-  --> tests/associativity_test.rs:13:43
+error[E0425]: cannot find function `mul` in this scope
+  --> tests/associativity_test.rs:18:51
    |
-13 |             assert_eq!(add(add(a, b), c), add(a, add(b, c)));
-   |                                           ^^^ not found in this scope
+18 |                     assert_eq!(mul(mul(a, b), c), mul(a, mul(b, c)));
+   |                                                   ^^^ not found in this scope
    |
-help: use the `.` operator to call the method `Add::add` on `i32`
+help: use the `.` operator to call the method `Mul::mul` on `i32`
    |
-13 -             assert_eq!(add(add(a, b), c), add(a, add(b, c)));
-13 +             assert_eq!(add(add(a, b), c), a.add(add(b, c)));
+18 -                     assert_eq!(mul(mul(a, b), c), mul(a, mul(b, c)));
+18 +                     assert_eq!(mul(mul(a, b), c), a.mul(mul(b, c)));
    |
 
 For more information about this error, try `rustc --explain E0425`.
-warning: `migrate-bolero` (test "commutativity_test") generated 2 warnings
-error: could not compile `migrate-bolero` (test "commutativity_test") due to 2 previous errors; 2 warnings emitted
+warning: `migrate-bolero` (test "associativity_test") generated 4 warnings
+error: could not compile `migrate-bolero` (test "associativity_test") due to 4 previous errors; 4 warnings emitted
 warning: build failed, waiting for other jobs to finish...
-warning: `migrate-bolero` (test "associativity_test") generated 2 warnings
-error: could not compile `migrate-bolero` (test "associativity_test") due to 4 previous errors; 2 warnings emitted
-warning: `migrate-bolero` (bin "migrate-bolero" test) generated 3 warnings (3 duplicates)
-warning: `migrate-bolero` (test "idempotence_test") generated 1 warning
-warning: `migrate-bolero` (test "monotonically_decreasing_test") generated 1 warning
-warning: `migrate-bolero` (test "monotonically_increasing_test") generated 1 warning
-warning: `migrate-bolero` (test "injectivity_test") generated 1 warning
-warning: `migrate-bolero` (bin "migrate-bolero") generated 3 warnings (run `cargo fix --bin "migrate-bolero" -p migrate-bolero` to apply 3 suggestions)
+warning: `migrate-bolero` (bin "migrate-bolero") generated 4 warnings (run `cargo fix --bin "migrate-bolero" -p migrate-bolero` to apply 1 suggestion)
 error: getting status result from command BOLERO_FUZZER="libfuzzer" RUSTDOCFLAGS="--cfg fuzzing -Cpasses=sancov-module --cfg fuzzing_libfuzzer -Cllvm-args=-sanitizer-coverage-inline-8bit-counters -Cllvm-args=-sanitizer-coverage-level=4 -Cllvm-args=-sanitizer-coverage-pc-table -Cllvm-args=-sanitizer-coverage-trace-compares -Cllvm-args=-sanitizer-coverage-stack-depth -Zsanitizer=address" RUSTFLAGS="--cfg fuzzing -Cpasses=sancov-module --cfg fuzzing_libfuzzer -Cllvm-args=-sanitizer-coverage-inline-8bit-counters -Cllvm-args=-sanitizer-coverage-level=4 -Cllvm-args=-sanitizer-coverage-pc-table -Cllvm-args=-sanitizer-coverage-trace-compares -Cllvm-args=-sanitizer-coverage-stack-depth -Zsanitizer=address" "cargo" "test" "--target" "x86_64-unknown-linux-gnu" "--profile" "fuzz" "--target-dir" "target/fuzz/build_1bd7b7ad2d9f6c17" "associativity_test" "--no-run" "--" "--exact": process exited with status 101

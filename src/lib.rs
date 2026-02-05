@@ -1,5 +1,5 @@
 pub fn add(a: i32, b: i32) -> i32 {
-    a.wrapping_add(b)
+    a + b
 }
 
 pub fn subtract(a: i32, b: i32) -> i32 {
@@ -7,7 +7,7 @@ pub fn subtract(a: i32, b: i32) -> i32 {
 }
 
 pub fn multiply(a: i32, b: i32) -> i32 {
-    a.wrapping_mul(b)
+    a * b
 }
 
 pub fn mul_2_add(a: i32, b: i32) -> i32 {

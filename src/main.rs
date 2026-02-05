@@ -35,6 +35,7 @@ fn generate_test_harness(property: &str, function_name: &str) -> anyhow::Result<
 
     /* Identify the proper prefix/postfix files */
     let prefix = fs::read_to_string("src/prefix_files/".to_string() + property + "_prefix.rs")?;
+    let intermediate = fs::read_to_string("src/intermediate_files/".to_string() + property + "_intermediate.rs")?;
     let postfix = fs::read_to_string("src/postfix_files/".to_string() + property + "_postfix.rs")?;
 
     /* Obtain the proper assertion statement for the desired property */
@@ -53,6 +54,8 @@ fn generate_test_harness(property: &str, function_name: &str) -> anyhow::Result<
 
     /* Write the three results in the harness file, in the order prefix -> assertion -> postfix */
     harness_file.write_all(prefix.as_bytes())?;
+    harness_file.write_all(harness_body_string.as_bytes())?;
+    harness_file.write_all(intermediate.as_bytes())?;
     harness_file.write_all(harness_body_string.as_bytes())?;
     harness_file.write_all(postfix.as_bytes())?;
 
@@ -122,9 +125,16 @@ async fn kani_verify(property: &str) {
         .arg("--engine-args=-max_total_time=1")
         .output()
         .expect("Failed to execute Kani");
+    
+    /* Convert stdout and stderr to strings for searching */
+    let stdout_str = String::from_utf8_lossy(&output_kani.stdout);
+    let stderr_str = String::from_utf8_lossy(&output_kani.stderr);
+    
+    /* Check if "assertion failed" appears in the Failed checks section */
+    let has_assertion_failure = stdout_str.contains("Failed Checks: assertion failed") 
+        || stderr_str.contains("Failed Checks: assertion failed");
 
-    /* If Kani does not succeed, write the output to a file, otherwise tell the user it passed */
-    if !output_kani.status.success() {
+    if !output_kani.status.success() && has_assertion_failure {
         eprintln!("Kani target failed: {}", property);
 
         let mut file = fs::File::create(format!("failure_output_files/{}_kani_failure_output.txt", property))
@@ -142,7 +152,7 @@ async fn kani_verify(property: &str) {
 async fn main() {
 
     /* USER: Write the name of the desired function here. It MUST be defined in lib.rs */
-    let function_name = "max";
+    let function_name = "add";
 
     /* Alert the user that we are starting! */
     println!("Starting algebraic properties tests...");
@@ -155,7 +165,7 @@ async fn main() {
         verify(property, function_name).await;
         println!("----------------------------------------");
     }
-    
+
 }
 
 

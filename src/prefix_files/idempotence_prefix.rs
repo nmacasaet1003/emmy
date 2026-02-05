@@ -1,4 +1,5 @@
 use migrate_bolero::*;
+use std::panic::{catch_unwind, AssertUnwindSafe};
 
 fn main() {
     idempotence_test();
@@ -10,4 +11,8 @@ fn idempotence_test() {
         .with_type::<i32>()
         .cloned()
         .for_each(|a| {
-            assert_eq!(
+
+            #[cfg(not(kani))]
+            {
+                let result = catch_unwind(AssertUnwindSafe(|| {
+                    assert_eq!(

@@ -8,6 +8,8 @@ anyhow = "1.0.100"
 bolero = "0.13.4"
 tokio = { version = "1", features = ["full"] }
 mini-redis = "0.4"
+syn = "2.0"
+quote = "1.0"
 
 [dev-dependencies]
 bolero = "0.13.4"
