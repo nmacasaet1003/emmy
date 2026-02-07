@@ -1,0 +1,45 @@
+Kani Rust Verifier 0.66.0 (cargo plugin)
+warning: unused imports: `AssertUnwindSafe` and `catch_unwind`
+ --> tests/associativity_test.rs:2:18
+  |
+2 | use std::panic::{catch_unwind, AssertUnwindSafe};
+  |                  ^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: Found the following unsupported constructs:
+             - caller_location (1)
+             - foreign function (1)
+         
+         Verification will fail if one or more of these constructs is reachable.
+         See https://model-checking.github.io/kani/rust-feature-support.html for more details.
+
+warning: unused imports: `AssertUnwindSafe` and `catch_unwind`
+ --> tests/commutativity_test.rs:2:18
+  |
+2 | use std::panic::{catch_unwind, AssertUnwindSafe};
+  |                  ^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+error: mismatched closing delimiter: `)`
+  --> tests/idempotence_test.rs:13:23
+   |
+13 |         .for_each(|a| {
+   |                  -    ^ unclosed delimiter
+   |                  |
+   |                  closing delimiter possibly meant for this
+...
+41 |         })
+   |          ^ mismatched closing delimiter
+
+error: Failed to execute cargo (exit status: 101). Found 1 compilation errors.
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.10s
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.69s
+   Compiling migrate-bolero v0.1.0 (/mnt/c/Users/nessi/Downloads/migrate-bolero)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.73s
+   Compiling migrate-bolero v0.1.0 (/mnt/c/Users/nessi/Downloads/migrate-bolero)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.67s
+   Compiling migrate-bolero v0.1.0 (/mnt/c/Users/nessi/Downloads/migrate-bolero)
+error: could not compile `migrate-bolero` (test "idempotence_test") due to 1 previous error
+error: getting status result from command "cargo" "kani" "--tests" "--harness" "associativity_test": process exited with status 1

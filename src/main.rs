@@ -106,6 +106,12 @@ async fn libfuzzer_verify(property: &str) {
         file.write_all(&output_fuzz.stderr).expect("Failed to write stderr to file");
     } else {
         println!("Fuzz target passed: {}", property);
+
+        let mut file = fs::File::create(format!("success_output_files/{}_fuzz_success_output.txt", property))
+            .expect("Failed to create output file");
+
+        file.write_all(&output_fuzz.stdout).expect("Failed to write stdout to file");
+        file.write_all(&output_fuzz.stderr).expect("Failed to write stderr to file");
     }
 
 }
@@ -144,6 +150,12 @@ async fn kani_verify(property: &str) {
         file.write_all(&output_kani.stderr).expect("Failed to write stderr to file");
     } else {
         println!("Kani target passed: {}", property);
+
+        let mut file = fs::File::create(format!("success_output_files/{}_kani_success_output.txt", property))
+            .expect("Failed to create output file");
+
+        file.write_all(&output_kani.stdout).expect("Failed to write stdout to file");
+        file.write_all(&output_kani.stderr).expect("Failed to write stderr to file");
     }
 
 }
@@ -152,7 +164,7 @@ async fn kani_verify(property: &str) {
 async fn main() {
 
     /* USER: Write the name of the desired function here. It MUST be defined in lib.rs */
-    let function_name = "add";
+    let function_name = "multiply";
 
     /* Alert the user that we are starting! */
     println!("Starting algebraic properties tests...");

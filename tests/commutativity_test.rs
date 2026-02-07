@@ -15,18 +15,29 @@ fn commutativity_test() {
             #[cfg(not(kani))]
             {
                 let result = catch_unwind(AssertUnwindSafe(|| {
-                    assert_eq!(add(a, b), add(b, a));
+                    assert_eq!(multiply(a, b), multiply(b, a));
                 }));
                 
-                if result.is_err() {
+                
+                if let Err(e) = result {
+                    
+                    if let Some(s) = e.downcast_ref::<String>() {
+                        if s.contains("assertion") {
+                            std::panic::resume_unwind(e);
+                        }
+                    } else if let Some(s) = e.downcast_ref::<&str>() {
+                        if s.contains("assertion") {
+                            std::panic::resume_unwind(e);
+                        }
+                    }
+                    
                     return;
                 }
-                return;
             }
 
             #[cfg(kani)]
             {
-                assert_eq!(add(a, b), add(b, a));
+                assert_eq!(multiply(a, b), multiply(b, a));
             }
             
         })

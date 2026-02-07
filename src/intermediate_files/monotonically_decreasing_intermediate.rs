@@ -1,10 +1,21 @@
 );
                 }));
                 
-                if result.is_err() {
+                
+                if let Err(e) = result {
+                    
+                    if let Some(s) = e.downcast_ref::<String>() {
+                        if s.contains("assertion") {
+                            std::panic::resume_unwind(e);
+                        }
+                    } else if let Some(s) = e.downcast_ref::<&str>() {
+                        if s.contains("assertion") {
+                            std::panic::resume_unwind(e);
+                        }
+                    }
+                    
                     return;
                 }
-                return;
             }
 
             #[cfg(kani)]

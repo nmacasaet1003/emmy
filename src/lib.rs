@@ -2,6 +2,10 @@ pub fn add(a: i32, b: i32) -> i32 {
     a + b
 }
 
+pub fn add_unsigned(a: u32, b: u32) -> u32 {
+    a + b
+}
+
 pub fn subtract(a: i32, b: i32) -> i32 {
     a.wrapping_sub(b)
 }
