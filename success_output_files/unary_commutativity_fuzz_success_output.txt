@@ -1,0 +1,392 @@
+warning: unexpected `cfg` condition name: `kani`
+ --> tests/monotonically_decreasing_test.rs:8:12
+  |
+8 | #[cfg_attr(kani, kani::proof)]
+  |            ^^^^
+  |
+  = help: expected names are: `docsrs`, `feature`, and `test` and 31 more
+  = help: consider using a Cargo feature instead
+  = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+           [lints.rust]
+           unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
+  = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(kani)");` to the top of the `build.rs`
+  = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+  = note: `#[warn(unexpected_cfgs)]` on by default
+
+warning: unexpected `cfg` condition name: `kani`
+  --> tests/monotonically_decreasing_test.rs:15:23
+   |
+15 |             #[cfg(not(kani))]
+   |                       ^^^^
+   |
+   = help: consider using a Cargo feature instead
+   = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+            [lints.rust]
+            unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
+   = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(kani)");` to the top of the `build.rs`
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `kani`
+  --> tests/monotonically_decreasing_test.rs:38:19
+   |
+38 |             #[cfg(kani)]
+   |                   ^^^^
+   |
+   = help: consider using a Cargo feature instead
+   = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+            [lints.rust]
+            unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
+   = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(kani)");` to the top of the `build.rs`
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `kani`
+ --> tests/associativity_test.rs:8:12
+  |
+8 | #[cfg_attr(kani, kani::proof)]
+  |            ^^^^
+  |
+  = help: expected names are: `docsrs`, `feature`, and `test` and 31 more
+  = help: consider using a Cargo feature instead
+  = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+           [lints.rust]
+           unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
+  = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(kani)");` to the top of the `build.rs`
+  = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+  = note: `#[warn(unexpected_cfgs)]` on by default
+
+warning: unexpected `cfg` condition name: `kani`
+  --> tests/associativity_test.rs:15:23
+   |
+15 |             #[cfg(not(kani))]
+   |                       ^^^^
+   |
+   = help: consider using a Cargo feature instead
+   = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+            [lints.rust]
+            unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
+   = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(kani)");` to the top of the `build.rs`
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `kani`
+  --> tests/associativity_test.rs:38:19
+   |
+38 |             #[cfg(kani)]
+   |                   ^^^^
+   |
+   = help: consider using a Cargo feature instead
+   = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+            [lints.rust]
+            unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
+   = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(kani)");` to the top of the `build.rs`
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `kani`
+ --> tests/injectivity_test.rs:7:12
+  |
+7 | #[cfg_attr(kani, kani::proof)]
+  |            ^^^^
+  |
+  = help: expected names are: `docsrs`, `feature`, and `test` and 31 more
+  = help: consider using a Cargo feature instead
+  = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+           [lints.rust]
+           unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
+  = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(kani)");` to the top of the `build.rs`
+  = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+  = note: `#[warn(unexpected_cfgs)]` on by default
+
+warning: unexpected `cfg` condition name: `kani`
+ --> tests/commutativity_test.rs:8:12
+  |
+8 | #[cfg_attr(kani, kani::proof)]
+  |            ^^^^
+  |
+  = help: expected names are: `docsrs`, `feature`, and `test` and 31 more
+  = help: consider using a Cargo feature instead
+  = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+           [lints.rust]
+           unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
+  = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(kani)");` to the top of the `build.rs`
+  = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+  = note: `#[warn(unexpected_cfgs)]` on by default
+
+warning: unexpected `cfg` condition name: `kani`
+  --> tests/commutativity_test.rs:15:23
+   |
+15 |             #[cfg(not(kani))]
+   |                       ^^^^
+   |
+   = help: consider using a Cargo feature instead
+   = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+            [lints.rust]
+            unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
+   = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(kani)");` to the top of the `build.rs`
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `kani`
+  --> tests/commutativity_test.rs:38:19
+   |
+38 |             #[cfg(kani)]
+   |                   ^^^^
+   |
+   = help: consider using a Cargo feature instead
+   = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+            [lints.rust]
+            unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
+   = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(kani)");` to the top of the `build.rs`
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+   Compiling migrate-bolero v0.1.0 (/mnt/c/Users/nessi/Downloads/migrate-bolero)
+warning: unexpected `cfg` condition name: `kani`
+ --> tests/idempotence_test.rs:8:12
+  |
+8 | #[cfg_attr(kani, kani::proof)]
+  |            ^^^^
+  |
+  = help: expected names are: `docsrs`, `feature`, and `test` and 31 more
+  = help: consider using a Cargo feature instead
+  = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+           [lints.rust]
+           unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
+  = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(kani)");` to the top of the `build.rs`
+  = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+  = note: `#[warn(unexpected_cfgs)]` on by default
+
+warning: unexpected `cfg` condition name: `kani`
+  --> tests/idempotence_test.rs:15:23
+   |
+15 |             #[cfg(not(kani))]
+   |                       ^^^^
+   |
+   = help: consider using a Cargo feature instead
+   = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+            [lints.rust]
+            unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
+   = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(kani)");` to the top of the `build.rs`
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `kani`
+  --> tests/idempotence_test.rs:38:19
+   |
+38 |             #[cfg(kani)]
+   |                   ^^^^
+   |
+   = help: consider using a Cargo feature instead
+   = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+            [lints.rust]
+            unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
+   = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(kani)");` to the top of the `build.rs`
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `kani`
+ --> tests/monotonically_increasing_test.rs:8:12
+  |
+8 | #[cfg_attr(kani, kani::proof)]
+  |            ^^^^
+  |
+  = help: expected names are: `docsrs`, `feature`, and `test` and 31 more
+  = help: consider using a Cargo feature instead
+  = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+           [lints.rust]
+           unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
+  = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(kani)");` to the top of the `build.rs`
+  = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+  = note: `#[warn(unexpected_cfgs)]` on by default
+
+warning: unexpected `cfg` condition name: `kani`
+  --> tests/monotonically_increasing_test.rs:15:23
+   |
+15 |             #[cfg(not(kani))]
+   |                       ^^^^
+   |
+   = help: consider using a Cargo feature instead
+   = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+            [lints.rust]
+            unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
+   = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(kani)");` to the top of the `build.rs`
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `kani`
+  --> tests/monotonically_increasing_test.rs:38:19
+   |
+38 |             #[cfg(kani)]
+   |                   ^^^^
+   |
+   = help: consider using a Cargo feature instead
+   = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+            [lints.rust]
+            unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
+   = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(kani)");` to the top of the `build.rs`
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `kani`
+ --> tests/unary_idempotence_test.rs:7:12
+  |
+7 | #[cfg_attr(kani, kani::proof)]
+  |            ^^^^
+  |
+  = help: expected names are: `docsrs`, `feature`, and `test` and 31 more
+  = help: consider using a Cargo feature instead
+  = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+           [lints.rust]
+           unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
+  = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(kani)");` to the top of the `build.rs`
+  = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+  = note: `#[warn(unexpected_cfgs)]` on by default
+
+warning: unexpected `cfg` condition name: `kani`
+  --> tests/unary_idempotence_test.rs:17:23
+   |
+17 |             #[cfg(not(kani))]
+   |                       ^^^^
+   |
+   = help: consider using a Cargo feature instead
+   = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+            [lints.rust]
+            unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
+   = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(kani)");` to the top of the `build.rs`
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `kani`
+  --> tests/unary_idempotence_test.rs:47:19
+   |
+47 |             #[cfg(kani)]
+   |                   ^^^^
+   |
+   = help: consider using a Cargo feature instead
+   = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+            [lints.rust]
+            unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
+   = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(kani)");` to the top of the `build.rs`
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: variable does not need to be mutable
+  --> tests/unary_idempotence_test.rs:15:17
+   |
+15 |             let mut v2 = v1.clone();
+   |                 ----^^
+   |                 |
+   |                 help: remove this `mut`
+   |
+   = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `u2`
+  --> tests/unary_idempotence_test.rs:12:33
+   |
+12 |         .for_each(|(mut v1, u1, u2)| {
+   |                                 ^^ help: if this is intentional, prefix it with an underscore: `_u2`
+   |
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `op`
+  --> tests/unary_idempotence_test.rs:14:17
+   |
+14 |             let op: fn(&mut usize, ()) -> () = | count , _ | * count += 1;
+   |                 ^^ help: if this is intentional, prefix it with an underscore: `_op`
+
+warning: unused variable: `v2`
+  --> tests/unary_idempotence_test.rs:15:17
+   |
+15 |             let mut v2 = v1.clone();
+   |                 ^^^^^^ help: if this is intentional, prefix it with an underscore: `_v2`
+
+warning: `migrate-bolero` (test "monotonically_decreasing_test") generated 3 warnings
+warning: `migrate-bolero` (test "associativity_test") generated 3 warnings
+warning: `migrate-bolero` (test "injectivity_test") generated 1 warning
+warning: `migrate-bolero` (test "commutativity_test") generated 3 warnings
+warning: `migrate-bolero` (test "idempotence_test") generated 3 warnings
+warning: `migrate-bolero` (test "monotonically_increasing_test") generated 3 warnings
+warning: `migrate-bolero` (test "unary_idempotence_test") generated 7 warnings (run `cargo fix --test "unary_idempotence_test" -p migrate-bolero` to apply 4 suggestions)
+warning: unexpected `cfg` condition name: `kani`
+ --> tests/unary_commutativity_test.rs:7:12
+  |
+7 | #[cfg_attr(kani, kani::proof)]
+  |            ^^^^
+  |
+  = help: expected names are: `docsrs`, `feature`, and `test` and 31 more
+  = help: consider using a Cargo feature instead
+  = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+           [lints.rust]
+           unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
+  = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(kani)");` to the top of the `build.rs`
+  = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+  = note: `#[warn(unexpected_cfgs)]` on by default
+
+warning: unexpected `cfg` condition name: `kani`
+  --> tests/unary_commutativity_test.rs:17:23
+   |
+17 |             #[cfg(not(kani))]
+   |                       ^^^^
+   |
+   = help: consider using a Cargo feature instead
+   = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+            [lints.rust]
+            unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
+   = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(kani)");` to the top of the `build.rs`
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `kani`
+  --> tests/unary_commutativity_test.rs:46:19
+   |
+46 |             #[cfg(kani)]
+   |                   ^^^^
+   |
+   = help: consider using a Cargo feature instead
+   = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+            [lints.rust]
+            unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
+   = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(kani)");` to the top of the `build.rs`
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unused imports: `ExprBlock` and `GenericArgument`
+ --> src/main.rs:6:52
+  |
+6 | use syn::{Expr, ExprCall, ExprPath, PathArguments, GenericArgument, ExprBlock, Stmt};
+  |                                                    ^^^^^^^^^^^^^^^  ^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: constant `ALGEBRAIC_PROPERTIES` is never used
+ --> src/main.rs:8:7
+  |
+8 | const ALGEBRAIC_PROPERTIES: [&'static str; 5] = ["associativity", "commutativity", "idempotence", "monotonically_increasing", "monotonica...
+  |       ^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `migrate-bolero` (bin "migrate-bolero" test) generated 2 warnings (1 duplicate)
+warning: `migrate-bolero` (test "unary_commutativity_test") generated 3 warnings
+warning: `migrate-bolero` (bin "migrate-bolero") generated 2 warnings (1 duplicate) (run `cargo fix --bin "migrate-bolero" -p migrate-bolero` to apply 1 suggestion)
+    Finished `fuzz` profile [optimized + debuginfo] target(s) in 11.57s
+  Executable unittests src/lib.rs (target/fuzz/build_1bd7b7ad2d9f6c17/x86_64-unknown-linux-gnu/fuzz/deps/migrate_bolero-252320d2b56043f7)
+  Executable unittests src/main.rs (target/fuzz/build_1bd7b7ad2d9f6c17/x86_64-unknown-linux-gnu/fuzz/deps/migrate_bolero-376b0485939c9109)
+  Executable tests/associativity_test.rs (target/fuzz/build_1bd7b7ad2d9f6c17/x86_64-unknown-linux-gnu/fuzz/deps/associativity_test-f8b87c960ced278c)
+  Executable tests/commutativity_test.rs (target/fuzz/build_1bd7b7ad2d9f6c17/x86_64-unknown-linux-gnu/fuzz/deps/commutativity_test-64ca726eb0e0e5ec)
+  Executable tests/idempotence_test.rs (target/fuzz/build_1bd7b7ad2d9f6c17/x86_64-unknown-linux-gnu/fuzz/deps/idempotence_test-642f6b00ea668fc4)
+  Executable tests/injectivity_test.rs (target/fuzz/build_1bd7b7ad2d9f6c17/x86_64-unknown-linux-gnu/fuzz/deps/injectivity_test-07229d7f2687394c)
+  Executable tests/monotonically_decreasing_test.rs (target/fuzz/build_1bd7b7ad2d9f6c17/x86_64-unknown-linux-gnu/fuzz/deps/monotonically_decreasing_test-f615c443498a4a70)
+  Executable tests/monotonically_increasing_test.rs (target/fuzz/build_1bd7b7ad2d9f6c17/x86_64-unknown-linux-gnu/fuzz/deps/monotonically_increasing_test-22cedd76deac4489)
+  Executable tests/unary_commutativity_test.rs (target/fuzz/build_1bd7b7ad2d9f6c17/x86_64-unknown-linux-gnu/fuzz/deps/unary_commutativity_test-049d58f86ad68c1e)
+  Executable tests/unary_idempotence_test.rs (target/fuzz/build_1bd7b7ad2d9f6c17/x86_64-unknown-linux-gnu/fuzz/deps/unary_idempotence_test-76baa98bab0c45a2)
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 3624943915
+INFO: Loaded 1 modules   (4103 inline 8-bit counters): 4103 [0x55a223286ab0, 0x55a223287ab7), 
+INFO: Loaded 1 PC tables (4103 PCs): 4103 [0x55a223287ab8,0x55a223297b28), 
+INFO:       22 files found in /mnt/c/Users/nessi/Downloads/migrate-bolero/tests/__fuzz__/unary_commutativity/corpus
+INFO:        1 files found in /mnt/c/Users/nessi/Downloads/migrate-bolero/tests/__fuzz__/unary_commutativity/crashes
+INFO: -max_len is not provided; libFuzzer will not generate inputs larger than 4096 bytes
+INFO: seed corpus: files: 23 min: 1b max: 113b total: 352b rss: 42Mb
+#25	INITED cov: 157 ft: 163 corp: 4/25b exec/s: 0 rss: 43Mb
+#15433	NEW    cov: 158 ft: 164 corp: 5/34b lim: 156 exec/s: 0 rss: 53Mb L: 9/9 MS: 3 ChangeByte-InsertByte-ChangeBinInt-
+#15434	NEW    cov: 159 ft: 166 corp: 6/39b lim: 156 exec/s: 0 rss: 53Mb L: 5/9 MS: 1 EraseBytes-
+#15481	REDUCE cov: 159 ft: 166 corp: 6/37b lim: 156 exec/s: 0 rss: 53Mb L: 3/9 MS: 2 ChangeByte-EraseBytes-
+#15484	REDUCE cov: 159 ft: 166 corp: 6/36b lim: 156 exec/s: 0 rss: 53Mb L: 2/9 MS: 3 ChangeByte-ChangeByte-EraseBytes-
+#15560	REDUCE cov: 159 ft: 166 corp: 6/35b lim: 156 exec/s: 0 rss: 53Mb L: 1/9 MS: 1 EraseBytes-
+#15631	REDUCE cov: 159 ft: 166 corp: 6/32b lim: 156 exec/s: 0 rss: 53Mb L: 6/8 MS: 1 EraseBytes-
+#16032	REDUCE cov: 159 ft: 166 corp: 6/30b lim: 156 exec/s: 0 rss: 53Mb L: 4/8 MS: 1 EraseBytes-
+#16043	REDUCE cov: 159 ft: 166 corp: 6/29b lim: 156 exec/s: 0 rss: 53Mb L: 3/8 MS: 1 EraseBytes-
+#16108	REDUCE cov: 159 ft: 166 corp: 6/28b lim: 156 exec/s: 0 rss: 53Mb L: 2/8 MS: 5 ChangeByte-CrossOver-CopyPart-EraseBytes-EraseBytes-
+#16274	REDUCE cov: 159 ft: 166 corp: 6/27b lim: 156 exec/s: 0 rss: 53Mb L: 1/8 MS: 1 EraseBytes-
+#43356	NEW    cov: 161 ft: 168 corp: 7/142b lim: 421 exec/s: 43356 rss: 64Mb L: 115/115 MS: 5 CrossOver-CopyPart-InsertByte-InsertByte-InsertRepeatedBytes-
+#43611	DONE   cov: 161 ft: 168 corp: 7/142b lim: 421 exec/s: 21805 rss: 64Mb
+Done 43611 runs in 2 second(s)

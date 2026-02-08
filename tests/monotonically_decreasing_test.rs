@@ -15,7 +15,7 @@ fn monotonically_decreasing_test() {
             #[cfg(not(kani))]
             {
                 let result = catch_unwind(AssertUnwindSafe(|| {
-                    assert!(multiply(a, b) <= a);
+                    assert!(weird_addition(a, b) <= a);
                 }));
                 
                 
@@ -37,7 +37,7 @@ fn monotonically_decreasing_test() {
 
             #[cfg(kani)]
             {
-                assert!(multiply(a, b) <= a);
+                assert!(weird_addition(a, b) <= a);
             }
             
         })

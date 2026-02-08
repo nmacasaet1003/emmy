@@ -15,7 +15,7 @@ fn idempotence_test() {
             #[cfg(not(kani))]
             {
                 let result = catch_unwind(AssertUnwindSafe(|| {
-                    assert_eq!(multiply(multiply(a, a), a), multiply(a, a));
+                    assert_eq!(weird_addition(weird_addition(a, a), a), weird_addition(a, a));
                 }));
                 
                 
@@ -37,7 +37,7 @@ fn idempotence_test() {
 
             #[cfg(kani)]
             {
-                assert_eq!(multiply(multiply(a, a), a), multiply(a, a));
+                assert_eq!(weird_addition(weird_addition(a, a), a), weird_addition(a, a));
             }
             
         })

@@ -2,8 +2,11 @@ use std::process::Command;
 use std::fs;
 use std::io::Write;
 use tokio::select;
+use quote::quote;
+use syn::{Expr, ExprCall, ExprPath, PathArguments, GenericArgument, ExprBlock, Stmt};
 
 const ALGEBRAIC_PROPERTIES: [&'static str; 5] = ["associativity", "commutativity", "idempotence", "monotonically_increasing", "monotonically_decreasing"];
+const UNARY_PROPERTIES: [&'static str; 2] = ["unary_commutativity", "unary_idempotence"];
 
 /**
 %%%%%%%%%%%%%%%%%%%%%%%%%%%% EMMY: ALGEBRAIC PROPERTY VERIFIER %%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -26,8 +29,32 @@ The purpose of this program is to allow the user to verify which properties thei
 have, allowing them to use their UDFs in optimization paradigms that may be non-obvious.
 **/
 
-/* Generates the test harnesses used by Libfuzzer and Kani */ 
-fn generate_test_harness(property: &str, function_name: &str) -> anyhow::Result<()> {
+fn extract_parts(expr: &Expr) -> Option<(Vec<String>, String)> {
+    if let Expr::Call(ExprCall { func, args, .. }) = expr {
+        if let Expr::Path(ExprPath { path, .. }) = &**func {
+            if let Some(last_segment) = path.segments.last() {
+                if let PathArguments::AngleBracketed(generics) = &last_segment.arguments {
+                    
+                    let type_params: Vec<String> = generics.args.iter()
+                        .map(|arg| quote!(#arg).to_string())
+                        .collect();
+                    
+                    if let Some(Expr::Block(expr_block)) = args.first() {
+                        if let Some(Stmt::Expr(closure_expr, _)) = expr_block.block.stmts.first() {
+                            let closure_str = quote!(#closure_expr).to_string();
+                            return Some((type_params, closure_str));
+                        }
+                    }
+                }
+            }
+        }
+    }
+    None
+}
+
+
+/* Generates the test harnesses used by Libfuzzer and Kani */
+fn generate_test_harness_binary(property: &str, function_name: &str) -> anyhow::Result<()> {
     
     /* Generate the file that will contain the harness found in /tests */
     let path = "tests/".to_string() + property + "_test.rs";
@@ -35,24 +62,22 @@ fn generate_test_harness(property: &str, function_name: &str) -> anyhow::Result<
 
     /* Identify the proper prefix/postfix files */
     let prefix = fs::read_to_string("src/prefix_files/".to_string() + property + "_prefix.rs")?;
-    let intermediate = fs::read_to_string("src/intermediate_files/".to_string() + property + "_intermediate.rs")?;
     let postfix = fs::read_to_string("src/postfix_files/".to_string() + property + "_postfix.rs")?;
+    let intermediate = fs::read_to_string("src/intermediate_files/".to_string() + property + "_intermediate.rs")?;
 
     /* Obtain the proper assertion statement for the desired property */
-    let harness_body_string = 
-        match property {
-            "associativity" => function_name.to_string() + "(" + function_name + "(a, b), c), "
-                + function_name + "(a, " + function_name + "(b, c))",
-            "commutativity" => function_name.to_string() + "(a, b), " + function_name + "(b, a)",
-            "idempotence" => function_name.to_string() + "(" + function_name + "(a, a), a), " 
-                + function_name + "(a, a)",
-            "monotonically_increasing" => function_name.to_string() + "(a, b) >= a",
-            "monotonically_decreasing" => function_name.to_string() + "(a, b) <= a",
-            "injectivity" => function_name.to_string() + "(a), " + function_name + "(b)",
-            _ => "Property not found.".to_string(),
-        };
+    let harness_body_string = match property {
+        "associativity" => function_name.to_string() + "(" + function_name + "(a, b), c), "
+            + function_name + "(a, " + function_name + "(b, c))",
+        "commutativity" => function_name.to_string() + "(a, b), " + function_name + "(b, a)",
+        "idempotence" => function_name.to_string() + "(" + function_name + "(a, a), a), " 
+            + function_name + "(a, a)",
+        "monotonically_increasing" => function_name.to_string() + "(a, b) >= a",
+        "monotonically_decreasing" => function_name.to_string() + "(a, b) <= a",
+        "injectivity" => function_name.to_string() + "(a), " + function_name + "(b)",
+        _ => "Property not found.".to_string(),
+    };
 
-    /* Write the three results in the harness file, in the order prefix -> assertion -> postfix */
     harness_file.write_all(prefix.as_bytes())?;
     harness_file.write_all(harness_body_string.as_bytes())?;
     harness_file.write_all(intermediate.as_bytes())?;
@@ -63,11 +88,44 @@ fn generate_test_harness(property: &str, function_name: &str) -> anyhow::Result<
 
 }
 
+/* Generates the test harnesses used by Libfuzzer and Kani */
+fn generate_test_harness_unary(property: &str, expr: &syn::Expr) -> anyhow::Result<()> {
+    
+    /* Generate the file that will contain the harness found in /tests */
+    let path = "tests/".to_string() + property + "_test.rs";
+    let mut harness_file = fs::File::create(path)?;
+
+    /* Identify the proper prefix/postfix files */
+    let prefix = fs::read_to_string("src/prefix_files/".to_string() + property + "_prefix.rs")?;
+    let postfix = fs::read_to_string("src/postfix_files/".to_string() + property + "_postfix.rs")?;
+    let intermediate = fs::read_to_string("src/intermediate_files/".to_string() + property + "_intermediate.rs")?;
+
+    if let Some((types, closure)) = extract_parts(&expr) {
+
+            let closure_type_annotation = types[0].to_string() + ", " + &types[1] + ") -> " + &types[2] + " = "; // "usize, ()) -> () = " 
+            let types_as_list = types[0].to_string() + ", " + &types[1] + ", " + &types[2];
+
+            harness_file.write_all(prefix.as_bytes())?;
+            harness_file.write_all(types_as_list.as_bytes())?;
+            harness_file.write_all(intermediate.as_bytes())?;
+            harness_file.write_all(closure_type_annotation.as_bytes())?;
+            harness_file.write_all(closure.as_bytes())?;
+            harness_file.write_all(postfix.as_bytes())?;
+        }
+
+    Ok(())
+
+}
+
 /* Submits the needed commands to run the tests */
-async fn verify(property: &str, function_name: &str) {
+async fn verify(property: &str, expr: &syn::Expr, function_name: &str, unary: bool) {
 
     /* Generate the test harness files for each property */
-    let _ = generate_test_harness(property, function_name);
+    if unary {
+        let _ = generate_test_harness_unary(property, &expr);
+    } else {
+        let _ = generate_test_harness_binary(property, function_name);
+    }
 
     /* Run each test in parallel, aborting the other once one finishes */ 
     let _ = select! {
@@ -164,17 +222,18 @@ async fn kani_verify(property: &str) {
 async fn main() {
 
     /* USER: Write the name of the desired function here. It MUST be defined in lib.rs */
-    let function_name = "multiply";
+    let function_name = "weird_addition";
+    let expr: syn::Expr = syn::parse_quote!(stageleft :: runtime_support :: fn2_borrow_mut_type_hint :: < usize , () , () > ({ | count , _ | * count *= 2 }));
 
     /* Alert the user that we are starting! */
     println!("Starting algebraic properties tests...");
     println!("Testing for function: {}", function_name);
     println!("----------------------------------------");
 
-    /* Iterate through the five algebraic properties and test the function against each one */
-    for property in ALGEBRAIC_PROPERTIES.iter() {
+    /* Iterate through the algebraic properties and test the function against each one */
+    for property in UNARY_PROPERTIES.iter() {
         println!("Testing property: {}", property);
-        verify(property, function_name).await;
+        verify(property, &expr, function_name, true).await;
         println!("----------------------------------------");
     }
 

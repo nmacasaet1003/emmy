@@ -7,9 +7,12 @@ fn main() {
 #[cfg_attr(kani, kani::proof)]
 fn unary_idempotence_test() {
     bolero::check!()
-        .with_type::<(usize, ())>()
+        .with_type::<(usize, (), ())>()
         .cloned()
-        .for_each(|(mut v1, u1)| {
+        .for_each(|(mut v1, u1, u2)| {
+
+            let op: fn(&mut usize, ()) -> () = | count , _ | * count *= 2;
+            let mut v2 = v1.clone();
 
             #[cfg(not(kani))]
             {
@@ -25,17 +28,24 @@ fn unary_idempotence_test() {
                     assert_eq!(v1, v2);
                 }));
                 
-                if result.is_err() {
+                if let Err(e) = result {
+                    
+                    if let Some(s) = e.downcast_ref::<String>() {
+                        if s.contains("assertion") {
+                            std::panic::resume_unwind(e);
+                        }
+                    } else if let Some(s) = e.downcast_ref::<&str>() {
+                        if s.contains("assertion") {
+                            std::panic::resume_unwind(e);
+                        }
+                    }
+                    
                     return;
                 }
-                return;
             }
             
             #[cfg(kani)]
             {
-                
-                let op = |count: &mut usize, _| *count += 1;
-                let mut v2 = v1.clone();
                 
                 op(&mut v1, u1);
                 op(&mut v2, u1);

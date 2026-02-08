@@ -15,7 +15,7 @@ fn commutativity_test() {
             #[cfg(not(kani))]
             {
                 let result = catch_unwind(AssertUnwindSafe(|| {
-                    assert_eq!(multiply(a, b), multiply(b, a));
+                    assert_eq!(weird_addition(a, b), weird_addition(b, a));
                 }));
                 
                 
@@ -37,7 +37,7 @@ fn commutativity_test() {
 
             #[cfg(kani)]
             {
-                assert_eq!(multiply(a, b), multiply(b, a));
+                assert_eq!(weird_addition(a, b), weird_addition(b, a));
             }
             
         })

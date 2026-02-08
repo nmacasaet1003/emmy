@@ -15,7 +15,7 @@ fn associativity_test() {
             #[cfg(not(kani))]
             {
                 let result = catch_unwind(AssertUnwindSafe(|| {
-                    assert_eq!(multiply(multiply(a, b), c), multiply(a, multiply(b, c)));
+                    assert_eq!(weird_addition(weird_addition(a, b), c), weird_addition(a, weird_addition(b, c)));
                 }));
                 
                 
@@ -37,7 +37,7 @@ fn associativity_test() {
 
             #[cfg(kani)]
             {
-                assert_eq!(multiply(multiply(a, b), c), multiply(a, multiply(b, c)));
+                assert_eq!(weird_addition(weird_addition(a, b), c), weird_addition(a, weird_addition(b, c)));
             }
             
         })
