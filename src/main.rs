@@ -29,6 +29,8 @@ The purpose of this program is to allow the user to verify which properties thei
 have, allowing them to use their UDFs in optimization paradigms that may be non-obvious.
 **/
 
+
+/* Takes the result of syn::parse_quote!() and extracts the types and the closure itself into strings */
 fn extract_parts(expr: &Expr) -> Option<(Vec<String>, String)> {
     if let Expr::Call(ExprCall { func, args, .. }) = expr {
         if let Expr::Path(ExprPath { path, .. }) = &**func {
@@ -60,7 +62,7 @@ fn generate_test_harness_binary(property: &str, function_name: &str) -> anyhow::
     let path = "tests/".to_string() + property + "_test.rs";
     let mut harness_file = fs::File::create(path)?;
 
-    /* Identify the proper prefix/postfix files */
+    /* Identify the proper prefix/intermediate/postfix files */
     let prefix = fs::read_to_string("src/prefix_files/".to_string() + property + "_prefix.rs")?;
     let postfix = fs::read_to_string("src/postfix_files/".to_string() + property + "_postfix.rs")?;
     let intermediate = fs::read_to_string("src/intermediate_files/".to_string() + property + "_intermediate.rs")?;
@@ -78,6 +80,7 @@ fn generate_test_harness_binary(property: &str, function_name: &str) -> anyhow::
         _ => "Property not found.".to_string(),
     };
 
+    /* Write all the content to the harness file */
     harness_file.write_all(prefix.as_bytes())?;
     harness_file.write_all(harness_body_string.as_bytes())?;
     harness_file.write_all(intermediate.as_bytes())?;
@@ -95,16 +98,23 @@ fn generate_test_harness_unary(property: &str, expr: &syn::Expr) -> anyhow::Resu
     let path = "tests/".to_string() + property + "_test.rs";
     let mut harness_file = fs::File::create(path)?;
 
-    /* Identify the proper prefix/postfix files */
+    /* Identify the proper prefix/intermediate/postfix files */
     let prefix = fs::read_to_string("src/prefix_files/".to_string() + property + "_prefix.rs")?;
     let postfix = fs::read_to_string("src/postfix_files/".to_string() + property + "_postfix.rs")?;
     let intermediate = fs::read_to_string("src/intermediate_files/".to_string() + property + "_intermediate.rs")?;
 
+    /* Extract the types and closure from the expression */
     if let Some((types, closure)) = extract_parts(&expr) {
 
-            let closure_type_annotation = types[0].to_string() + ", " + &types[1] + ") -> " + &types[2] + " = "; // "usize, ()) -> () = " 
-            let types_as_list = types[0].to_string() + ", " + &types[1] + ", " + &types[2];
+            /**
+            Create two strings needed in the unary test:
+            Type annotation for the closure: i.e. "(usize, ()) -> ()"
+            The types themselves needed for the harness .with_typed() function: i.e. "usize, (), ()"
+            **/
+            let closure_type_annotation = types[0].to_string() + ", " + &types[1] + ") -> " + &types[2] + " = "; 
+            let types_as_list = types[0].to_string() + ", " + &types[1] + ", " + &types[1];
 
+            /* Write all the content to the harness file */
             harness_file.write_all(prefix.as_bytes())?;
             harness_file.write_all(types_as_list.as_bytes())?;
             harness_file.write_all(intermediate.as_bytes())?;
@@ -198,6 +208,7 @@ async fn kani_verify(property: &str) {
     let has_assertion_failure = stdout_str.contains("Failed Checks: assertion failed") 
         || stderr_str.contains("Failed Checks: assertion failed");
 
+    /* If fuzzing does not succeed, write the output to a file, otherwise tell the user it passed */
     if !output_kani.status.success() && has_assertion_failure {
         eprintln!("Kani target failed: {}", property);
 
@@ -221,13 +232,13 @@ async fn kani_verify(property: &str) {
 #[tokio::main]
 async fn main() {
 
-    /* USER: Write the name of the desired function here. It MUST be defined in lib.rs */
+    /* Write the name of the desired function and the desired expression */
+    /* As of right now, this is a temporary structure to work with both functions and closures */
     let function_name = "weird_addition";
-    let expr: syn::Expr = syn::parse_quote!(stageleft :: runtime_support :: fn2_borrow_mut_type_hint :: < usize , () , () > ({ | count , _ | * count *= 2 }));
+    let expr: syn::Expr = syn::parse_quote!(stageleft :: runtime_support :: fn2_borrow_mut_type_hint :: < usize , usize , () > ({ | count , x | * count += x }));
 
     /* Alert the user that we are starting! */
     println!("Starting algebraic properties tests...");
-    println!("Testing for function: {}", function_name);
     println!("----------------------------------------");
 
     /* Iterate through the algebraic properties and test the function against each one */

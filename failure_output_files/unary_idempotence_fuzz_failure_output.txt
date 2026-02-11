@@ -1,3 +1,75 @@
+warning: unused imports: `ExprBlock` and `GenericArgument`
+ --> src/main.rs:6:52
+  |
+6 | use syn::{Expr, ExprCall, ExprPath, PathArguments, GenericArgument, ExprBlock, Stmt};
+  |                                                    ^^^^^^^^^^^^^^^  ^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused doc comment
+   --> src/main.rs:109:13
+    |
+109 | /             /**
+110 | |             Create two strings needed in the unary test:
+111 | |             Type annotation for the closure: i.e. "(usize, ()) -> ()"
+112 | |             The types themselves needed for the harness .with_typed() function: i.e. "usize, (), ()"
+113 | |             **/
+    | |_______________^
+114 |               let closure_type_annotation = types[0].to_string() + ", " + &types[1] + ") -> " + &types[2] + " = "; 
+    |               ---------------------------------------------------------------------------------------------------- rustdoc does not generate documentation for statements
+    |
+    = help: use `/* */` for a plain comment
+    = note: `#[warn(unused_doc_comments)]` (part of `#[warn(unused)]`) on by default
+
+warning: constant `ALGEBRAIC_PROPERTIES` is never used
+ --> src/main.rs:8:7
+  |
+8 | const ALGEBRAIC_PROPERTIES: [&'static str; 5] = ["associativity", "commutativity", "idempotence", "monotonically_increasing", "monotonica...
+  |       ^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: unexpected `cfg` condition name: `kani`
+ --> tests/monotonically_decreasing_test.rs:8:12
+  |
+8 | #[cfg_attr(kani, kani::proof)]
+  |            ^^^^
+  |
+  = help: expected names are: `docsrs`, `feature`, and `test` and 31 more
+  = help: consider using a Cargo feature instead
+  = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+           [lints.rust]
+           unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
+  = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(kani)");` to the top of the `build.rs`
+  = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+  = note: `#[warn(unexpected_cfgs)]` on by default
+
+warning: unexpected `cfg` condition name: `kani`
+  --> tests/monotonically_decreasing_test.rs:15:23
+   |
+15 |             #[cfg(not(kani))]
+   |                       ^^^^
+   |
+   = help: consider using a Cargo feature instead
+   = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+            [lints.rust]
+            unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
+   = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(kani)");` to the top of the `build.rs`
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `kani`
+  --> tests/monotonically_decreasing_test.rs:38:19
+   |
+38 |             #[cfg(kani)]
+   |                   ^^^^
+   |
+   = help: consider using a Cargo feature instead
+   = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+            [lints.rust]
+            unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
+   = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(kani)");` to the top of the `build.rs`
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
 warning: unexpected `cfg` condition name: `kani`
  --> tests/associativity_test.rs:8:12
   |
@@ -28,48 +100,6 @@ warning: unexpected `cfg` condition name: `kani`
 
 warning: unexpected `cfg` condition name: `kani`
   --> tests/associativity_test.rs:38:19
-   |
-38 |             #[cfg(kani)]
-   |                   ^^^^
-   |
-   = help: consider using a Cargo feature instead
-   = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
-            [lints.rust]
-            unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
-   = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(kani)");` to the top of the `build.rs`
-   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
-
-   Compiling migrate-bolero v0.1.0 (/mnt/c/Users/nessi/Downloads/migrate-bolero)
-warning: unexpected `cfg` condition name: `kani`
- --> tests/idempotence_test.rs:8:12
-  |
-8 | #[cfg_attr(kani, kani::proof)]
-  |            ^^^^
-  |
-  = help: expected names are: `docsrs`, `feature`, and `test` and 31 more
-  = help: consider using a Cargo feature instead
-  = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
-           [lints.rust]
-           unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
-  = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(kani)");` to the top of the `build.rs`
-  = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
-  = note: `#[warn(unexpected_cfgs)]` on by default
-
-warning: unexpected `cfg` condition name: `kani`
-  --> tests/idempotence_test.rs:15:23
-   |
-15 |             #[cfg(not(kani))]
-   |                       ^^^^
-   |
-   = help: consider using a Cargo feature instead
-   = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
-            [lints.rust]
-            unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
-   = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(kani)");` to the top of the `build.rs`
-   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
-
-warning: unexpected `cfg` condition name: `kani`
-  --> tests/idempotence_test.rs:38:19
    |
 38 |             #[cfg(kani)]
    |                   ^^^^
@@ -137,6 +167,7 @@ warning: unexpected `cfg` condition name: `kani`
   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
   = note: `#[warn(unexpected_cfgs)]` on by default
 
+   Compiling migrate-bolero v0.1.0 (/mnt/c/Users/nessi/Downloads/migrate-bolero)
 warning: unexpected `cfg` condition name: `kani`
  --> tests/commutativity_test.rs:8:12
   |
@@ -179,7 +210,7 @@ warning: unexpected `cfg` condition name: `kani`
    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
 
 warning: unexpected `cfg` condition name: `kani`
- --> tests/monotonically_decreasing_test.rs:8:12
+ --> tests/idempotence_test.rs:8:12
   |
 8 | #[cfg_attr(kani, kani::proof)]
   |            ^^^^
@@ -194,7 +225,7 @@ warning: unexpected `cfg` condition name: `kani`
   = note: `#[warn(unexpected_cfgs)]` on by default
 
 warning: unexpected `cfg` condition name: `kani`
-  --> tests/monotonically_decreasing_test.rs:15:23
+  --> tests/idempotence_test.rs:15:23
    |
 15 |             #[cfg(not(kani))]
    |                       ^^^^
@@ -207,7 +238,7 @@ warning: unexpected `cfg` condition name: `kani`
    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
 
 warning: unexpected `cfg` condition name: `kani`
-  --> tests/monotonically_decreasing_test.rs:38:19
+  --> tests/idempotence_test.rs:38:19
    |
 38 |             #[cfg(kani)]
    |                   ^^^^
@@ -219,27 +250,14 @@ warning: unexpected `cfg` condition name: `kani`
    = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(kani)");` to the top of the `build.rs`
    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
 
+warning: `migrate-bolero` (bin "migrate-bolero") generated 3 warnings (run `cargo fix --bin "migrate-bolero" -p migrate-bolero` to apply 1 suggestion)
+warning: `migrate-bolero` (test "monotonically_decreasing_test") generated 3 warnings
 warning: `migrate-bolero` (test "associativity_test") generated 3 warnings
-warning: `migrate-bolero` (test "idempotence_test") generated 3 warnings
 warning: `migrate-bolero` (test "monotonically_increasing_test") generated 3 warnings
 warning: `migrate-bolero` (test "injectivity_test") generated 1 warning
+warning: `migrate-bolero` (bin "migrate-bolero" test) generated 3 warnings (3 duplicates)
 warning: `migrate-bolero` (test "commutativity_test") generated 3 warnings
-warning: `migrate-bolero` (test "monotonically_decreasing_test") generated 3 warnings
-warning: unexpected `cfg` condition name: `kani`
- --> tests/unary_commutativity_test.rs:7:12
-  |
-7 | #[cfg_attr(kani, kani::proof)]
-  |            ^^^^
-  |
-  = help: expected names are: `docsrs`, `feature`, and `test` and 31 more
-  = help: consider using a Cargo feature instead
-  = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
-           [lints.rust]
-           unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
-  = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(kani)");` to the top of the `build.rs`
-  = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
-  = note: `#[warn(unexpected_cfgs)]` on by default
-
+warning: `migrate-bolero` (test "idempotence_test") generated 3 warnings
 warning: unexpected `cfg` condition name: `kani`
  --> tests/unary_idempotence_test.rs:7:12
   |
@@ -256,6 +274,34 @@ warning: unexpected `cfg` condition name: `kani`
   = note: `#[warn(unexpected_cfgs)]` on by default
 
 warning: unexpected `cfg` condition name: `kani`
+ --> tests/unary_commutativity_test.rs:7:12
+  |
+7 | #[cfg_attr(kani, kani::proof)]
+  |            ^^^^
+  |
+  = help: expected names are: `docsrs`, `feature`, and `test` and 31 more
+  = help: consider using a Cargo feature instead
+  = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+           [lints.rust]
+           unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
+  = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(kani)");` to the top of the `build.rs`
+  = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+  = note: `#[warn(unexpected_cfgs)]` on by default
+
+warning: unexpected `cfg` condition name: `kani`
+  --> tests/unary_idempotence_test.rs:17:23
+   |
+17 |             #[cfg(not(kani))]
+   |                       ^^^^
+   |
+   = help: consider using a Cargo feature instead
+   = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+            [lints.rust]
+            unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
+   = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(kani)");` to the top of the `build.rs`
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `kani`
   --> tests/unary_commutativity_test.rs:17:23
    |
 17 |             #[cfg(not(kani))]
@@ -269,10 +315,10 @@ warning: unexpected `cfg` condition name: `kani`
    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
 
 warning: unexpected `cfg` condition name: `kani`
-  --> tests/unary_idempotence_test.rs:17:23
+  --> tests/unary_idempotence_test.rs:45:19
    |
-17 |             #[cfg(not(kani))]
-   |                       ^^^^
+45 |             #[cfg(kani)]
+   |                   ^^^^
    |
    = help: consider using a Cargo feature instead
    = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
@@ -294,29 +340,6 @@ warning: unexpected `cfg` condition name: `kani`
    = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(kani)");` to the top of the `build.rs`
    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
 
-warning: unexpected `cfg` condition name: `kani`
-  --> tests/unary_idempotence_test.rs:47:19
-   |
-47 |             #[cfg(kani)]
-   |                   ^^^^
-   |
-   = help: consider using a Cargo feature instead
-   = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
-            [lints.rust]
-            unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
-   = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(kani)");` to the top of the `build.rs`
-   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
-
-warning: variable does not need to be mutable
-  --> tests/unary_idempotence_test.rs:15:17
-   |
-15 |             let mut v2 = v1.clone();
-   |                 ----^^
-   |                 |
-   |                 help: remove this `mut`
-   |
-   = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
-
 warning: unused variable: `u2`
   --> tests/unary_idempotence_test.rs:12:33
    |
@@ -325,39 +348,9 @@ warning: unused variable: `u2`
    |
    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
 
-warning: unused variable: `op`
-  --> tests/unary_idempotence_test.rs:14:17
-   |
-14 |             let op: fn(&mut usize, ()) -> () = | count , _ | * count += 1;
-   |                 ^^ help: if this is intentional, prefix it with an underscore: `_op`
-
-warning: unused variable: `v2`
-  --> tests/unary_idempotence_test.rs:15:17
-   |
-15 |             let mut v2 = v1.clone();
-   |                 ^^^^^^ help: if this is intentional, prefix it with an underscore: `_v2`
-
-warning: unused imports: `ExprBlock` and `GenericArgument`
- --> src/main.rs:6:52
-  |
-6 | use syn::{Expr, ExprCall, ExprPath, PathArguments, GenericArgument, ExprBlock, Stmt};
-  |                                                    ^^^^^^^^^^^^^^^  ^^^^^^^^^
-  |
-  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
-
-warning: constant `ALGEBRAIC_PROPERTIES` is never used
- --> src/main.rs:8:7
-  |
-8 | const ALGEBRAIC_PROPERTIES: [&'static str; 5] = ["associativity", "commutativity", "idempotence", "monotonically_increasing", "monotonica...
-  |       ^^^^^^^^^^^^^^^^^^^^
-  |
-  = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
-
-warning: `migrate-bolero` (bin "migrate-bolero" test) generated 2 warnings (2 duplicates)
 warning: `migrate-bolero` (test "unary_commutativity_test") generated 3 warnings
-warning: `migrate-bolero` (test "unary_idempotence_test") generated 7 warnings (run `cargo fix --test "unary_idempotence_test" -p migrate-bolero` to apply 4 suggestions)
-warning: `migrate-bolero` (bin "migrate-bolero") generated 2 warnings (run `cargo fix --bin "migrate-bolero" -p migrate-bolero` to apply 1 suggestion)
-    Finished `fuzz` profile [optimized + debuginfo] target(s) in 16.70s
+warning: `migrate-bolero` (test "unary_idempotence_test") generated 4 warnings (run `cargo fix --test "unary_idempotence_test" -p migrate-bolero` to apply 1 suggestion)
+    Finished `fuzz` profile [optimized + debuginfo] target(s) in 8.48s
   Executable unittests src/lib.rs (target/fuzz/build_1bd7b7ad2d9f6c17/x86_64-unknown-linux-gnu/fuzz/deps/migrate_bolero-252320d2b56043f7)
   Executable unittests src/main.rs (target/fuzz/build_1bd7b7ad2d9f6c17/x86_64-unknown-linux-gnu/fuzz/deps/migrate_bolero-376b0485939c9109)
   Executable tests/associativity_test.rs (target/fuzz/build_1bd7b7ad2d9f6c17/x86_64-unknown-linux-gnu/fuzz/deps/associativity_test-f8b87c960ced278c)
@@ -369,12 +362,17 @@ warning: `migrate-bolero` (bin "migrate-bolero") generated 2 warnings (run `carg
   Executable tests/unary_commutativity_test.rs (target/fuzz/build_1bd7b7ad2d9f6c17/x86_64-unknown-linux-gnu/fuzz/deps/unary_commutativity_test-049d58f86ad68c1e)
   Executable tests/unary_idempotence_test.rs (target/fuzz/build_1bd7b7ad2d9f6c17/x86_64-unknown-linux-gnu/fuzz/deps/unary_idempotence_test-76baa98bab0c45a2)
 INFO: Running with entropic power schedule (0xFF, 100).
-INFO: Seed: 785403733
-INFO: Loaded 1 modules   (4091 inline 8-bit counters): 4091 [0x55d76265e530, 0x55d76265f52b), 
-INFO: Loaded 1 PC tables (4091 PCs): 4091 [0x55d76265f530,0x55d76266f4e0), 
+INFO: Seed: 663616746
+INFO: Loaded 1 modules   (4121 inline 8-bit counters): 4121 [0x556205677250, 0x556205678269), 
+INFO: Loaded 1 PC tables (4121 PCs): 4121 [0x556205678270,0x556205688400), 
 INFO:        6 files found in /mnt/c/Users/nessi/Downloads/migrate-bolero/tests/__fuzz__/unary_idempotence/corpus
 INFO:        0 files found in /mnt/c/Users/nessi/Downloads/migrate-bolero/tests/__fuzz__/unary_idempotence/crashes
 INFO: -max_len is not provided; libFuzzer will not generate inputs larger than 4096 bytes
+INFO: seed corpus: files: 6 min: 1b max: 81b total: 109b rss: 40Mb
+#8	INITED cov: 140 ft: 145 corp: 3/90b exec/s: 0 rss: 41Mb
+	NEW_FUNC[1/3]: 0x55620560d550 in core::ptr::drop_in_place$LT$bolero_engine..panic..PanicError$GT$::h448b92f41abe8247 /rustc/20383c9f1d84eb9b9c6668a1668ef68a81eae274/library/core/src/ptr/mod.rs:805
+	NEW_FUNC[2/3]: 0x55620560d7e0 in core::ptr::drop_in_place$LT$core..option..Option$LT$std..backtrace..Backtrace$GT$$GT$::h3c0802c8edf33bd3 /rustc/20383c9f1d84eb9b9c6668a1668ef68a81eae274/library/core/src/ptr/mod.rs:805
+#14	NEW    cov: 158 ft: 163 corp: 4/144b lim: 81 exec/s: 0 rss: 42Mb L: 54/81 MS: 1 EraseBytes-
 test failed; shrinking input...
 
 ======================== Test Failure ========================
@@ -382,12 +380,12 @@ test failed; shrinking input...
 Input: 
 (
     0,
-    (),
-    (),
+    1,
+    0,
 )
 
 Error: 
-panicked at tests/unary_idempotence_test.rs:28:21:
+panicked at tests/unary_idempotence_test.rs:26:21:
 assertion `left == right` failed
   left: 1
  right: 2
@@ -395,53 +393,54 @@ note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace.
 
 ==============================================================
 
-==58554== ERROR: libFuzzer: deadly signal
-    #0 0x55d762549881 in __sanitizer_print_stack_trace /rustc/llvm/src/llvm-project/compiler-rt/lib/asan/asan_stack.cpp:87:3
-    #1 0x55d7625bb1cd in fuzzer::PrintStackTrace() /home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-libfuzzer-0.13.0/libfuzzer/FuzzerUtil.cpp:210:38
-    #2 0x55d7625ad769 in fuzzer::Fuzzer::CrashCallback() /home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-libfuzzer-0.13.0/libfuzzer/FuzzerLoop.cpp:233:18
-    #3 0x55d7625ad769 in fuzzer::Fuzzer::CrashCallback() /home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-libfuzzer-0.13.0/libfuzzer/FuzzerLoop.cpp:228:6
-    #4 0x7fdf8912132f  (/lib/x86_64-linux-gnu/libc.so.6+0x4532f) (BuildId: 8e9fd827446c24067541ac5390e6f527fb5947bb)
-    #5 0x7fdf8917ab2b in pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2b) (BuildId: 8e9fd827446c24067541ac5390e6f527fb5947bb)
-    #6 0x7fdf8912127d in raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527d) (BuildId: 8e9fd827446c24067541ac5390e6f527fb5947bb)
-    #7 0x7fdf891048fe in abort (/lib/x86_64-linux-gnu/libc.so.6+0x288fe) (BuildId: 8e9fd827446c24067541ac5390e6f527fb5947bb)
-    #8 0x55d76260d7c9 in std::sys::pal::unix::abort_internal::hcb1f6fb9a582c8b7 /rustc/20383c9f1d84eb9b9c6668a1668ef68a81eae274/library/std/src/sys/pal/unix/mod.rs:365:14
-    #9 0x55d762613258 in std::process::abort::h86c403aa2b7d9e1c /rustc/20383c9f1d84eb9b9c6668a1668ef68a81eae274/library/std/src/process.rs:2511:5
-    #10 0x55d762589b6d in _$LT$bolero_libfuzzer..fuzzer..LibFuzzerEngine$u20$as$u20$bolero_engine..Engine$LT$T$GT$$GT$::run::_$u7b$$u7b$closure$u7d$$u7d$::h447e1878e158ab4b /home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-libfuzzer-0.13.0/src/lib.rs:77:25
-    #11 0x55d76258b1ce in core::ops::function::impls::_$LT$impl$u20$core..ops..function..FnMut$LT$A$GT$$u20$for$u20$$RF$mut$u20$F$GT$::call_mut::h17e2fd83d214fdc4 /rustc/20383c9f1d84eb9b9c6668a1668ef68a81eae274/library/core/src/ops/function.rs:298:21
-    #12 0x55d76258b1ce in LLVMFuzzerTestOneInput /home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-libfuzzer-0.13.0/src/lib.rs:239:9
-    #13 0x55d7625adcd0 in fuzzer::Fuzzer::ExecuteCallback(unsigned char const*, unsigned long) /home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-libfuzzer-0.13.0/libfuzzer/FuzzerLoop.cpp:611:17
-    #14 0x55d7625b67e2 in fuzzer::Fuzzer::ReadAndExecuteSeedCorpora(std::vector<fuzzer::SizedFile, std::allocator<fuzzer::SizedFile>>&) /home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-libfuzzer-0.13.0/libfuzzer/FuzzerLoop.cpp:804:18
-    #15 0x55d7625b6df9 in fuzzer::Fuzzer::Loop(std::vector<fuzzer::SizedFile, std::allocator<fuzzer::SizedFile>>&) /home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-libfuzzer-0.13.0/libfuzzer/FuzzerLoop.cpp:857:28
-    #16 0x55d7625a5c8e in fuzzer::FuzzerDriver(int*, char***, int (*)(unsigned char const*, unsigned long)) /home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-libfuzzer-0.13.0/libfuzzer/FuzzerDriver.cpp:912:10
-    #17 0x55d7625935b6 in LLVMFuzzerStartTest /home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-libfuzzer-0.13.0/src/FuzzerAPI.cpp:8:36
-    #18 0x55d7625795c3 in bolero_libfuzzer::fuzzer::start::hc29d970011de7cd0 /home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-libfuzzer-0.13.0/src/lib.rs:230:28
-    #19 0x55d7625795c3 in _$LT$bolero_libfuzzer..fuzzer..LibFuzzerEngine$u20$as$u20$bolero_engine..Engine$LT$T$GT$$GT$::run::ha4af90e3f6702e3d /home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-libfuzzer-0.13.0/src/lib.rs:51:13
-    #20 0x55d7625795c3 in bolero::TestTarget$LT$G$C$E$C$bolero..ClonedInput$GT$::for_each::h1ca6d7c8be6795ce /home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-0.13.4/src/lib.rs:458:21
-    #21 0x55d7625795c3 in unary_idempotence_test::unary_idempotence_test::h51436f61937a285e /mnt/c/Users/nessi/Downloads/migrate-bolero/tests/unary_idempotence_test.rs:12:10
-    #22 0x55d7625795c3 in unary_idempotence_test::main::hc42230f1effee078 /mnt/c/Users/nessi/Downloads/migrate-bolero/tests/unary_idempotence_test.rs:4:5
-    #23 0x55d76257b135 in core::ops::function::FnOnce::call_once::hd80e58674a33bf68 /rustc/20383c9f1d84eb9b9c6668a1668ef68a81eae274/library/core/src/ops/function.rs:250:5
-    #24 0x55d76257b135 in std::sys::backtrace::__rust_begin_short_backtrace::h4652e422e77dc75e /rustc/20383c9f1d84eb9b9c6668a1668ef68a81eae274/library/std/src/sys/backtrace.rs:158:18
-    #25 0x55d76257acc8 in std::rt::lang_start::_$u7b$$u7b$closure$u7d$$u7d$::h3f32454c69a61d01 /rustc/20383c9f1d84eb9b9c6668a1668ef68a81eae274/library/std/src/rt.rs:206:18
-    #26 0x55d76260bc1f in core::ops::function::impls::_$LT$impl$u20$core..ops..function..FnOnce$LT$A$GT$$u20$for$u20$$RF$F$GT$::call_once::h38a78ca6bd949a0d /rustc/20383c9f1d84eb9b9c6668a1668ef68a81eae274/library/core/src/ops/function.rs:287:21
-    #27 0x55d76260bc1f in std::panicking::catch_unwind::do_call::h671367472a5f7adb /rustc/20383c9f1d84eb9b9c6668a1668ef68a81eae274/library/std/src/panicking.rs:590:40
-    #28 0x55d76260bc1f in std::panicking::catch_unwind::ha8f93bc3cb6ce1fc /rustc/20383c9f1d84eb9b9c6668a1668ef68a81eae274/library/std/src/panicking.rs:553:19
-    #29 0x55d76260bc1f in std::panic::catch_unwind::h5fbcb71c7868209f /rustc/20383c9f1d84eb9b9c6668a1668ef68a81eae274/library/std/src/panic.rs:359:14
-    #30 0x55d76260bc1f in std::rt::lang_start_internal::_$u7b$$u7b$closure$u7d$$u7d$::h4372ee893e3045c6 /rustc/20383c9f1d84eb9b9c6668a1668ef68a81eae274/library/std/src/rt.rs:175:24
-    #31 0x55d76260bc1f in std::panicking::catch_unwind::do_call::hd8cf86ef5e65e6ba /rustc/20383c9f1d84eb9b9c6668a1668ef68a81eae274/library/std/src/panicking.rs:590:40
-    #32 0x55d76260bc1f in std::panicking::catch_unwind::h8ea1c877f5dd7b88 /rustc/20383c9f1d84eb9b9c6668a1668ef68a81eae274/library/std/src/panicking.rs:553:19
-    #33 0x55d76260bc1f in std::panic::catch_unwind::hdf6f8f23cd2d3829 /rustc/20383c9f1d84eb9b9c6668a1668ef68a81eae274/library/std/src/panic.rs:359:14
-    #34 0x55d76260bc1f in std::rt::lang_start_internal::ha4b995ebee07d2ed /rustc/20383c9f1d84eb9b9c6668a1668ef68a81eae274/library/std/src/rt.rs:171:5
-    #35 0x55d76258ad4e in main (/mnt/c/Users/nessi/Downloads/migrate-bolero/target/fuzz/build_1bd7b7ad2d9f6c17/x86_64-unknown-linux-gnu/fuzz/deps/unary_idempotence_test-76baa98bab0c45a2+0x161d4e) (BuildId: 1db70e6fd4981e7539e8f4dc1c2e0c50561085cd)
-    #36 0x7fdf891061c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8e9fd827446c24067541ac5390e6f527fb5947bb)
-    #37 0x7fdf8910628a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8e9fd827446c24067541ac5390e6f527fb5947bb)
-    #38 0x55d7624b4aa4 in _start (/mnt/c/Users/nessi/Downloads/migrate-bolero/target/fuzz/build_1bd7b7ad2d9f6c17/x86_64-unknown-linux-gnu/fuzz/deps/unary_idempotence_test-76baa98bab0c45a2+0x8baa4) (BuildId: 1db70e6fd4981e7539e8f4dc1c2e0c50561085cd)
+==1475== ERROR: libFuzzer: deadly signal
+    #0 0x556205561bb1 in __sanitizer_print_stack_trace /rustc/llvm/src/llvm-project/compiler-rt/lib/asan/asan_stack.cpp:87:3
+    #1 0x5562055d3fad in fuzzer::PrintStackTrace() /home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-libfuzzer-0.13.0/libfuzzer/FuzzerUtil.cpp:210:38
+    #2 0x5562055c6549 in fuzzer::Fuzzer::CrashCallback() /home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-libfuzzer-0.13.0/libfuzzer/FuzzerLoop.cpp:233:18
+    #3 0x5562055c6549 in fuzzer::Fuzzer::CrashCallback() /home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-libfuzzer-0.13.0/libfuzzer/FuzzerLoop.cpp:228:6
+    #4 0x7fe7b4fee32f  (/lib/x86_64-linux-gnu/libc.so.6+0x4532f) (BuildId: 8e9fd827446c24067541ac5390e6f527fb5947bb)
+    #5 0x7fe7b5047b2b in pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2b) (BuildId: 8e9fd827446c24067541ac5390e6f527fb5947bb)
+    #6 0x7fe7b4fee27d in raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527d) (BuildId: 8e9fd827446c24067541ac5390e6f527fb5947bb)
+    #7 0x7fe7b4fd18fe in abort (/lib/x86_64-linux-gnu/libc.so.6+0x288fe) (BuildId: 8e9fd827446c24067541ac5390e6f527fb5947bb)
+    #8 0x5562056265a9 in std::sys::pal::unix::abort_internal::hcb1f6fb9a582c8b7 /rustc/20383c9f1d84eb9b9c6668a1668ef68a81eae274/library/std/src/sys/pal/unix/mod.rs:365:14
+    #9 0x55620562c038 in std::process::abort::h86c403aa2b7d9e1c /rustc/20383c9f1d84eb9b9c6668a1668ef68a81eae274/library/std/src/process.rs:2511:5
+    #10 0x5562055a28e7 in _$LT$bolero_libfuzzer..fuzzer..LibFuzzerEngine$u20$as$u20$bolero_engine..Engine$LT$T$GT$$GT$::run::_$u7b$$u7b$closure$u7d$$u7d$::hb8bc1eb76eb0ba2d /home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-libfuzzer-0.13.0/src/lib.rs:77:25
+    #11 0x5562055a3fae in core::ops::function::impls::_$LT$impl$u20$core..ops..function..FnMut$LT$A$GT$$u20$for$u20$$RF$mut$u20$F$GT$::call_mut::h17e2fd83d214fdc4 /rustc/20383c9f1d84eb9b9c6668a1668ef68a81eae274/library/core/src/ops/function.rs:298:21
+    #12 0x5562055a3fae in LLVMFuzzerTestOneInput /home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-libfuzzer-0.13.0/src/lib.rs:239:9
+    #13 0x5562055c6ab0 in fuzzer::Fuzzer::ExecuteCallback(unsigned char const*, unsigned long) /home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-libfuzzer-0.13.0/libfuzzer/FuzzerLoop.cpp:611:17
+    #14 0x5562055cdee9 in fuzzer::Fuzzer::RunOne(unsigned char const*, unsigned long, bool, fuzzer::InputInfo*, bool, bool*) /home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-libfuzzer-0.13.0/libfuzzer/FuzzerLoop.cpp:514:18
+    #15 0x5562055ceefa in fuzzer::Fuzzer::MutateAndTestOne() /home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-libfuzzer-0.13.0/libfuzzer/FuzzerLoop.cpp:757:25
+    #16 0x5562055cfd37 in fuzzer::Fuzzer::Loop(std::vector<fuzzer::SizedFile, std::allocator<fuzzer::SizedFile>>&) /home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-libfuzzer-0.13.0/libfuzzer/FuzzerLoop.cpp:895:21
+    #17 0x5562055bea6e in fuzzer::FuzzerDriver(int*, char***, int (*)(unsigned char const*, unsigned long)) /home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-libfuzzer-0.13.0/libfuzzer/FuzzerDriver.cpp:912:10
+    #18 0x5562055ac396 in LLVMFuzzerStartTest /home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-libfuzzer-0.13.0/src/FuzzerAPI.cpp:8:36
+    #19 0x556205591bce in bolero_libfuzzer::fuzzer::start::hf2cc66809acf41a7 /home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-libfuzzer-0.13.0/src/lib.rs:230:28
+    #20 0x556205591bce in _$LT$bolero_libfuzzer..fuzzer..LibFuzzerEngine$u20$as$u20$bolero_engine..Engine$LT$T$GT$$GT$::run::hdc1eaabddf48df5a /home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-libfuzzer-0.13.0/src/lib.rs:51:13
+    #21 0x556205591bce in bolero::TestTarget$LT$G$C$E$C$bolero..ClonedInput$GT$::for_each::h0d6c0d441e1c79bb /home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-0.13.4/src/lib.rs:458:21
+    #22 0x556205591bce in unary_idempotence_test::unary_idempotence_test::h51436f61937a285e /mnt/c/Users/nessi/Downloads/migrate-bolero/tests/unary_idempotence_test.rs:12:10
+    #23 0x556205591bce in unary_idempotence_test::main::hc42230f1effee078 /mnt/c/Users/nessi/Downloads/migrate-bolero/tests/unary_idempotence_test.rs:4:5
+    #24 0x556205593745 in core::ops::function::FnOnce::call_once::hd80e58674a33bf68 /rustc/20383c9f1d84eb9b9c6668a1668ef68a81eae274/library/core/src/ops/function.rs:250:5
+    #25 0x556205593745 in std::sys::backtrace::__rust_begin_short_backtrace::h4652e422e77dc75e /rustc/20383c9f1d84eb9b9c6668a1668ef68a81eae274/library/std/src/sys/backtrace.rs:158:18
+    #26 0x5562055932d8 in std::rt::lang_start::_$u7b$$u7b$closure$u7d$$u7d$::h3f32454c69a61d01 /rustc/20383c9f1d84eb9b9c6668a1668ef68a81eae274/library/std/src/rt.rs:206:18
+    #27 0x5562056249ff in core::ops::function::impls::_$LT$impl$u20$core..ops..function..FnOnce$LT$A$GT$$u20$for$u20$$RF$F$GT$::call_once::h38a78ca6bd949a0d /rustc/20383c9f1d84eb9b9c6668a1668ef68a81eae274/library/core/src/ops/function.rs:287:21
+    #28 0x5562056249ff in std::panicking::catch_unwind::do_call::h671367472a5f7adb /rustc/20383c9f1d84eb9b9c6668a1668ef68a81eae274/library/std/src/panicking.rs:590:40
+    #29 0x5562056249ff in std::panicking::catch_unwind::ha8f93bc3cb6ce1fc /rustc/20383c9f1d84eb9b9c6668a1668ef68a81eae274/library/std/src/panicking.rs:553:19
+    #30 0x5562056249ff in std::panic::catch_unwind::h5fbcb71c7868209f /rustc/20383c9f1d84eb9b9c6668a1668ef68a81eae274/library/std/src/panic.rs:359:14
+    #31 0x5562056249ff in std::rt::lang_start_internal::_$u7b$$u7b$closure$u7d$$u7d$::h4372ee893e3045c6 /rustc/20383c9f1d84eb9b9c6668a1668ef68a81eae274/library/std/src/rt.rs:175:24
+    #32 0x5562056249ff in std::panicking::catch_unwind::do_call::hd8cf86ef5e65e6ba /rustc/20383c9f1d84eb9b9c6668a1668ef68a81eae274/library/std/src/panicking.rs:590:40
+    #33 0x5562056249ff in std::panicking::catch_unwind::h8ea1c877f5dd7b88 /rustc/20383c9f1d84eb9b9c6668a1668ef68a81eae274/library/std/src/panicking.rs:553:19
+    #34 0x5562056249ff in std::panic::catch_unwind::hdf6f8f23cd2d3829 /rustc/20383c9f1d84eb9b9c6668a1668ef68a81eae274/library/std/src/panic.rs:359:14
+    #35 0x5562056249ff in std::rt::lang_start_internal::ha4b995ebee07d2ed /rustc/20383c9f1d84eb9b9c6668a1668ef68a81eae274/library/std/src/rt.rs:171:5
+    #36 0x5562055a3b2e in main (/mnt/c/Users/nessi/Downloads/migrate-bolero/target/fuzz/build_1bd7b7ad2d9f6c17/x86_64-unknown-linux-gnu/fuzz/deps/unary_idempotence_test-76baa98bab0c45a2+0x162b2e) (BuildId: f562e002dcde5db358da5d162995a7a0cf5df24d)
+    #37 0x7fe7b4fd31c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8e9fd827446c24067541ac5390e6f527fb5947bb)
+    #38 0x7fe7b4fd328a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8e9fd827446c24067541ac5390e6f527fb5947bb)
+    #39 0x5562054ccdd4 in _start (/mnt/c/Users/nessi/Downloads/migrate-bolero/target/fuzz/build_1bd7b7ad2d9f6c17/x86_64-unknown-linux-gnu/fuzz/deps/unary_idempotence_test-76baa98bab0c45a2+0x8bdd4) (BuildId: f562e002dcde5db358da5d162995a7a0cf5df24d)
 
 NOTE: libFuzzer has rudimentary signal handlers.
       Combine libFuzzer with AddressSanitizer or similar for better crash reports.
 SUMMARY: libFuzzer: deadly signal
-MS: 0 ; base unit: 0000000000000000000000000000000000000000
-
-
-artifact_prefix='/mnt/c/Users/nessi/Downloads/migrate-bolero/tests/__fuzz__/unary_idempotence/crashes/'; Test unit written to /mnt/c/Users/nessi/Downloads/migrate-bolero/tests/__fuzz__/unary_idempotence/crashes/crash-da39a3ee5e6b4b0d3255bfef95601890afd80709
-Base64: 
+MS: 3 CopyPart-CMP-InsertByte- DE: "\000\000\000\000"-; base unit: be673e8a56eaa9d8c1d35064866701c11ef8e089
+0xff,0xff,0xff,0xff,0x0,0x0,0x0,0x0,0xf3,
+\377\377\377\377\000\000\000\000\363
+artifact_prefix='/mnt/c/Users/nessi/Downloads/migrate-bolero/tests/__fuzz__/unary_idempotence/crashes/'; Test unit written to /mnt/c/Users/nessi/Downloads/migrate-bolero/tests/__fuzz__/unary_idempotence/crashes/crash-70294bf5b300eca08ab6fbf3aed459b95f947160
+Base64: /////wAAAADz
 error: getting status result from command BOLERO_LIBFUZZER_ARGS="/mnt/c/Users/nessi/Downloads/migrate-bolero/tests/__fuzz__/unary_idempotence/corpus /mnt/c/Users/nessi/Downloads/migrate-bolero/tests/__fuzz__/unary_idempotence/crashes -artifact_prefix=/mnt/c/Users/nessi/Downloads/migrate-bolero/tests/__fuzz__/unary_idempotence/crashes/ -timeout=10 -max_total_time=1" BOLERO_LIBTEST_HARNESS="1" BOLERO_TEST_NAME="unary_idempotence_test" "/mnt/c/Users/nessi/Downloads/migrate-bolero/target/fuzz/build_1bd7b7ad2d9f6c17/x86_64-unknown-linux-gnu/fuzz/deps/unary_idempotence_test-76baa98bab0c45a2" "unary_idempotence_test" "--exact" "--nocapture" "--quiet" "--test-threads" "1": process exited with status 77

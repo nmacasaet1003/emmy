@@ -7,11 +7,11 @@ fn main() {
 #[cfg_attr(kani, kani::proof)]
 fn unary_commutativity_test() {
     bolero::check!()
-        .with_type::<(usize, (), ())>()
+        .with_type::<(usize, usize, usize)>()
         .cloned()
         .for_each(|(mut v1, u1, u2)| {
 
-            let op: fn(&mut usize, ()) -> () = | count , _ | * count *= 2;
+            let op: fn(&mut usize, usize) -> () = | count , x | * count += x;
             let mut v2 = v1.clone();
 
             #[cfg(not(kani))]
