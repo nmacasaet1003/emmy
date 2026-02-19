@@ -1,12 +1,13 @@
 use std::process::Command;
 use std::fs;
 use std::io::Write;
+use migrate_bolero::commutativity_file_contents;
 use tokio::select;
-use quote::quote;
+use quote::{quote, ToTokens};
 use syn::{Expr, ExprCall, ExprPath, PathArguments, GenericArgument, ExprBlock, Stmt};
 
 const ALGEBRAIC_PROPERTIES: [&'static str; 5] = ["associativity", "commutativity", "idempotence", "monotonically_increasing", "monotonically_decreasing"];
-const UNARY_PROPERTIES: [&'static str; 2] = ["unary_commutativity", "unary_idempotence"];
+const UNARY_PROPERTIES: [&'static str; 3] = ["unary_commutativity", "unary_idempotence", "unary_injectivity"];
 
 /**
 %%%%%%%%%%%%%%%%%%%%%%%%%%%% EMMY: ALGEBRAIC PROPERTY VERIFIER %%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -28,31 +29,6 @@ outputs the results to the user, showing which properties were verified.
 The purpose of this program is to allow the user to verify which properties their UDF may
 have, allowing them to use their UDFs in optimization paradigms that may be non-obvious.
 **/
-
-
-/* Takes the result of syn::parse_quote!() and extracts the types and the closure itself into strings */
-fn extract_parts(expr: &Expr) -> Option<(Vec<String>, String)> {
-    if let Expr::Call(ExprCall { func, args, .. }) = expr {
-        if let Expr::Path(ExprPath { path, .. }) = &**func {
-            if let Some(last_segment) = path.segments.last() {
-                if let PathArguments::AngleBracketed(generics) = &last_segment.arguments {
-                    
-                    let type_params: Vec<String> = generics.args.iter()
-                        .map(|arg| quote!(#arg).to_string())
-                        .collect();
-                    
-                    if let Some(Expr::Block(expr_block)) = args.first() {
-                        if let Some(Stmt::Expr(closure_expr, _)) = expr_block.block.stmts.first() {
-                            let closure_str = quote!(#closure_expr).to_string();
-                            return Some((type_params, closure_str));
-                        }
-                    }
-                }
-            }
-        }
-    }
-    None
-}
 
 
 /* Generates the test harnesses used by Libfuzzer and Kani */
@@ -98,31 +74,8 @@ fn generate_test_harness_unary(property: &str, expr: &syn::Expr) -> anyhow::Resu
     let path = "tests/".to_string() + property + "_test.rs";
     let mut harness_file = fs::File::create(path)?;
 
-    /* Identify the proper prefix/intermediate/postfix files */
-    let prefix = fs::read_to_string("src/prefix_files/".to_string() + property + "_prefix.rs")?;
-    let postfix = fs::read_to_string("src/postfix_files/".to_string() + property + "_postfix.rs")?;
-    let intermediate = fs::read_to_string("src/intermediate_files/".to_string() + property + "_intermediate.rs")?;
-
-    /* Extract the types and closure from the expression */
-    if let Some((types, closure)) = extract_parts(&expr) {
-
-            
-            /* Create two strings needed in the unary test: */
-            /* Type annotation for the closure: i.e. "(usize, ()) -> ()" */
-            /* The types themselves needed for the harness .with_typed() function: i.e. "usize, (), ()" */
-            
-            let closure_type_annotation = types[0].to_string() + ", " + &types[1] + ") -> " + &types[2] + " = "; 
-            let types_as_list = types[0].to_string() + ", " + &types[1] + ", " + &types[1];
-
-            /* Write all the content to the harness file */
-            harness_file.write_all(prefix.as_bytes())?;
-            harness_file.write_all(types_as_list.as_bytes())?;
-            harness_file.write_all(intermediate.as_bytes())?;
-            harness_file.write_all(closure_type_annotation.as_bytes())?;
-            harness_file.write_all(closure.as_bytes())?;
-            harness_file.write_all(postfix.as_bytes())?;
-        }
-
+    let contents = commutativity_file_contents(expr);
+    harness_file.write_all(contents.to_token_stream().to_string().as_bytes())?;
     Ok(())
 
 }
@@ -150,7 +103,7 @@ async fn verify(property: &str, expr: &syn::Expr, function_name: &str, unary: bo
 async fn libfuzzer_verify(property: &str) {
 
     /* Create the test harness name that each engine will look for */
-    let libfuzzer_harness = property.to_string() + "_test";
+    let libfuzzer_harness = property.to_string() + "_tester";
 
     /* Run the Libfuzzer test using Bolero */
     let output_fuzz = Command::new("cargo")

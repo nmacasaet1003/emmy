@@ -1,171 +1,24 @@
-warning: unused imports: `ExprBlock` and `GenericArgument`
- --> src/main.rs:6:52
+warning: unused import: `quote`
+ --> src/main.rs:6:13
   |
-6 | use syn::{Expr, ExprCall, ExprPath, PathArguments, GenericArgument, ExprBlock, Stmt};
-  |                                                    ^^^^^^^^^^^^^^^  ^^^^^^^^^
+6 | use quote::{quote, ToTokens};
+  |             ^^^^^
   |
   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
 
-warning: unused doc comment
-   --> src/main.rs:109:13
-    |
-109 | /             /**
-110 | |             Create two strings needed in the unary test:
-111 | |             Type annotation for the closure: i.e. "(usize, ()) -> ()"
-112 | |             The types themselves needed for the harness .with_typed() function: i.e. "usize, (), ()"
-113 | |             **/
-    | |_______________^
-114 |               let closure_type_annotation = types[0].to_string() + ", " + &types[1] + ") -> " + &types[2] + " = "; 
-    |               ---------------------------------------------------------------------------------------------------- rustdoc does not generate documentation for statements
-    |
-    = help: use `/* */` for a plain comment
-    = note: `#[warn(unused_doc_comments)]` (part of `#[warn(unused)]`) on by default
+warning: unused imports: `ExprBlock`, `ExprCall`, `ExprPath`, `Expr`, `GenericArgument`, `PathArguments`, and `Stmt`
+ --> src/main.rs:7:11
+  |
+7 | use syn::{Expr, ExprCall, ExprPath, PathArguments, GenericArgument, ExprBlock, Stmt};
+  |           ^^^^  ^^^^^^^^  ^^^^^^^^  ^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^  ^^^^^^^^^  ^^^^
 
 warning: constant `ALGEBRAIC_PROPERTIES` is never used
- --> src/main.rs:8:7
+ --> src/main.rs:9:7
   |
-8 | const ALGEBRAIC_PROPERTIES: [&'static str; 5] = ["associativity", "commutativity", "idempotence", "monotonically_increasing", "monotonica...
+9 | const ALGEBRAIC_PROPERTIES: [&'static str; 5] = ["associativity", "commutativity", "idempotence", "monotonically_increasing", "monotonica...
   |       ^^^^^^^^^^^^^^^^^^^^
   |
   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
-
-warning: unexpected `cfg` condition name: `kani`
- --> tests/monotonically_decreasing_test.rs:8:12
-  |
-8 | #[cfg_attr(kani, kani::proof)]
-  |            ^^^^
-  |
-  = help: expected names are: `docsrs`, `feature`, and `test` and 31 more
-  = help: consider using a Cargo feature instead
-  = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
-           [lints.rust]
-           unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
-  = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(kani)");` to the top of the `build.rs`
-  = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
-  = note: `#[warn(unexpected_cfgs)]` on by default
-
-warning: unexpected `cfg` condition name: `kani`
-  --> tests/monotonically_decreasing_test.rs:15:23
-   |
-15 |             #[cfg(not(kani))]
-   |                       ^^^^
-   |
-   = help: consider using a Cargo feature instead
-   = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
-            [lints.rust]
-            unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
-   = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(kani)");` to the top of the `build.rs`
-   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
-
-warning: unexpected `cfg` condition name: `kani`
-  --> tests/monotonically_decreasing_test.rs:38:19
-   |
-38 |             #[cfg(kani)]
-   |                   ^^^^
-   |
-   = help: consider using a Cargo feature instead
-   = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
-            [lints.rust]
-            unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
-   = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(kani)");` to the top of the `build.rs`
-   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
-
-warning: unexpected `cfg` condition name: `kani`
- --> tests/associativity_test.rs:8:12
-  |
-8 | #[cfg_attr(kani, kani::proof)]
-  |            ^^^^
-  |
-  = help: expected names are: `docsrs`, `feature`, and `test` and 31 more
-  = help: consider using a Cargo feature instead
-  = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
-           [lints.rust]
-           unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
-  = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(kani)");` to the top of the `build.rs`
-  = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
-  = note: `#[warn(unexpected_cfgs)]` on by default
-
-warning: unexpected `cfg` condition name: `kani`
-  --> tests/associativity_test.rs:15:23
-   |
-15 |             #[cfg(not(kani))]
-   |                       ^^^^
-   |
-   = help: consider using a Cargo feature instead
-   = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
-            [lints.rust]
-            unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
-   = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(kani)");` to the top of the `build.rs`
-   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
-
-warning: unexpected `cfg` condition name: `kani`
-  --> tests/associativity_test.rs:38:19
-   |
-38 |             #[cfg(kani)]
-   |                   ^^^^
-   |
-   = help: consider using a Cargo feature instead
-   = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
-            [lints.rust]
-            unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
-   = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(kani)");` to the top of the `build.rs`
-   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
-
-warning: unexpected `cfg` condition name: `kani`
- --> tests/monotonically_increasing_test.rs:8:12
-  |
-8 | #[cfg_attr(kani, kani::proof)]
-  |            ^^^^
-  |
-  = help: expected names are: `docsrs`, `feature`, and `test` and 31 more
-  = help: consider using a Cargo feature instead
-  = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
-           [lints.rust]
-           unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
-  = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(kani)");` to the top of the `build.rs`
-  = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
-  = note: `#[warn(unexpected_cfgs)]` on by default
-
-warning: unexpected `cfg` condition name: `kani`
-  --> tests/monotonically_increasing_test.rs:15:23
-   |
-15 |             #[cfg(not(kani))]
-   |                       ^^^^
-   |
-   = help: consider using a Cargo feature instead
-   = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
-            [lints.rust]
-            unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
-   = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(kani)");` to the top of the `build.rs`
-   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
-
-warning: unexpected `cfg` condition name: `kani`
-  --> tests/monotonically_increasing_test.rs:38:19
-   |
-38 |             #[cfg(kani)]
-   |                   ^^^^
-   |
-   = help: consider using a Cargo feature instead
-   = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
-            [lints.rust]
-            unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
-   = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(kani)");` to the top of the `build.rs`
-   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
-
-warning: unexpected `cfg` condition name: `kani`
- --> tests/injectivity_test.rs:7:12
-  |
-7 | #[cfg_attr(kani, kani::proof)]
-  |            ^^^^
-  |
-  = help: expected names are: `docsrs`, `feature`, and `test` and 31 more
-  = help: consider using a Cargo feature instead
-  = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
-           [lints.rust]
-           unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
-  = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(kani)");` to the top of the `build.rs`
-  = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
-  = note: `#[warn(unexpected_cfgs)]` on by default
 
    Compiling migrate-bolero v0.1.0 (/mnt/c/Users/nessi/Downloads/migrate-bolero)
 warning: unexpected `cfg` condition name: `kani`
@@ -250,19 +103,283 @@ warning: unexpected `cfg` condition name: `kani`
    = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(kani)");` to the top of the `build.rs`
    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
 
-warning: `migrate-bolero` (bin "migrate-bolero") generated 3 warnings (run `cargo fix --bin "migrate-bolero" -p migrate-bolero` to apply 1 suggestion)
+warning: unexpected `cfg` condition name: `kani`
+ --> tests/unary_commutativity_test.rs:1:1230
+  |
+1 | ...op (& mut v2 , u1) ; assert_eq ! (v1 , v2) ; } }) } # [cfg_attr (kani , kani :: proof)] fn unary_commutativity_test () { let op = stag...
+  |                                                                     ^^^^
+  |
+  = help: expected names are: `docsrs`, `feature`, and `test` and 31 more
+  = help: consider using a Cargo feature instead
+  = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+           [lints.rust]
+           unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
+  = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(kani)");` to the top of the `build.rs`
+  = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+  = note: `#[warn(unexpected_cfgs)]` on by default
+
+warning: unused import: `Test`
+ --> tests/unary_commutativity_test.rs:1:91
+  |
+1 | use std :: panic :: { catch_unwind , AssertUnwindSafe } ; use bolero :: { TypeGenerator , Test } ; use std :: fmt :: Debug ; use std :: p...
+  |                                                                                           ^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unexpected `cfg` condition name: `kani`
+ --> tests/unary_commutativity_test.rs:1:571
+  |
+1 | ... u2) : (A , T , T) | { let mut v2 = v1 . clone () ; # [cfg (not (kani))] { let result = catch_unwind (AssertUnwindSafe (| | { op (& mu...
+  |                                                                     ^^^^
+  |
+  = help: consider using a Cargo feature instead
+  = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+           [lints.rust]
+           unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
+  = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(kani)");` to the top of the `build.rs`
+  = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `kani`
+ --> tests/unary_commutativity_test.rs:1:1071
+  |
+1 | ...) { std :: panic :: resume_unwind (e) ; } } return ; } } # [cfg (kani)] { op (& mut v1 , u1 . clone ()) ; op (& mut v1 , u2 . clone ()...
+  |                                                                     ^^^^
+  |
+  = help: consider using a Cargo feature instead
+  = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+           [lints.rust]
+           unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
+  = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(kani)");` to the top of the `build.rs`
+  = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unnecessary braces around function argument
+ --> tests/unary_commutativity_test.rs:1:1379
+  |
+1 | ...fn2_borrow_mut_type_hint :: < usize , usize , () > ({ | count , x | * count += x }) ; unary_commutativity_tester (op) ; }
+  |                                                        ^^                          ^^
+  |
+  = note: `#[warn(unused_braces)]` (part of `#[warn(unused)]`) on by default
+help: remove these braces
+  |
+1 - use std :: panic :: { catch_unwind , AssertUnwindSafe } ; use bolero :: { TypeGenerator , Test } ; use std :: fmt :: Debug ; use std :: panic :: RefUnwindSafe ; fn main () { unary_commutativity_test () ; } fn unary_commutativity_tester < A : Clone + TypeGenerator + Debug + RefUnwindSafe + PartialEq , T : TypeGenerator + Debug + Clone + RefUnwindSafe , F : RefUnwindSafe + Fn (& mut A , T) -> () > (op : F) { bolero :: check ! () . with_type :: < (A , T , T) > () . cloned () . for_each (| (mut v1 , u1 , u2) : (A , T , T) | { let mut v2 = v1 . clone () ; # [cfg (not (kani))] { let result = catch_unwind (AssertUnwindSafe (| | { op (& mut v1 , u1 . clone ()) ; op (& mut v1 , u2 . clone ()) ; op (& mut v2 , u2) ; op (& mut v2 , u1) ; assert_eq ! (v1 , v2) ; })) ; if let Err (e) = result { if let Some (s) = e . downcast_ref :: < String > () { if s . contains ("assertion") { std :: panic :: resume_unwind (e) ; } } else if let Some (s) = e . downcast_ref :: < & str > () { if s . contains ("assertion") { std :: panic :: resume_unwind (e) ; } } return ; } } # [cfg (kani)] { op (& mut v1 , u1 . clone ()) ; op (& mut v1 , u2 . clone ()) ; op (& mut v2 , u2) ; op (& mut v2 , u1) ; assert_eq ! (v1 , v2) ; } }) } # [cfg_attr (kani , kani :: proof)] fn unary_commutativity_test () { let op = stageleft :: runtime_support :: fn2_borrow_mut_type_hint :: < usize , usize , () > ({ | count , x | * count += x }) ; unary_commutativity_tester (op) ; }
+1 + use std :: panic :: { catch_unwind , AssertUnwindSafe } ; use bolero :: { TypeGenerator , Test } ; use std :: fmt :: Debug ; use std :: panic :: RefUnwindSafe ; fn main () { unary_commutativity_test () ; } fn unary_commutativity_tester < A : Clone + TypeGenerator + Debug + RefUnwindSafe + PartialEq , T : TypeGenerator + Debug + Clone + RefUnwindSafe , F : RefUnwindSafe + Fn (& mut A , T) -> () > (op : F) { bolero :: check ! () . with_type :: < (A , T , T) > () . cloned () . for_each (| (mut v1 , u1 , u2) : (A , T , T) | { let mut v2 = v1 . clone () ; # [cfg (not (kani))] { let result = catch_unwind (AssertUnwindSafe (| | { op (& mut v1 , u1 . clone ()) ; op (& mut v1 , u2 . clone ()) ; op (& mut v2 , u2) ; op (& mut v2 , u1) ; assert_eq ! (v1 , v2) ; })) ; if let Err (e) = result { if let Some (s) = e . downcast_ref :: < String > () { if s . contains ("assertion") { std :: panic :: resume_unwind (e) ; } } else if let Some (s) = e . downcast_ref :: < & str > () { if s . contains ("assertion") { std :: panic :: resume_unwind (e) ; } } return ; } } # [cfg (kani)] { op (& mut v1 , u1 . clone ()) ; op (& mut v1 , u2 . clone ()) ; op (& mut v2 , u2) ; op (& mut v2 , u1) ; assert_eq ! (v1 , v2) ; } }) } # [cfg_attr (kani , kani :: proof)] fn unary_commutativity_test () { let op = stageleft :: runtime_support :: fn2_borrow_mut_type_hint :: < usize , usize , () > (| count , x | * count += x ) ; unary_commutativity_tester (op) ; }
+  |
+
+warning: unexpected `cfg` condition name: `kani`
+ --> tests/injectivity_test.rs:7:12
+  |
+7 | #[cfg_attr(kani, kani::proof)]
+  |            ^^^^
+  |
+  = help: expected names are: `docsrs`, `feature`, and `test` and 31 more
+  = help: consider using a Cargo feature instead
+  = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+           [lints.rust]
+           unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
+  = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(kani)");` to the top of the `build.rs`
+  = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+  = note: `#[warn(unexpected_cfgs)]` on by default
+
+warning: unexpected `cfg` condition name: `kani`
+ --> tests/monotonically_increasing_test.rs:8:12
+  |
+8 | #[cfg_attr(kani, kani::proof)]
+  |            ^^^^
+  |
+  = help: expected names are: `docsrs`, `feature`, and `test` and 31 more
+  = help: consider using a Cargo feature instead
+  = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+           [lints.rust]
+           unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
+  = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(kani)");` to the top of the `build.rs`
+  = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+  = note: `#[warn(unexpected_cfgs)]` on by default
+
+warning: unexpected `cfg` condition name: `kani`
+  --> tests/monotonically_increasing_test.rs:15:23
+   |
+15 |             #[cfg(not(kani))]
+   |                       ^^^^
+   |
+   = help: consider using a Cargo feature instead
+   = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+            [lints.rust]
+            unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
+   = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(kani)");` to the top of the `build.rs`
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `kani`
+  --> tests/monotonically_increasing_test.rs:38:19
+   |
+38 |             #[cfg(kani)]
+   |                   ^^^^
+   |
+   = help: consider using a Cargo feature instead
+   = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+            [lints.rust]
+            unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
+   = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(kani)");` to the top of the `build.rs`
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `kani`
+  --> tests/unary_injectivity_test.rs:64:12
+   |
+64 | #[cfg_attr(kani, kani::proof)]
+   |            ^^^^
+   |
+   = help: expected names are: `docsrs`, `feature`, and `test` and 31 more
+   = help: consider using a Cargo feature instead
+   = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+            [lints.rust]
+            unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
+   = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(kani)");` to the top of the `build.rs`
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+   = note: `#[warn(unexpected_cfgs)]` on by default
+
+warning: unused import: `Test`
+ --> tests/unary_injectivity_test.rs:2:29
+  |
+2 | use bolero::{TypeGenerator, Test};
+  |                             ^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unexpected `cfg` condition name: `kani`
+  --> tests/unary_injectivity_test.rs:20:23
+   |
+20 |             #[cfg(not(kani))]
+   |                       ^^^^
+   |
+   = help: consider using a Cargo feature instead
+   = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+            [lints.rust]
+            unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
+   = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(kani)");` to the top of the `build.rs`
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `kani`
+  --> tests/unary_injectivity_test.rs:50:19
+   |
+50 |             #[cfg(kani)]
+   |                   ^^^^
+   |
+   = help: consider using a Cargo feature instead
+   = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+            [lints.rust]
+            unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
+   = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(kani)");` to the top of the `build.rs`
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unnecessary braces around function argument
+  --> tests/unary_injectivity_test.rs:66:98
+   |
+66 |     let op = stageleft :: runtime_support :: fn2_borrow_mut_type_hint :: < usize , usize , () > ({ | count , x | * count += x });
+   |                                                                                                  ^^                          ^^
+   |
+   = note: `#[warn(unused_braces)]` (part of `#[warn(unused)]`) on by default
+help: remove these braces
+   |
+66 -     let op = stageleft :: runtime_support :: fn2_borrow_mut_type_hint :: < usize , usize , () > ({ | count , x | * count += x });
+66 +     let op = stageleft :: runtime_support :: fn2_borrow_mut_type_hint :: < usize , usize , () > (| count , x | * count += x );
+   |
+
+warning: unexpected `cfg` condition name: `kani`
+ --> tests/monotonically_decreasing_test.rs:8:12
+  |
+8 | #[cfg_attr(kani, kani::proof)]
+  |            ^^^^
+  |
+  = help: expected names are: `docsrs`, `feature`, and `test` and 31 more
+  = help: consider using a Cargo feature instead
+  = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+           [lints.rust]
+           unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
+  = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(kani)");` to the top of the `build.rs`
+  = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+  = note: `#[warn(unexpected_cfgs)]` on by default
+
+warning: unexpected `cfg` condition name: `kani`
+  --> tests/monotonically_decreasing_test.rs:15:23
+   |
+15 |             #[cfg(not(kani))]
+   |                       ^^^^
+   |
+   = help: consider using a Cargo feature instead
+   = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+            [lints.rust]
+            unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
+   = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(kani)");` to the top of the `build.rs`
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `kani`
+  --> tests/monotonically_decreasing_test.rs:38:19
+   |
+38 |             #[cfg(kani)]
+   |                   ^^^^
+   |
+   = help: consider using a Cargo feature instead
+   = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+            [lints.rust]
+            unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
+   = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(kani)");` to the top of the `build.rs`
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `kani`
+ --> tests/associativity_test.rs:8:12
+  |
+8 | #[cfg_attr(kani, kani::proof)]
+  |            ^^^^
+  |
+  = help: expected names are: `docsrs`, `feature`, and `test` and 31 more
+  = help: consider using a Cargo feature instead
+  = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+           [lints.rust]
+           unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
+  = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(kani)");` to the top of the `build.rs`
+  = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+  = note: `#[warn(unexpected_cfgs)]` on by default
+
+warning: unexpected `cfg` condition name: `kani`
+  --> tests/associativity_test.rs:15:23
+   |
+15 |             #[cfg(not(kani))]
+   |                       ^^^^
+   |
+   = help: consider using a Cargo feature instead
+   = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+            [lints.rust]
+            unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
+   = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(kani)");` to the top of the `build.rs`
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `kani`
+  --> tests/associativity_test.rs:38:19
+   |
+38 |             #[cfg(kani)]
+   |                   ^^^^
+   |
+   = help: consider using a Cargo feature instead
+   = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+            [lints.rust]
+            unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
+   = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(kani)");` to the top of the `build.rs`
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: `migrate-bolero` (bin "migrate-bolero" test) generated 3 warnings (run `cargo fix --bin "migrate-bolero" -p migrate-bolero --tests` to apply 2 suggestions)
+warning: `migrate-bolero` (test "commutativity_test") generated 3 warnings
+warning: `migrate-bolero` (bin "migrate-bolero") generated 3 warnings (3 duplicates)
+warning: `migrate-bolero` (test "idempotence_test") generated 3 warnings
+warning: `migrate-bolero` (test "unary_commutativity_test") generated 5 warnings (run `cargo fix --test "unary_commutativity_test" -p migrate-bolero` to apply 2 suggestions)
+warning: `migrate-bolero` (test "injectivity_test") generated 1 warning
+warning: `migrate-bolero` (test "monotonically_increasing_test") generated 3 warnings
+warning: `migrate-bolero` (test "unary_injectivity_test") generated 5 warnings (run `cargo fix --test "unary_injectivity_test" -p migrate-bolero` to apply 2 suggestions)
 warning: `migrate-bolero` (test "monotonically_decreasing_test") generated 3 warnings
 warning: `migrate-bolero` (test "associativity_test") generated 3 warnings
-warning: `migrate-bolero` (test "monotonically_increasing_test") generated 3 warnings
-warning: `migrate-bolero` (test "injectivity_test") generated 1 warning
-warning: `migrate-bolero` (bin "migrate-bolero" test) generated 3 warnings (3 duplicates)
-warning: `migrate-bolero` (test "commutativity_test") generated 3 warnings
-warning: `migrate-bolero` (test "idempotence_test") generated 3 warnings
 warning: unexpected `cfg` condition name: `kani`
- --> tests/unary_idempotence_test.rs:7:12
+ --> tests/unary_idempotence_test.rs:1:1230
   |
-7 | #[cfg_attr(kani, kani::proof)]
-  |            ^^^^
+1 | ...op (& mut v2 , u1) ; assert_eq ! (v1 , v2) ; } }) } # [cfg_attr (kani , kani :: proof)] fn unary_commutativity_test () { let op = stag...
+  |                                                                     ^^^^
   |
   = help: expected names are: `docsrs`, `feature`, and `test` and 31 more
   = help: consider using a Cargo feature instead
@@ -273,174 +390,64 @@ warning: unexpected `cfg` condition name: `kani`
   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
   = note: `#[warn(unexpected_cfgs)]` on by default
 
+warning: unused import: `Test`
+ --> tests/unary_idempotence_test.rs:1:91
+  |
+1 | use std :: panic :: { catch_unwind , AssertUnwindSafe } ; use bolero :: { TypeGenerator , Test } ; use std :: fmt :: Debug ; use std :: p...
+  |                                                                                           ^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
 warning: unexpected `cfg` condition name: `kani`
- --> tests/unary_commutativity_test.rs:7:12
+ --> tests/unary_idempotence_test.rs:1:571
   |
-7 | #[cfg_attr(kani, kani::proof)]
-  |            ^^^^
+1 | ... u2) : (A , T , T) | { let mut v2 = v1 . clone () ; # [cfg (not (kani))] { let result = catch_unwind (AssertUnwindSafe (| | { op (& mu...
+  |                                                                     ^^^^
   |
-  = help: expected names are: `docsrs`, `feature`, and `test` and 31 more
   = help: consider using a Cargo feature instead
   = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
            [lints.rust]
            unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
   = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(kani)");` to the top of the `build.rs`
   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
-  = note: `#[warn(unexpected_cfgs)]` on by default
 
 warning: unexpected `cfg` condition name: `kani`
-  --> tests/unary_idempotence_test.rs:17:23
-   |
-17 |             #[cfg(not(kani))]
-   |                       ^^^^
-   |
-   = help: consider using a Cargo feature instead
-   = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
-            [lints.rust]
-            unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
-   = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(kani)");` to the top of the `build.rs`
-   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+ --> tests/unary_idempotence_test.rs:1:1071
+  |
+1 | ...) { std :: panic :: resume_unwind (e) ; } } return ; } } # [cfg (kani)] { op (& mut v1 , u1 . clone ()) ; op (& mut v1 , u2 . clone ()...
+  |                                                                     ^^^^
+  |
+  = help: consider using a Cargo feature instead
+  = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+           [lints.rust]
+           unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
+  = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(kani)");` to the top of the `build.rs`
+  = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
 
-warning: unexpected `cfg` condition name: `kani`
-  --> tests/unary_commutativity_test.rs:17:23
-   |
-17 |             #[cfg(not(kani))]
-   |                       ^^^^
-   |
-   = help: consider using a Cargo feature instead
-   = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
-            [lints.rust]
-            unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
-   = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(kani)");` to the top of the `build.rs`
-   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+warning: unnecessary braces around function argument
+ --> tests/unary_idempotence_test.rs:1:1379
+  |
+1 | ...fn2_borrow_mut_type_hint :: < usize , usize , () > ({ | count , x | * count += x }) ; unary_commutativity_tester (op) ; }
+  |                                                        ^^                          ^^
+  |
+  = note: `#[warn(unused_braces)]` (part of `#[warn(unused)]`) on by default
+help: remove these braces
+  |
+1 - use std :: panic :: { catch_unwind , AssertUnwindSafe } ; use bolero :: { TypeGenerator , Test } ; use std :: fmt :: Debug ; use std :: panic :: RefUnwindSafe ; fn main () { unary_commutativity_test () ; } fn unary_commutativity_tester < A : Clone + TypeGenerator + Debug + RefUnwindSafe + PartialEq , T : TypeGenerator + Debug + Clone + RefUnwindSafe , F : RefUnwindSafe + Fn (& mut A , T) -> () > (op : F) { bolero :: check ! () . with_type :: < (A , T , T) > () . cloned () . for_each (| (mut v1 , u1 , u2) : (A , T , T) | { let mut v2 = v1 . clone () ; # [cfg (not (kani))] { let result = catch_unwind (AssertUnwindSafe (| | { op (& mut v1 , u1 . clone ()) ; op (& mut v1 , u2 . clone ()) ; op (& mut v2 , u2) ; op (& mut v2 , u1) ; assert_eq ! (v1 , v2) ; })) ; if let Err (e) = result { if let Some (s) = e . downcast_ref :: < String > () { if s . contains ("assertion") { std :: panic :: resume_unwind (e) ; } } else if let Some (s) = e . downcast_ref :: < & str > () { if s . contains ("assertion") { std :: panic :: resume_unwind (e) ; } } return ; } } # [cfg (kani)] { op (& mut v1 , u1 . clone ()) ; op (& mut v1 , u2 . clone ()) ; op (& mut v2 , u2) ; op (& mut v2 , u1) ; assert_eq ! (v1 , v2) ; } }) } # [cfg_attr (kani , kani :: proof)] fn unary_commutativity_test () { let op = stageleft :: runtime_support :: fn2_borrow_mut_type_hint :: < usize , usize , () > ({ | count , x | * count += x }) ; unary_commutativity_tester (op) ; }
+1 + use std :: panic :: { catch_unwind , AssertUnwindSafe } ; use bolero :: { TypeGenerator , Test } ; use std :: fmt :: Debug ; use std :: panic :: RefUnwindSafe ; fn main () { unary_commutativity_test () ; } fn unary_commutativity_tester < A : Clone + TypeGenerator + Debug + RefUnwindSafe + PartialEq , T : TypeGenerator + Debug + Clone + RefUnwindSafe , F : RefUnwindSafe + Fn (& mut A , T) -> () > (op : F) { bolero :: check ! () . with_type :: < (A , T , T) > () . cloned () . for_each (| (mut v1 , u1 , u2) : (A , T , T) | { let mut v2 = v1 . clone () ; # [cfg (not (kani))] { let result = catch_unwind (AssertUnwindSafe (| | { op (& mut v1 , u1 . clone ()) ; op (& mut v1 , u2 . clone ()) ; op (& mut v2 , u2) ; op (& mut v2 , u1) ; assert_eq ! (v1 , v2) ; })) ; if let Err (e) = result { if let Some (s) = e . downcast_ref :: < String > () { if s . contains ("assertion") { std :: panic :: resume_unwind (e) ; } } else if let Some (s) = e . downcast_ref :: < & str > () { if s . contains ("assertion") { std :: panic :: resume_unwind (e) ; } } return ; } } # [cfg (kani)] { op (& mut v1 , u1 . clone ()) ; op (& mut v1 , u2 . clone ()) ; op (& mut v2 , u2) ; op (& mut v2 , u1) ; assert_eq ! (v1 , v2) ; } }) } # [cfg_attr (kani , kani :: proof)] fn unary_commutativity_test () { let op = stageleft :: runtime_support :: fn2_borrow_mut_type_hint :: < usize , usize , () > (| count , x | * count += x ) ; unary_commutativity_tester (op) ; }
+  |
 
-warning: unexpected `cfg` condition name: `kani`
-  --> tests/unary_idempotence_test.rs:45:19
-   |
-45 |             #[cfg(kani)]
-   |                   ^^^^
-   |
-   = help: consider using a Cargo feature instead
-   = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
-            [lints.rust]
-            unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
-   = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(kani)");` to the top of the `build.rs`
-   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
-
-warning: unexpected `cfg` condition name: `kani`
-  --> tests/unary_commutativity_test.rs:46:19
-   |
-46 |             #[cfg(kani)]
-   |                   ^^^^
-   |
-   = help: consider using a Cargo feature instead
-   = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
-            [lints.rust]
-            unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
-   = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(kani)");` to the top of the `build.rs`
-   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
-
-warning: unused variable: `u2`
-  --> tests/unary_idempotence_test.rs:12:33
-   |
-12 |         .for_each(|(mut v1, u1, u2)| {
-   |                                 ^^ help: if this is intentional, prefix it with an underscore: `_u2`
-   |
-   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
-
-warning: `migrate-bolero` (test "unary_commutativity_test") generated 3 warnings
-warning: `migrate-bolero` (test "unary_idempotence_test") generated 4 warnings (run `cargo fix --test "unary_idempotence_test" -p migrate-bolero` to apply 1 suggestion)
-    Finished `fuzz` profile [optimized + debuginfo] target(s) in 8.48s
-  Executable unittests src/lib.rs (target/fuzz/build_1bd7b7ad2d9f6c17/x86_64-unknown-linux-gnu/fuzz/deps/migrate_bolero-252320d2b56043f7)
-  Executable unittests src/main.rs (target/fuzz/build_1bd7b7ad2d9f6c17/x86_64-unknown-linux-gnu/fuzz/deps/migrate_bolero-376b0485939c9109)
-  Executable tests/associativity_test.rs (target/fuzz/build_1bd7b7ad2d9f6c17/x86_64-unknown-linux-gnu/fuzz/deps/associativity_test-f8b87c960ced278c)
-  Executable tests/commutativity_test.rs (target/fuzz/build_1bd7b7ad2d9f6c17/x86_64-unknown-linux-gnu/fuzz/deps/commutativity_test-64ca726eb0e0e5ec)
-  Executable tests/idempotence_test.rs (target/fuzz/build_1bd7b7ad2d9f6c17/x86_64-unknown-linux-gnu/fuzz/deps/idempotence_test-642f6b00ea668fc4)
-  Executable tests/injectivity_test.rs (target/fuzz/build_1bd7b7ad2d9f6c17/x86_64-unknown-linux-gnu/fuzz/deps/injectivity_test-07229d7f2687394c)
-  Executable tests/monotonically_decreasing_test.rs (target/fuzz/build_1bd7b7ad2d9f6c17/x86_64-unknown-linux-gnu/fuzz/deps/monotonically_decreasing_test-f615c443498a4a70)
-  Executable tests/monotonically_increasing_test.rs (target/fuzz/build_1bd7b7ad2d9f6c17/x86_64-unknown-linux-gnu/fuzz/deps/monotonically_increasing_test-22cedd76deac4489)
-  Executable tests/unary_commutativity_test.rs (target/fuzz/build_1bd7b7ad2d9f6c17/x86_64-unknown-linux-gnu/fuzz/deps/unary_commutativity_test-049d58f86ad68c1e)
-  Executable tests/unary_idempotence_test.rs (target/fuzz/build_1bd7b7ad2d9f6c17/x86_64-unknown-linux-gnu/fuzz/deps/unary_idempotence_test-76baa98bab0c45a2)
-INFO: Running with entropic power schedule (0xFF, 100).
-INFO: Seed: 663616746
-INFO: Loaded 1 modules   (4121 inline 8-bit counters): 4121 [0x556205677250, 0x556205678269), 
-INFO: Loaded 1 PC tables (4121 PCs): 4121 [0x556205678270,0x556205688400), 
-INFO:        6 files found in /mnt/c/Users/nessi/Downloads/migrate-bolero/tests/__fuzz__/unary_idempotence/corpus
-INFO:        0 files found in /mnt/c/Users/nessi/Downloads/migrate-bolero/tests/__fuzz__/unary_idempotence/crashes
-INFO: -max_len is not provided; libFuzzer will not generate inputs larger than 4096 bytes
-INFO: seed corpus: files: 6 min: 1b max: 81b total: 109b rss: 40Mb
-#8	INITED cov: 140 ft: 145 corp: 3/90b exec/s: 0 rss: 41Mb
-	NEW_FUNC[1/3]: 0x55620560d550 in core::ptr::drop_in_place$LT$bolero_engine..panic..PanicError$GT$::h448b92f41abe8247 /rustc/20383c9f1d84eb9b9c6668a1668ef68a81eae274/library/core/src/ptr/mod.rs:805
-	NEW_FUNC[2/3]: 0x55620560d7e0 in core::ptr::drop_in_place$LT$core..option..Option$LT$std..backtrace..Backtrace$GT$$GT$::h3c0802c8edf33bd3 /rustc/20383c9f1d84eb9b9c6668a1668ef68a81eae274/library/core/src/ptr/mod.rs:805
-#14	NEW    cov: 158 ft: 163 corp: 4/144b lim: 81 exec/s: 0 rss: 42Mb L: 54/81 MS: 1 EraseBytes-
-test failed; shrinking input...
-
-======================== Test Failure ========================
-
-Input: 
-(
-    0,
-    1,
-    0,
-)
-
-Error: 
-panicked at tests/unary_idempotence_test.rs:26:21:
-assertion `left == right` failed
-  left: 1
- right: 2
-note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace.
-
-==============================================================
-
-==1475== ERROR: libFuzzer: deadly signal
-    #0 0x556205561bb1 in __sanitizer_print_stack_trace /rustc/llvm/src/llvm-project/compiler-rt/lib/asan/asan_stack.cpp:87:3
-    #1 0x5562055d3fad in fuzzer::PrintStackTrace() /home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-libfuzzer-0.13.0/libfuzzer/FuzzerUtil.cpp:210:38
-    #2 0x5562055c6549 in fuzzer::Fuzzer::CrashCallback() /home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-libfuzzer-0.13.0/libfuzzer/FuzzerLoop.cpp:233:18
-    #3 0x5562055c6549 in fuzzer::Fuzzer::CrashCallback() /home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-libfuzzer-0.13.0/libfuzzer/FuzzerLoop.cpp:228:6
-    #4 0x7fe7b4fee32f  (/lib/x86_64-linux-gnu/libc.so.6+0x4532f) (BuildId: 8e9fd827446c24067541ac5390e6f527fb5947bb)
-    #5 0x7fe7b5047b2b in pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2b) (BuildId: 8e9fd827446c24067541ac5390e6f527fb5947bb)
-    #6 0x7fe7b4fee27d in raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527d) (BuildId: 8e9fd827446c24067541ac5390e6f527fb5947bb)
-    #7 0x7fe7b4fd18fe in abort (/lib/x86_64-linux-gnu/libc.so.6+0x288fe) (BuildId: 8e9fd827446c24067541ac5390e6f527fb5947bb)
-    #8 0x5562056265a9 in std::sys::pal::unix::abort_internal::hcb1f6fb9a582c8b7 /rustc/20383c9f1d84eb9b9c6668a1668ef68a81eae274/library/std/src/sys/pal/unix/mod.rs:365:14
-    #9 0x55620562c038 in std::process::abort::h86c403aa2b7d9e1c /rustc/20383c9f1d84eb9b9c6668a1668ef68a81eae274/library/std/src/process.rs:2511:5
-    #10 0x5562055a28e7 in _$LT$bolero_libfuzzer..fuzzer..LibFuzzerEngine$u20$as$u20$bolero_engine..Engine$LT$T$GT$$GT$::run::_$u7b$$u7b$closure$u7d$$u7d$::hb8bc1eb76eb0ba2d /home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-libfuzzer-0.13.0/src/lib.rs:77:25
-    #11 0x5562055a3fae in core::ops::function::impls::_$LT$impl$u20$core..ops..function..FnMut$LT$A$GT$$u20$for$u20$$RF$mut$u20$F$GT$::call_mut::h17e2fd83d214fdc4 /rustc/20383c9f1d84eb9b9c6668a1668ef68a81eae274/library/core/src/ops/function.rs:298:21
-    #12 0x5562055a3fae in LLVMFuzzerTestOneInput /home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-libfuzzer-0.13.0/src/lib.rs:239:9
-    #13 0x5562055c6ab0 in fuzzer::Fuzzer::ExecuteCallback(unsigned char const*, unsigned long) /home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-libfuzzer-0.13.0/libfuzzer/FuzzerLoop.cpp:611:17
-    #14 0x5562055cdee9 in fuzzer::Fuzzer::RunOne(unsigned char const*, unsigned long, bool, fuzzer::InputInfo*, bool, bool*) /home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-libfuzzer-0.13.0/libfuzzer/FuzzerLoop.cpp:514:18
-    #15 0x5562055ceefa in fuzzer::Fuzzer::MutateAndTestOne() /home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-libfuzzer-0.13.0/libfuzzer/FuzzerLoop.cpp:757:25
-    #16 0x5562055cfd37 in fuzzer::Fuzzer::Loop(std::vector<fuzzer::SizedFile, std::allocator<fuzzer::SizedFile>>&) /home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-libfuzzer-0.13.0/libfuzzer/FuzzerLoop.cpp:895:21
-    #17 0x5562055bea6e in fuzzer::FuzzerDriver(int*, char***, int (*)(unsigned char const*, unsigned long)) /home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-libfuzzer-0.13.0/libfuzzer/FuzzerDriver.cpp:912:10
-    #18 0x5562055ac396 in LLVMFuzzerStartTest /home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-libfuzzer-0.13.0/src/FuzzerAPI.cpp:8:36
-    #19 0x556205591bce in bolero_libfuzzer::fuzzer::start::hf2cc66809acf41a7 /home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-libfuzzer-0.13.0/src/lib.rs:230:28
-    #20 0x556205591bce in _$LT$bolero_libfuzzer..fuzzer..LibFuzzerEngine$u20$as$u20$bolero_engine..Engine$LT$T$GT$$GT$::run::hdc1eaabddf48df5a /home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-libfuzzer-0.13.0/src/lib.rs:51:13
-    #21 0x556205591bce in bolero::TestTarget$LT$G$C$E$C$bolero..ClonedInput$GT$::for_each::h0d6c0d441e1c79bb /home/nathanielmacasaet/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bolero-0.13.4/src/lib.rs:458:21
-    #22 0x556205591bce in unary_idempotence_test::unary_idempotence_test::h51436f61937a285e /mnt/c/Users/nessi/Downloads/migrate-bolero/tests/unary_idempotence_test.rs:12:10
-    #23 0x556205591bce in unary_idempotence_test::main::hc42230f1effee078 /mnt/c/Users/nessi/Downloads/migrate-bolero/tests/unary_idempotence_test.rs:4:5
-    #24 0x556205593745 in core::ops::function::FnOnce::call_once::hd80e58674a33bf68 /rustc/20383c9f1d84eb9b9c6668a1668ef68a81eae274/library/core/src/ops/function.rs:250:5
-    #25 0x556205593745 in std::sys::backtrace::__rust_begin_short_backtrace::h4652e422e77dc75e /rustc/20383c9f1d84eb9b9c6668a1668ef68a81eae274/library/std/src/sys/backtrace.rs:158:18
-    #26 0x5562055932d8 in std::rt::lang_start::_$u7b$$u7b$closure$u7d$$u7d$::h3f32454c69a61d01 /rustc/20383c9f1d84eb9b9c6668a1668ef68a81eae274/library/std/src/rt.rs:206:18
-    #27 0x5562056249ff in core::ops::function::impls::_$LT$impl$u20$core..ops..function..FnOnce$LT$A$GT$$u20$for$u20$$RF$F$GT$::call_once::h38a78ca6bd949a0d /rustc/20383c9f1d84eb9b9c6668a1668ef68a81eae274/library/core/src/ops/function.rs:287:21
-    #28 0x5562056249ff in std::panicking::catch_unwind::do_call::h671367472a5f7adb /rustc/20383c9f1d84eb9b9c6668a1668ef68a81eae274/library/std/src/panicking.rs:590:40
-    #29 0x5562056249ff in std::panicking::catch_unwind::ha8f93bc3cb6ce1fc /rustc/20383c9f1d84eb9b9c6668a1668ef68a81eae274/library/std/src/panicking.rs:553:19
-    #30 0x5562056249ff in std::panic::catch_unwind::h5fbcb71c7868209f /rustc/20383c9f1d84eb9b9c6668a1668ef68a81eae274/library/std/src/panic.rs:359:14
-    #31 0x5562056249ff in std::rt::lang_start_internal::_$u7b$$u7b$closure$u7d$$u7d$::h4372ee893e3045c6 /rustc/20383c9f1d84eb9b9c6668a1668ef68a81eae274/library/std/src/rt.rs:175:24
-    #32 0x5562056249ff in std::panicking::catch_unwind::do_call::hd8cf86ef5e65e6ba /rustc/20383c9f1d84eb9b9c6668a1668ef68a81eae274/library/std/src/panicking.rs:590:40
-    #33 0x5562056249ff in std::panicking::catch_unwind::h8ea1c877f5dd7b88 /rustc/20383c9f1d84eb9b9c6668a1668ef68a81eae274/library/std/src/panicking.rs:553:19
-    #34 0x5562056249ff in std::panic::catch_unwind::hdf6f8f23cd2d3829 /rustc/20383c9f1d84eb9b9c6668a1668ef68a81eae274/library/std/src/panic.rs:359:14
-    #35 0x5562056249ff in std::rt::lang_start_internal::ha4b995ebee07d2ed /rustc/20383c9f1d84eb9b9c6668a1668ef68a81eae274/library/std/src/rt.rs:171:5
-    #36 0x5562055a3b2e in main (/mnt/c/Users/nessi/Downloads/migrate-bolero/target/fuzz/build_1bd7b7ad2d9f6c17/x86_64-unknown-linux-gnu/fuzz/deps/unary_idempotence_test-76baa98bab0c45a2+0x162b2e) (BuildId: f562e002dcde5db358da5d162995a7a0cf5df24d)
-    #37 0x7fe7b4fd31c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8e9fd827446c24067541ac5390e6f527fb5947bb)
-    #38 0x7fe7b4fd328a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8e9fd827446c24067541ac5390e6f527fb5947bb)
-    #39 0x5562054ccdd4 in _start (/mnt/c/Users/nessi/Downloads/migrate-bolero/target/fuzz/build_1bd7b7ad2d9f6c17/x86_64-unknown-linux-gnu/fuzz/deps/unary_idempotence_test-76baa98bab0c45a2+0x8bdd4) (BuildId: f562e002dcde5db358da5d162995a7a0cf5df24d)
-
-NOTE: libFuzzer has rudimentary signal handlers.
-      Combine libFuzzer with AddressSanitizer or similar for better crash reports.
-SUMMARY: libFuzzer: deadly signal
-MS: 3 CopyPart-CMP-InsertByte- DE: "\000\000\000\000"-; base unit: be673e8a56eaa9d8c1d35064866701c11ef8e089
-0xff,0xff,0xff,0xff,0x0,0x0,0x0,0x0,0xf3,
-\377\377\377\377\000\000\000\000\363
-artifact_prefix='/mnt/c/Users/nessi/Downloads/migrate-bolero/tests/__fuzz__/unary_idempotence/crashes/'; Test unit written to /mnt/c/Users/nessi/Downloads/migrate-bolero/tests/__fuzz__/unary_idempotence/crashes/crash-70294bf5b300eca08ab6fbf3aed459b95f947160
-Base64: /////wAAAADz
-error: getting status result from command BOLERO_LIBFUZZER_ARGS="/mnt/c/Users/nessi/Downloads/migrate-bolero/tests/__fuzz__/unary_idempotence/corpus /mnt/c/Users/nessi/Downloads/migrate-bolero/tests/__fuzz__/unary_idempotence/crashes -artifact_prefix=/mnt/c/Users/nessi/Downloads/migrate-bolero/tests/__fuzz__/unary_idempotence/crashes/ -timeout=10 -max_total_time=1" BOLERO_LIBTEST_HARNESS="1" BOLERO_TEST_NAME="unary_idempotence_test" "/mnt/c/Users/nessi/Downloads/migrate-bolero/target/fuzz/build_1bd7b7ad2d9f6c17/x86_64-unknown-linux-gnu/fuzz/deps/unary_idempotence_test-76baa98bab0c45a2" "unary_idempotence_test" "--exact" "--nocapture" "--quiet" "--test-threads" "1": process exited with status 77
+warning: `migrate-bolero` (test "unary_idempotence_test") generated 5 warnings (run `cargo fix --test "unary_idempotence_test" -p migrate-bolero` to apply 2 suggestions)
+    Finished `fuzz` profile [optimized + debuginfo] target(s) in 5.08s
+  Executable unittests src/lib.rs (target/fuzz/build_1bd7b7ad2d9f6c17/x86_64-unknown-linux-gnu/fuzz/deps/migrate_bolero-d5c4f8c09247494e)
+  Executable unittests src/main.rs (target/fuzz/build_1bd7b7ad2d9f6c17/x86_64-unknown-linux-gnu/fuzz/deps/migrate_bolero-7048197b4c522c13)
+  Executable tests/associativity_test.rs (target/fuzz/build_1bd7b7ad2d9f6c17/x86_64-unknown-linux-gnu/fuzz/deps/associativity_test-4d509371190b10db)
+  Executable tests/commutativity_test.rs (target/fuzz/build_1bd7b7ad2d9f6c17/x86_64-unknown-linux-gnu/fuzz/deps/commutativity_test-f88810c9e4831e2b)
+  Executable tests/idempotence_test.rs (target/fuzz/build_1bd7b7ad2d9f6c17/x86_64-unknown-linux-gnu/fuzz/deps/idempotence_test-92621591626c9b0a)
+  Executable tests/injectivity_test.rs (target/fuzz/build_1bd7b7ad2d9f6c17/x86_64-unknown-linux-gnu/fuzz/deps/injectivity_test-8a2ff20c33e9e93c)
+  Executable tests/monotonically_decreasing_test.rs (target/fuzz/build_1bd7b7ad2d9f6c17/x86_64-unknown-linux-gnu/fuzz/deps/monotonically_decreasing_test-c786b635c981d7d5)
+  Executable tests/monotonically_increasing_test.rs (target/fuzz/build_1bd7b7ad2d9f6c17/x86_64-unknown-linux-gnu/fuzz/deps/monotonically_increasing_test-876330106ac5cc64)
+  Executable tests/unary_commutativity_test.rs (target/fuzz/build_1bd7b7ad2d9f6c17/x86_64-unknown-linux-gnu/fuzz/deps/unary_commutativity_test-3590ff2f36af00a0)
+  Executable tests/unary_idempotence_test.rs (target/fuzz/build_1bd7b7ad2d9f6c17/x86_64-unknown-linux-gnu/fuzz/deps/unary_idempotence_test-95c76d6ec3ba23f8)
+  Executable tests/unary_injectivity_test.rs (target/fuzz/build_1bd7b7ad2d9f6c17/x86_64-unknown-linux-gnu/fuzz/deps/unary_injectivity_test-8edb8b004b034819)
+error: no targets matched
