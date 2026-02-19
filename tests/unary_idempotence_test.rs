@@ -1,17 +1,16 @@
 use std::panic::{catch_unwind, AssertUnwindSafe};
+use bolero::{TypeGenerator, Test};
+use std::fmt::Debug;
+use std::panic::RefUnwindSafe;
 
-fn main() {
-    unary_idempotence_test();
-}
-
-#[cfg_attr(kani, kani::proof)]
-fn unary_idempotence_test() {
+fn idempotence_tester<A: Clone + TypeGenerator + Debug + RefUnwindSafe + PartialEq, 
+                      T: TypeGenerator + Debug + Clone + RefUnwindSafe, 
+                      F: RefUnwindSafe + Fn(&mut A, T) -> ()>(op: F) {
     bolero::check!()
-        .with_type::<(usize, usize, usize)>()
+        .with_type::<(A, T)>()
         .cloned()
-        .for_each(|(mut v1, u1, u2)| {
+        .for_each(|(mut v1, u1): (A, T)| {
 
-            let op: fn(&mut usize, usize) -> () = | count , x | * count += x;
             let mut v2 = v1.clone();
 
             #[cfg(not(kani))]
@@ -19,8 +18,8 @@ fn unary_idempotence_test() {
                 
                 let result = catch_unwind(AssertUnwindSafe(|| {
                     
-                    op(&mut v1, u1);
-                    op(&mut v2, u1);
+                    op(&mut v1, u1.clone());
+                    op(&mut v2, u1.clone());
                     op(&mut v2, u1);
 
                     assert_eq!(v1, v2);
@@ -45,12 +44,22 @@ fn unary_idempotence_test() {
             #[cfg(kani)]
             {
                 
-                op(&mut v1, u1);
-                op(&mut v2, u1);
+                op(&mut v1, u1.clone());
+                op(&mut v2, u1.clone());
                 op(&mut v2, u1);
 
                 assert_eq!(v1, v2);
             }
            
         })
+}
+
+fn main() {
+    unary_idempotence_test();
+}
+
+#[cfg_attr(kani, kani::proof)]
+fn unary_idempotence_test() {
+    let op = stageleft :: runtime_support :: fn2_borrow_mut_type_hint :: < usize , usize , () > ({ | count , x | * count += x });
+    idempotence_tester(op);
 }

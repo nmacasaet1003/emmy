@@ -10,6 +10,7 @@ tokio = { version = "1", features = ["full"] }
 mini-redis = "0.4"
 syn = { version = "2.0", features = ["full"] }
 quote = "1.0"
+stageleft = "0.13.1"
 
 [dev-dependencies]
 bolero = "0.13.4"
@@ -50,4 +51,8 @@ harness = false
 
 [[test]]
 name = "unary_idempotence_test"
+harness = false
+
+[[test]]
+name = "unary_injectivity_test"
 harness = false

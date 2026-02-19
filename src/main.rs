@@ -106,11 +106,11 @@ fn generate_test_harness_unary(property: &str, expr: &syn::Expr) -> anyhow::Resu
     /* Extract the types and closure from the expression */
     if let Some((types, closure)) = extract_parts(&expr) {
 
-            /**
-            Create two strings needed in the unary test:
-            Type annotation for the closure: i.e. "(usize, ()) -> ()"
-            The types themselves needed for the harness .with_typed() function: i.e. "usize, (), ()"
-            **/
+            
+            /* Create two strings needed in the unary test: */
+            /* Type annotation for the closure: i.e. "(usize, ()) -> ()" */
+            /* The types themselves needed for the harness .with_typed() function: i.e. "usize, (), ()" */
+            
             let closure_type_annotation = types[0].to_string() + ", " + &types[1] + ") -> " + &types[2] + " = "; 
             let types_as_list = types[0].to_string() + ", " + &types[1] + ", " + &types[1];
 
