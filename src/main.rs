@@ -78,23 +78,11 @@ async fn libfuzzer_verify(property: &str) {
         .output()
         .expect("Failed to execute fuzzer");
 
-    /* If fuzzing does not succeed, write the output to a file, otherwise tell the user it passed */
+    /* Report the result of the fuzzer */
     if !output_fuzz.status.success() {
         eprintln!("Fuzz target failed: {}", property);
-
-        let mut file = fs::File::create(format!("failure_output_files/{}_fuzz_failure_output.txt", property))
-            .expect("Failed to create output file");
-
-        file.write_all(&output_fuzz.stdout).expect("Failed to write stdout to file");
-        file.write_all(&output_fuzz.stderr).expect("Failed to write stderr to file");
     } else {
         println!("Fuzz target passed: {}", property);
-
-        let mut file = fs::File::create(format!("success_output_files/{}_fuzz_success_output.txt", property))
-            .expect("Failed to create output file");
-
-        file.write_all(&output_fuzz.stdout).expect("Failed to write stdout to file");
-        file.write_all(&output_fuzz.stderr).expect("Failed to write stderr to file");
     }
 
 }
@@ -123,23 +111,11 @@ async fn kani_verify(property: &str) {
     let has_assertion_failure = stdout_str.contains("Failed Checks: assertion failed") 
         || stderr_str.contains("Failed Checks: assertion failed");
 
-    /* If fuzzing does not succeed, write the output to a file, otherwise tell the user it passed */
+    /* Report the result of Kani */
     if !output_kani.status.success() && has_assertion_failure {
         eprintln!("Kani target failed: {}", property);
-
-        let mut file = fs::File::create(format!("failure_output_files/{}_kani_failure_output.txt", property))
-            .expect("Failed to create output file");
-
-        file.write_all(&output_kani.stdout).expect("Failed to write stdout to file");
-        file.write_all(&output_kani.stderr).expect("Failed to write stderr to file");
     } else {
         println!("Kani target passed: {}", property);
-
-        let mut file = fs::File::create(format!("success_output_files/{}_kani_success_output.txt", property))
-            .expect("Failed to create output file");
-
-        file.write_all(&output_kani.stdout).expect("Failed to write stdout to file");
-        file.write_all(&output_kani.stderr).expect("Failed to write stderr to file");
     }
 
 }
