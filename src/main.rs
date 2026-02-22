@@ -1,12 +1,11 @@
 use std::process::Command;
 use std::fs;
 use std::io::Write;
-use migrate_bolero::commutativity_file_contents;
+use migrate_bolero::{commutativity_file_contents, idempotence_file_contents, injectivity_file_contents};
 use tokio::select;
 use quote::{quote, ToTokens};
 use syn::{Expr, ExprCall, ExprPath, PathArguments, GenericArgument, ExprBlock, Stmt};
 
-const ALGEBRAIC_PROPERTIES: [&'static str; 5] = ["associativity", "commutativity", "idempotence", "monotonically_increasing", "monotonically_decreasing"];
 const UNARY_PROPERTIES: [&'static str; 3] = ["unary_commutativity", "unary_idempotence", "unary_injectivity"];
 
 /**
@@ -14,81 +13,44 @@ const UNARY_PROPERTIES: [&'static str; 3] = ["unary_commutativity", "unary_idemp
 
 Conor Power, Shadaj Laddad, Nathaniel Macasaet, Chae Yeon Lee
 
-Welcome to Emmy! This verifier is able to test any user defined function (UDF) for the five
+Welcome to Emmy! This verifier is able to test any closure for the three
 main algebraic properties that we study:
-- associativity
 - commutativity
 - idempotence
-- monotonically increasing
-- monotonically decreasing
+- injectivity
 
-For any UDF, this program generates a test harness for each of the five properties, and runs
-each harness against both Libfuzzer and Kani, for a total of ten tests. The program then
+For any closure, this program generates a test harness for each of the three properties, and runs
+each harness against both Libfuzzer and Kani, for a total of six tests. The program then
 outputs the results to the user, showing which properties were verified.
 
-The purpose of this program is to allow the user to verify which properties their UDF may
-have, allowing them to use their UDFs in optimization paradigms that may be non-obvious.
+The purpose of this program is to allow the user to verify which properties their closure may
+have, allowing them to use their closures in optimization paradigms that may be non-obvious.
 **/
 
-
 /* Generates the test harnesses used by Libfuzzer and Kani */
-fn generate_test_harness_binary(property: &str, function_name: &str) -> anyhow::Result<()> {
+fn generate_test_harness(property: &str, expr: &syn::Expr) -> anyhow::Result<()> {
     
     /* Generate the file that will contain the harness found in /tests */
     let path = "tests/".to_string() + property + "_test.rs";
     let mut harness_file = fs::File::create(path)?;
 
-    /* Identify the proper prefix/intermediate/postfix files */
-    let prefix = fs::read_to_string("src/prefix_files/".to_string() + property + "_prefix.rs")?;
-    let postfix = fs::read_to_string("src/postfix_files/".to_string() + property + "_postfix.rs")?;
-    let intermediate = fs::read_to_string("src/intermediate_files/".to_string() + property + "_intermediate.rs")?;
-
-    /* Obtain the proper assertion statement for the desired property */
-    let harness_body_string = match property {
-        "associativity" => function_name.to_string() + "(" + function_name + "(a, b), c), "
-            + function_name + "(a, " + function_name + "(b, c))",
-        "commutativity" => function_name.to_string() + "(a, b), " + function_name + "(b, a)",
-        "idempotence" => function_name.to_string() + "(" + function_name + "(a, a), a), " 
-            + function_name + "(a, a)",
-        "monotonically_increasing" => function_name.to_string() + "(a, b) >= a",
-        "monotonically_decreasing" => function_name.to_string() + "(a, b) <= a",
-        "injectivity" => function_name.to_string() + "(a), " + function_name + "(b)",
-        _ => "Property not found.".to_string(),
+    let contents = match property {
+        "unary_commutativity" => commutativity_file_contents(expr),
+        "unary_idempotence" => idempotence_file_contents(expr.clone()),
+        "unary_injectivity" => injectivity_file_contents(expr.clone()),
+        _ => syn::parse_quote!(()),
     };
-
-    /* Write all the content to the harness file */
-    harness_file.write_all(prefix.as_bytes())?;
-    harness_file.write_all(harness_body_string.as_bytes())?;
-    harness_file.write_all(intermediate.as_bytes())?;
-    harness_file.write_all(harness_body_string.as_bytes())?;
-    harness_file.write_all(postfix.as_bytes())?;
-
-    Ok(())
-
-}
-
-/* Generates the test harnesses used by Libfuzzer and Kani */
-fn generate_test_harness_unary(property: &str, expr: &syn::Expr) -> anyhow::Result<()> {
     
-    /* Generate the file that will contain the harness found in /tests */
-    let path = "tests/".to_string() + property + "_test.rs";
-    let mut harness_file = fs::File::create(path)?;
-
-    let contents = commutativity_file_contents(expr);
     harness_file.write_all(contents.to_token_stream().to_string().as_bytes())?;
     Ok(())
 
 }
 
 /* Submits the needed commands to run the tests */
-async fn verify(property: &str, expr: &syn::Expr, function_name: &str, unary: bool) {
+async fn verify(property: &str, expr: &syn::Expr) {
 
     /* Generate the test harness files for each property */
-    if unary {
-        let _ = generate_test_harness_unary(property, &expr);
-    } else {
-        let _ = generate_test_harness_binary(property, function_name);
-    }
+    let _ = generate_test_harness(property, &expr);
 
     /* Run each test in parallel, aborting the other once one finishes */ 
     let _ = select! {
@@ -185,10 +147,8 @@ async fn kani_verify(property: &str) {
 #[tokio::main]
 async fn main() {
 
-    /* Write the name of the desired function and the desired expression */
-    /* As of right now, this is a temporary structure to work with both functions and closures */
-    let function_name = "weird_addition";
-    let expr: syn::Expr = syn::parse_quote!(stageleft :: runtime_support :: fn2_borrow_mut_type_hint :: < usize , usize , () > ({ | count , x | * count += x }));
+    /* Denote the closure we are working with, in Hydro structure */
+    let expr: syn::Expr = syn::parse_quote!(stageleft :: runtime_support :: fn2_borrow_mut_type_hint :: < usize , usize , () > ({ | count , x | * count += 1 }));
 
     /* Alert the user that we are starting! */
     println!("Starting algebraic properties tests...");
@@ -197,7 +157,7 @@ async fn main() {
     /* Iterate through the algebraic properties and test the function against each one */
     for property in UNARY_PROPERTIES.iter() {
         println!("Testing property: {}", property);
-        verify(property, &expr, function_name, true).await;
+        verify(property, &expr).await;
         println!("----------------------------------------");
     }
 

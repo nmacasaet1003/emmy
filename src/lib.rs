@@ -177,8 +177,8 @@ pub fn injectivity_file_contents(expr: syn::Expr) -> syn::File {
                             op(&mut v1, u1.clone());
                             op(&mut v2, u2.clone());
                             
-                            if v1 != v2 {
-                                assert_ne!(u1, u2);
+                            if v1 == v2 {
+                                assert_eq!(u1, u2);
                             }
                             
                         }));
@@ -205,8 +205,8 @@ pub fn injectivity_file_contents(expr: syn::Expr) -> syn::File {
                         op(&mut v1, u1.clone());
                         op(&mut v2, u2.clone());
                         
-                        if v1 != v2 {
-                            assert_ne!(u1, u2);
+                        if v1 == v2 {
+                            assert_eq!(u1, u2);
                         }
                     }
                 
