@@ -1,11 +1,3 @@
-pub fn weird_addition(a: i32, b: i32) -> i32 {
-    a + b + 42
-}
-
-pub fn f(x: i32) -> i32 {
-    x
-}
-
 pub fn commutativity_file_contents(expr: &syn::Expr) -> syn::File {
     syn::parse_quote!(
         use std::panic::{catch_unwind, AssertUnwindSafe};

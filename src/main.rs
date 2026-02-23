@@ -3,8 +3,7 @@ use std::fs;
 use std::io::Write;
 use migrate_bolero::{commutativity_file_contents, idempotence_file_contents, injectivity_file_contents};
 use tokio::select;
-use quote::{quote, ToTokens};
-use syn::{Expr, ExprCall, ExprPath, PathArguments, GenericArgument, ExprBlock, Stmt};
+use quote::ToTokens;
 
 const UNARY_PROPERTIES: [&'static str; 3] = ["unary_commutativity", "unary_idempotence", "unary_injectivity"];
 
